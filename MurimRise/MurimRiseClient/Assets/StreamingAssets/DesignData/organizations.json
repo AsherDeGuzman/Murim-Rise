@@ -1,11 +1,20 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "milestone": "M0",
-  "description": "Murim Rise — Phase 1 Quiet Village, Phase 2 Faction Entry Trials, Phase 3 All 11 Playable Organizations (7 Orthodox Alliance + 4 Heavenly Demon Cult) with compact balanced launch kits (1 passive + 2 signature starter skills each), modular rig assets, VFX shader palettes, and Betrayal / Sect Transfer rules.",
+  "specSource": "murim_rise_m0_economy_systems_sheet.md & murim_rise_m4_all_11_organizations_betrayal_spec.md",
+  "description": "Murim Rise — Phase 1 Quiet Village, Phase 2 Faction Entry Trials, Phase 3 All 11 Playable Organizations (7 Orthodox Alliance + 4 Heavenly Demon Cult) with exact M0 Day-1 starter skill kits (1 Passive Trait + 2 Starter Skills each), M4 VFX hex palettes, M2 faction UI theme tokens, shared 2D skeletal rig mandate, and Betrayal / Sect Transfer rules.",
+  "dayOneKitBudget": {
+    "passivesPerOrg": 1,
+    "starterSkillsPerOrg": 2,
+    "skill1CooldownSecRange": [6.0, 8.0],
+    "skill1AtkValueRangePercent": [150, 220],
+    "skill2CooldownSecRange": [14.0, 18.0],
+    "skill2AtkOrUtilityNote": "260-360% ATK burst/DoT or high-utility shield/zone"
+  },
   "sharedRigSpec": {
     "rigId": "hero_murim_2d_skeletal_v1",
     "proportions": "4-5 head stylized heroic manhwa sprite",
-    "pipeline": "Unity 2D Animation (Sprite Library + Sprite Resolver) with URP Lit Sprite shader and normal map",
+    "pipeline": "Unity 2D Animation (Sprite Library + Sprite Resolver) with URP Lit Sprite shader and SG_InkSlash_Modular.shadergraph via MaterialPropertyBlock",
     "modularSlots": ["head_hair", "robe_torso", "robe_sleeves", "robe_lower_hem", "sash_emblem", "weapon_main", "weapon_offhand_or_scabbard", "back_cloak_or_mantle"]
   },
   "factions": [
@@ -14,12 +23,13 @@
       "name": "Quiet Village (Unaffiliated)",
       "koreanName": "Goyochon",
       "uiTheme": {
-        "name": "Weathered Ink and Bronze",
-        "primaryHex": "#2C2B29",
-        "secondaryHex": "#8C6D46",
-        "accentHex": "#C7A26B",
-        "inkWashHex": "#1A1917",
-        "parchmentHex": "#EAE3D2"
+        "name": "Weathered Ink & Bronze",
+        "stylesheet": "Theme_Unaffiliated.uss",
+        "bgPanelHex": "#1C1A17",
+        "primaryHex": "#1C1A17",
+        "secondaryHex": "#B08D57",
+        "accentHex": "#D8C7A6",
+        "textPrimaryHex": "#F2ECE1"
       },
       "entryTrial": null,
       "starterKit": {
@@ -33,7 +43,7 @@
           {
             "id": "skill_unaff_01",
             "name": "Rough-Hewn Slash",
-            "type": "active_melee",
+            "slot": 1,
             "cooldownSec": 4.0,
             "qiCost": 15,
             "damageMultiplier": 1.55,
@@ -45,7 +55,7 @@
           {
             "id": "skill_unaff_02",
             "name": "Desperate Step",
-            "type": "active_dash",
+            "slot": 2,
             "cooldownSec": 7.0,
             "qiCost": 20,
             "damageMultiplier": 1.25,
@@ -62,12 +72,13 @@
       "name": "Orthodox Alliance",
       "koreanName": "Jeongpa",
       "uiTheme": {
-        "name": "Jade and Gold",
-        "primaryHex": "#1F5C4E",
-        "secondaryHex": "#C8A44D",
-        "accentHex": "#5ED1B2",
-        "inkWashHex": "#122420",
-        "parchmentHex": "#F2EFE6"
+        "name": "Jade & Gold",
+        "stylesheet": "Theme_Orthodox.uss",
+        "bgPanelHex": "#141F1C",
+        "primaryHex": "#141F1C",
+        "secondaryHex": "#2E8B6E",
+        "accentHex": "#D4AF37",
+        "textPrimaryHex": "#F4F7F5"
       },
       "entryTrial": {
         "id": "trial_faction_orthodox",
@@ -85,12 +96,13 @@
       "name": "Heavenly Demon Cult",
       "koreanName": "Ma-Gyo",
       "uiTheme": {
-        "name": "Obsidian and Crimson",
-        "primaryHex": "#19151A",
-        "secondaryHex": "#9E1B24",
-        "accentHex": "#E63946",
-        "inkWashHex": "#0E0A0D",
-        "parchmentHex": "#DDD5D2"
+        "name": "Obsidian & Crimson",
+        "stylesheet": "Theme_Cult.uss",
+        "bgPanelHex": "#161012",
+        "primaryHex": "#161012",
+        "secondaryHex": "#B81D24",
+        "accentHex": "#E05A47",
+        "textPrimaryHex": "#F5EBEB"
       },
       "entryTrial": {
         "id": "trial_faction_cult",
@@ -106,236 +118,240 @@
   "organizations": [
     {
       "orgIndex": 0,
-      "id": "namgung_clan",
+      "id": "namgung",
       "name": "Namgung Clan",
       "factionId": "orthodox_alliance",
-      "archetype": "Direct swordsmanship; burst",
+      "archetype": "Direct swordsmanship, burst",
       "primaryWeapon": "sword",
       "craftingSynergyStation": "blacksmith_forge",
       "craftingBonusPercent": 8,
-      "modularRobeSetId": "robe_namgung_azure_gold",
+      "modularRobeSetId": "robe_namgung_cyan_white",
       "weaponSpriteId": "wpn_namgung_imperial_sword",
-      "vfxPalette": { "primaryHex": "#3A86FF", "secondaryHex": "#FFD166", "inkHex": "#0B1D3A" },
+      "vfxPalette": { "name": "Electric Cyan", "primaryHex": "#38BDF8", "accentHex": "#FFFFFF", "inkHex": "#0B1D3A" },
       "entryRequirement": {
-        "summary": "Sword Proficiency Lv. 3 + land three timed parries in a 1v1 Sword Intent duel",
+        "summary": "Sword Proficiency Lv. 3 + land 3 timed parries in a 1v1 Sword Intent duel",
         "checks": [
           { "type": "weapon_proficiency", "weapon": "sword", "minLevel": 3 },
           { "type": "trial_mechanic", "trialId": "trial_org_namgung", "mechanic": "timed_parry", "requiredCount": 3, "mode": "1v1_duel" }
         ]
       },
-      "statModifiers": { "attackPercent": 8, "critDamagePercent": 10, "defensePercent": 0, "maxHpPercent": 0, "moveSpeedPercent": 0 },
       "passive": {
         "id": "passive_namgung_sword_intent",
-        "name": "Emperor's Sword Intent",
-        "description": "Every 3rd basic strike or successful timed parry grants Sword Intent (+22% damage on your next active skill, stacks up to 2).",
-        "effects": { "triggerEveryNHits": 3, "alsoTriggersOnParry": true, "nextSkillDamageBonusPercent": 22, "maxStacks": 2 }
+        "name": "Sword Intent",
+        "description": "Every 4th basic attack deals +40% bonus damage.",
+        "effects": { "triggerEveryNHits": 4, "bonusDamagePercent": 40 }
       },
       "starterSkills": [
         {
           "id": "skill_namgung_01",
-          "name": "Heaven-Splitting Thrust",
+          "name": "Azure Thrust",
           "slot": 1,
           "cooldownSec": 6.0,
-          "qiCost": 24,
-          "damageMultiplier": 2.40,
+          "qiCost": 20,
+          "damageMultiplier": 1.90,
           "hitCount": 1,
-          "rangeMeters": 3.2,
-          "aoeShape": "line_pierce",
-          "guardBreakValue": 25,
-          "statusEffect": { "type": "armor_shred", "valuePercent": 12, "durationSec": 4.0 }
+          "perHitMultiplier": 1.90,
+          "rangeMeters": 3.4,
+          "aoeShape": "linear_pierce",
+          "description": "190% ATK linear pierce",
+          "statusEffect": null
         },
         {
           "id": "skill_namgung_02",
-          "name": "Creation Sword Wave",
+          "name": "Heavenly Thunder Slash",
           "slot": 2,
-          "cooldownSec": 11.0,
-          "qiCost": 38,
-          "damageMultiplier": 3.85,
-          "hitCount": 2,
-          "rangeMeters": 4.0,
-          "aoeShape": "wide_arc",
-          "guardBreakValue": 40,
-          "statusEffect": { "type": "burst_crit_bonus", "valuePercent": 20, "durationSec": 0.1 }
+          "cooldownSec": 16.0,
+          "qiCost": 40,
+          "damageMultiplier": 3.40,
+          "hitCount": 1,
+          "perHitMultiplier": 3.40,
+          "rangeMeters": 3.8,
+          "aoeShape": "burst_slash",
+          "description": "340% ATK burst; +30% vs. staggered foes",
+          "statusEffect": { "type": "bonus_vs_staggered", "bonusDamagePercent": 30 }
         }
       ]
     },
     {
       "orgIndex": 1,
-      "id": "mount_hua_sect",
+      "id": "mount_hua",
       "name": "Mount Hua Sect",
       "factionId": "orthodox_alliance",
-      "archetype": "Speed; sword combos",
+      "archetype": "Speed, sword combos",
       "primaryWeapon": "sword",
       "craftingSynergyStation": null,
       "craftingBonusPercent": 0,
-      "modularRobeSetId": "robe_mounthua_plum_white",
+      "modularRobeSetId": "robe_mounthua_plum_ink",
       "weaponSpriteId": "wpn_mounthua_plum_sword",
-      "vfxPalette": { "primaryHex": "#E85D75", "secondaryHex": "#FFE3E8", "inkHex": "#2B0F17" },
+      "vfxPalette": { "name": "Plum Pink", "primaryHex": "#F472B6", "accentHex": "#141418", "inkHex": "#2B0F17" },
       "entryRequirement": {
-        "summary": "Sword Proficiency Lv. 3 + clear a timed speed trial before the incense burns out",
+        "summary": "Sword Proficiency Lv. 3 + clear a timed speed-trial before the incense burns out",
         "checks": [
           { "type": "weapon_proficiency", "weapon": "sword", "minLevel": 3 },
-          { "type": "trial_mechanic", "trialId": "trial_org_mounthua", "mechanic": "timed_clear", "timeLimitSec": 45 }
+          { "type": "trial_mechanic", "trialId": "trial_org_mount_hua", "mechanic": "timed_speed_trial", "timeLimitSec": 45 }
         ]
       },
-      "statModifiers": { "attackPercent": 5, "critRatePercent": 5, "moveSpeedPercent": 8, "attackSpeedPercent": 10 },
       "passive": {
-        "id": "passive_mounthua_plum_blossom",
-        "name": "Twenty-Four Plum Petals",
-        "description": "Consecutive sword hits build Petal Flow (+3% Attack Speed & +2% Skill Haste per stack, up to 5 stacks for 4s).",
-        "effects": { "attackSpeedPerStackPercent": 3, "skillHastePerStackPercent": 2, "maxStacks": 5, "durationSec": 4.0 }
+        "id": "passive_mount_hua_plum_velocity",
+        "name": "Plum Velocity",
+        "description": "+12% Attack Speed; crits reduce Skill 1 CD by 0.5s.",
+        "effects": { "attackSpeedPercent": 12, "critSkill1CooldownReductionSec": 0.5 }
       },
       "starterSkills": [
         {
-          "id": "skill_mounthua_01",
-          "name": "Falling Blossom Flurry",
+          "id": "skill_mount_hua_01",
+          "name": "Falling Petals",
           "slot": 1,
-          "cooldownSec": 5.0,
+          "cooldownSec": 6.0,
           "qiCost": 20,
-          "damageMultiplier": 2.10,
-          "hitCount": 4,
+          "damageMultiplier": 1.95,
+          "hitCount": 3,
+          "perHitMultiplier": 0.65,
           "rangeMeters": 2.8,
-          "aoeShape": "cone_fast",
-          "guardBreakValue": 16,
-          "statusEffect": { "type": "petal_mark", "valuePercent": 10, "durationSec": 4.0 }
+          "aoeShape": "combo_cone",
+          "description": "3-hit combo (65% ATK each)",
+          "statusEffect": null
         },
         {
-          "id": "skill_mounthua_02",
-          "name": "Plum Phantom Dance",
+          "id": "skill_mount_hua_02",
+          "name": "Plum Blossom Flurry",
           "slot": 2,
-          "cooldownSec": 10.0,
-          "qiCost": 34,
-          "damageMultiplier": 3.55,
+          "cooldownSec": 15.0,
+          "qiCost": 38,
+          "damageMultiplier": 3.30,
           "hitCount": 6,
-          "rangeMeters": 3.8,
-          "aoeShape": "dash_multi_slash",
-          "guardBreakValue": 24,
-          "statusEffect": { "type": "cooldown_refund_on_crit_sec", "value": 1.2, "durationSec": 0.1 }
+          "perHitMultiplier": 0.55,
+          "rangeMeters": 4.0,
+          "aoeShape": "rapid_dash_flurry",
+          "description": "6-hit rapid dash (55% ATK/hit) + 2s speed buff",
+          "statusEffect": { "type": "speed_buff", "valuePercent": 20, "durationSec": 2.0 }
         }
       ]
     },
     {
       "orgIndex": 2,
-      "id": "wudang_sect",
+      "id": "wudang",
       "name": "Wudang Sect",
       "factionId": "orthodox_alliance",
-      "archetype": "Balanced internal arts; counters",
+      "archetype": "Balanced internal arts, counters",
       "primaryWeapon": "sword",
       "craftingSynergyStation": null,
       "craftingBonusPercent": 0,
-      "modularRobeSetId": "robe_wudang_taiji_indigo",
+      "modularRobeSetId": "robe_wudang_teal_gold",
       "weaponSpriteId": "wpn_wudang_taiji_sword",
-      "vfxPalette": { "primaryHex": "#7EC8E3", "secondaryHex": "#F5F7FA", "inkHex": "#162436" },
+      "vfxPalette": { "name": "Jade Teal", "primaryHex": "#2DD4BF", "accentHex": "#D4AF37", "inkHex": "#102424" },
       "entryRequirement": {
         "summary": "Minimum Internal Energy (Qi) threshold + survive a counter-stance duel",
         "checks": [
-          { "type": "stat_threshold", "stat": "internalEnergy", "minValue": 300 },
-          { "type": "trial_mechanic", "trialId": "trial_org_wudang", "mechanic": "counter_stance_survival", "durationSec": 45 }
+          { "type": "stat_threshold", "stat": "internalEnergy", "minValue": 280 },
+          { "type": "trial_mechanic", "trialId": "trial_org_wudang", "mechanic": "counter_stance_duel", "durationSec": 30 }
         ]
       },
-      "statModifiers": { "internalEnergyPercent": 12, "defensePercent": 5, "attackPercent": 4 },
       "passive": {
-        "id": "passive_wudang_taiji",
-        "name": "Soft Overcomes Hard",
-        "description": "Regenerate +18% Internal Energy in combat; parrying or absorbing damage reflects 30% as Taiji Qi and extends parry window by 0.08s.",
-        "effects": { "qiRegenBonusPercent": 18, "reflectDamagePercent": 30, "parryWindowBonusSec": 0.08 }
+        "id": "passive_wudang_taiji_flow",
+        "name": "Taiji Flow",
+        "description": "+10% Qi regen; 15% of damage taken reflects as Qi damage.",
+        "effects": { "qiRegenPercent": 10, "damageReflectPercent": 15 }
       },
       "starterSkills": [
         {
           "id": "skill_wudang_01",
-          "name": "Taiji Circle Deflection",
+          "name": "Circular Deflect",
           "slot": 1,
-          "cooldownSec": 6.5,
+          "cooldownSec": 7.0,
           "qiCost": 22,
-          "damageMultiplier": 2.20,
-          "hitCount": 2,
-          "rangeMeters": 3.0,
-          "aoeShape": "circle_counter",
-          "guardBreakValue": 22,
-          "statusEffect": { "type": "counter_stance_shield", "shieldMaxHpPercent": 12, "durationSec": 2.0 }
+          "damageMultiplier": 1.50,
+          "hitCount": 1,
+          "perHitMultiplier": 1.50,
+          "rangeMeters": 2.8,
+          "aoeShape": "parry_circle",
+          "description": "150% ATK + 2s parry shield",
+          "statusEffect": { "type": "parry_shield", "durationSec": 2.0 }
         },
         {
           "id": "skill_wudang_02",
-          "name": "Cloud-Dispelling Palm & Sword",
+          "name": "Yin-Yang Reversal",
           "slot": 2,
-          "cooldownSec": 11.0,
-          "qiCost": 36,
-          "damageMultiplier": 3.45,
-          "hitCount": 3,
-          "rangeMeters": 4.2,
-          "aoeShape": "twin_spiral_wave",
-          "guardBreakValue": 30,
-          "statusEffect": { "type": "attack_down_debuff", "valuePercent": 15, "durationSec": 4.5 }
+          "cooldownSec": 16.0,
+          "qiCost": 38,
+          "damageMultiplier": 2.60,
+          "hitCount": 1,
+          "perHitMultiplier": 2.60,
+          "rangeMeters": 4.0,
+          "aoeShape": "cone",
+          "description": "260% ATK cone + 20% enemy ATK debuff (5s)",
+          "statusEffect": { "type": "enemy_atk_debuff", "valuePercent": 20, "durationSec": 5.0 }
         }
       ]
     },
     {
       "orgIndex": 3,
-      "id": "shaolin_sect",
+      "id": "shaolin",
       "name": "Shaolin Sect",
       "factionId": "orthodox_alliance",
-      "archetype": "Defense; body refinement",
+      "archetype": "Defense, body refinement",
       "primaryWeapon": "staff",
       "craftingSynergyStation": "blacksmith_forge",
       "craftingBonusPercent": 8,
-      "modularRobeSetId": "robe_shaolin_saffron_ash",
+      "modularRobeSetId": "robe_shaolin_gold_bronze",
       "weaponSpriteId": "wpn_shaolin_iron_staff",
-      "vfxPalette": { "primaryHex": "#E09F3E", "secondaryHex": "#FFF3B0", "inkHex": "#2E1F0F" },
+      "vfxPalette": { "name": "Temple Gold", "primaryHex": "#F59E0B", "accentHex": "#B08D57", "inkHex": "#2E1F0F" },
       "entryRequirement": {
-        "summary": "Body Tempering / HP threshold + endure 30 seconds against an iron-staff monk",
+        "summary": "Body Tempering / HP threshold + endure 30s against an iron-staff monk",
         "checks": [
-          { "type": "stat_threshold", "stat": "maxHp", "minValue": 1600 },
+          { "type": "stat_threshold", "stat": "maxHp", "minValue": 1450 },
           { "type": "trial_mechanic", "trialId": "trial_org_shaolin", "mechanic": "endure_iron_staff_monk", "durationSec": 30 }
         ]
       },
-      "statModifiers": { "maxHpPercent": 14, "defensePercent": 14, "attackPercent": 0 },
       "passive": {
-        "id": "passive_shaolin_golden_bell",
-        "name": "Golden Bell Body",
-        "description": "Reduces incoming damage by 10% and converts 18% of Defense into Bonus Attack Power.",
-        "effects": { "damageReductionPercent": 10, "defenseToAttackConversionPercent": 18 }
+        "id": "passive_shaolin_vajra_body",
+        "name": "Vajra Body",
+        "description": "+15% Max HP & +10% DEF.",
+        "effects": { "maxHpPercent": 15, "defensePercent": 10 }
       },
       "starterSkills": [
         {
           "id": "skill_shaolin_01",
-          "name": "Arhat Sweeping Staff",
+          "name": "Arhat Palm",
           "slot": 1,
-          "cooldownSec": 6.0,
-          "qiCost": 22,
-          "damageMultiplier": 2.15,
-          "hitCount": 2,
-          "rangeMeters": 3.2,
-          "aoeShape": "360_sweep",
-          "guardBreakValue": 32,
-          "statusEffect": { "type": "defense_buff", "valuePercent": 20, "durationSec": 4.0 }
+          "cooldownSec": 7.0,
+          "qiCost": 20,
+          "damageMultiplier": 1.60,
+          "hitCount": 1,
+          "perHitMultiplier": 1.60,
+          "rangeMeters": 2.8,
+          "aoeShape": "palm_strike",
+          "description": "160% ATK + brief knockback",
+          "statusEffect": { "type": "knockback", "distanceMeters": 1.5, "durationSec": 0.4 }
         },
         {
           "id": "skill_shaolin_02",
-          "name": "Vajra Quake Slam",
+          "name": "Golden Bell Ward",
           "slot": 2,
-          "cooldownSec": 12.0,
-          "qiCost": 38,
-          "damageMultiplier": 3.50,
+          "cooldownSec": 18.0,
+          "qiCost": 40,
+          "damageMultiplier": 2.00,
           "hitCount": 1,
-          "rangeMeters": 3.6,
-          "aoeShape": "ground_shockwave",
-          "guardBreakValue": 48,
-          "statusEffect": { "type": "stun", "durationSec": 1.2 }
+          "perHitMultiplier": 2.00,
+          "rangeMeters": 3.5,
+          "aoeShape": "shockwave_aoe",
+          "description": "25% Max HP shield (5s) + 200% ATK shockwave",
+          "statusEffect": { "type": "max_hp_shield", "shieldMaxHpPercent": 25, "durationSec": 5.0 }
         }
       ]
     },
     {
       "orgIndex": 4,
-      "id": "tang_clan",
+      "id": "tang",
       "name": "Tang Clan",
       "factionId": "orthodox_alliance",
-      "archetype": "Poison; hidden weapons; traps",
+      "archetype": "Poison, hidden weapons, traps",
       "primaryWeapon": "hidden_weapon",
       "craftingSynergyStation": "alchemy_furnace",
       "craftingBonusPercent": 10,
-      "modularRobeSetId": "robe_tang_jade_violet",
+      "modularRobeSetId": "robe_tang_violet_jade",
       "weaponSpriteId": "wpn_tang_needle_fan",
-      "vfxPalette": { "primaryHex": "#2EC4B6", "secondaryHex": "#9B5DE5", "inkHex": "#141024" },
+      "vfxPalette": { "name": "Venom Violet", "primaryHex": "#A855F7", "accentHex": "#2E8B6E", "inkHex": "#141024" },
       "entryRequirement": {
         "summary": "Hidden Weapon Lv. 3 + brew a Basic Antidote / Poison Vial via Alchemy",
         "checks": [
@@ -343,54 +359,55 @@
           { "type": "craft_item", "station": "alchemy_furnace", "itemIdsAny": ["basic_antidote", "basic_poison_vial"], "quantity": 1 }
         ]
       },
-      "statModifiers": { "attackPercent": 4, "critRatePercent": 4, "evasionPercent": 5 },
       "passive": {
-        "id": "passive_tang_ten_thousand_poisons",
-        "name": "Sichuan Venom Mastery",
-        "description": "Attacks apply Jade Venom (dealing 18% ATK per sec for 4s, stacks up to 5) and grant +10% Alchemy Furnace yield.",
-        "effects": { "dotDamagePerSecAtkPercent": 18, "dotDurationSec": 4.0, "maxStacks": 5, "alchemyYieldBonusPercent": 10 }
+        "id": "passive_tang_venom_craft",
+        "name": "Venom Craft",
+        "description": "Attacks apply 1 stack of Poison (3% ATK/s, max 5 stacks).",
+        "effects": { "poisonAtkPerSecPercent": 3, "maxStacks": 5, "stacksPerAttack": 1 }
       },
       "starterSkills": [
         {
           "id": "skill_tang_01",
-          "name": "Rain of Thousand Needles",
+          "name": "Hidden Needle Fan",
           "slot": 1,
-          "cooldownSec": 5.5,
-          "qiCost": 22,
-          "damageMultiplier": 1.85,
-          "hitCount": 5,
-          "rangeMeters": 5.2,
+          "cooldownSec": 6.0,
+          "qiCost": 20,
+          "damageMultiplier": 1.80,
+          "hitCount": 3,
+          "perHitMultiplier": 0.60,
+          "rangeMeters": 5.0,
           "aoeShape": "ranged_fan",
-          "guardBreakValue": 14,
-          "statusEffect": { "type": "poison_stacks", "stacks": 2, "durationSec": 4.0 }
+          "description": "3 needles (60% ATK each) + 2 Poison stacks",
+          "statusEffect": { "type": "poison_stacks", "stacks": 2 }
         },
         {
           "id": "skill_tang_02",
-          "name": "Violet Miasma Snare",
+          "name": "Venom Mist Trap",
           "slot": 2,
-          "cooldownSec": 11.5,
-          "qiCost": 36,
-          "damageMultiplier": 2.95,
+          "cooldownSec": 15.0,
+          "qiCost": 38,
+          "damageMultiplier": 1.80,
           "hitCount": 4,
+          "perHitMultiplier": 0.45,
           "rangeMeters": 4.8,
-          "aoeShape": "ground_trap_zone",
-          "guardBreakValue": 20,
-          "statusEffect": { "type": "slow_and_poison_detonate", "slowPercent": 30, "bonusPerStackMultiplier": 0.25, "durationSec": 4.0 }
+          "aoeShape": "ground_zone_25d",
+          "description": "2.5D ground zone (4s), 45% ATK/s + 20% Slow",
+          "statusEffect": { "type": "ground_dot_and_slow", "dotAtkPerSecPercent": 45, "slowPercent": 20, "durationSec": 4.0 }
         }
       ]
     },
     {
       "orgIndex": 5,
-      "id": "zhuge_clan",
+      "id": "zhuge",
       "name": "Zhuge Clan",
       "factionId": "orthodox_alliance",
-      "archetype": "Strategy; formations; support",
+      "archetype": "Strategy, formations, support",
       "primaryWeapon": "feather_fan",
       "craftingSynergyStation": "formation_workshop",
       "craftingBonusPercent": 12,
-      "modularRobeSetId": "robe_zhuge_ivory_celadon",
+      "modularRobeSetId": "robe_zhuge_indigo_gold",
       "weaponSpriteId": "wpn_zhuge_bagua_fan",
-      "vfxPalette": { "primaryHex": "#64DFDF", "secondaryHex": "#F4D35E", "inkHex": "#162126" },
+      "vfxPalette": { "name": "Astral Indigo", "primaryHex": "#6366F1", "accentHex": "#D4AF37", "inkHex": "#14162E" },
       "entryRequirement": {
         "summary": "Solve a 2.5D Formation Array positioning puzzle + minimum Insight",
         "checks": [
@@ -398,312 +415,318 @@
           { "type": "stat_threshold", "stat": "insight", "minValue": 25 }
         ]
       },
-      "statModifiers": { "internalEnergyPercent": 10, "defensePercent": 4, "critRatePercent": 3 },
       "passive": {
-        "id": "passive_zhuge_bagua_tactics",
-        "name": "Eight Trigrams Foresight",
-        "description": "Standing inside your own Formation increases ATK & Qi/sec by 15%; boosts Formation Workshop output and War Kit effectiveness by 12%.",
-        "effects": { "inFormationAtkBonusPercent": 15, "inFormationQiBonusPercent": 15, "formationCraftBonusPercent": 12 }
+        "id": "passive_zhuge_tacticians_eye",
+        "name": "Tactician's Eye",
+        "description": "+10% Skill Haste for self and co-op party.",
+        "effects": { "skillHastePercent": 10, "appliesToCoopParty": true }
       },
       "starterSkills": [
         {
           "id": "skill_zhuge_01",
-          "name": "Bagua Binding Sigil",
+          "name": "Feather Fan Gust",
           "slot": 1,
-          "cooldownSec": 6.5,
-          "qiCost": 24,
-          "damageMultiplier": 2.05,
-          "hitCount": 2,
-          "rangeMeters": 5.0,
-          "aoeShape": "ground_sigil",
-          "guardBreakValue": 20,
-          "statusEffect": { "type": "vulnerability_debuff", "damageTakenIncreasePercent": 14, "durationSec": 5.0 }
+          "cooldownSec": 7.0,
+          "qiCost": 22,
+          "damageMultiplier": 1.70,
+          "hitCount": 1,
+          "perHitMultiplier": 1.70,
+          "rangeMeters": 4.6,
+          "aoeShape": "aoe_pull",
+          "description": "170% ATK AoE + pulls enemies inward",
+          "statusEffect": { "type": "inward_pull", "radiusMeters": 3.0 }
         },
         {
           "id": "skill_zhuge_02",
-          "name": "Formation of Shifting Stars",
+          "name": "Eight Trigrams Array",
           "slot": 2,
-          "cooldownSec": 12.0,
-          "qiCost": 38,
-          "damageMultiplier": 3.30,
-          "hitCount": 4,
-          "rangeMeters": 5.2,
-          "aoeShape": "persistent_array_zone",
-          "guardBreakValue": 28,
-          "statusEffect": { "type": "ally_atk_def_zone_buff", "valuePercent": 12, "durationSec": 6.0 }
+          "cooldownSec": 18.0,
+          "qiCost": 40,
+          "damageMultiplier": 1.50,
+          "hitCount": 1,
+          "perHitMultiplier": 1.50,
+          "rangeMeters": 5.0,
+          "aoeShape": "ground_zone_25d",
+          "description": "2.5D ground zone (6s); +20% ATK inside, -15% enemy DEF",
+          "statusEffect": { "type": "trigrams_zone", "allyAtkBonusPercent": 20, "enemyDefDebuffPercent": 15, "durationSec": 6.0 }
         }
       ]
     },
     {
       "orgIndex": 6,
-      "id": "beggars_sect",
+      "id": "beggars",
       "name": "Beggars' Sect",
       "factionId": "orthodox_alliance",
-      "archetype": "Mobility; intel; disruption",
+      "archetype": "Mobility, intel, disruption",
       "primaryWeapon": "fist_palm",
       "craftingSynergyStation": null,
       "craftingBonusPercent": 0,
-      "modularRobeSetId": "robe_beggars_patched_ochre",
+      "modularRobeSetId": "robe_beggars_amber_slate",
       "weaponSpriteId": "wpn_beggars_bamboo_wraps",
-      "vfxPalette": { "primaryHex": "#D4A373", "secondaryHex": "#52B788", "inkHex": "#211A14" },
+      "vfxPalette": { "name": "Amber Dust", "primaryHex": "#D97706", "accentHex": "#64748B", "inkHex": "#211A14" },
       "entryRequirement": {
-        "summary": "Fist/Palm Lv. 3 + complete three Quiet Village rumor / scouting missions",
+        "summary": "Fist/Palm Lv. 3 + complete 3 Quiet Village rumor/scouting missions",
         "checks": [
           { "type": "weapon_proficiency", "weapon": "fist_palm", "minLevel": 3 },
           { "type": "complete_missions", "missionTag": "quiet_village_rumor_scouting", "requiredCount": 3 }
         ]
       },
-      "statModifiers": { "moveSpeedPercent": 10, "evasionPercent": 6, "attackPercent": 5 },
       "passive": {
-        "id": "passive_beggars_street_intel",
-        "name": "Thousand Eyes of the Alley",
-        "description": "Scouting & idle loot drops +12%; dodging or interrupting an enemy grants +18% Attack for 3.5s.",
-        "effects": { "scoutingLootBonusPercent": 12, "postDodgeOrInterruptAtkBonusPercent": 18, "durationSec": 3.5 }
+        "id": "passive_beggars_vagabond_step",
+        "name": "Vagabond Step",
+        "description": "+15% Move Speed & +8% Evasion.",
+        "effects": { "moveSpeedPercent": 15, "evasionPercent": 8 }
       },
       "starterSkills": [
         {
           "id": "skill_beggars_01",
-          "name": "Dog-Beating Trip Strike",
+          "name": "Dog-Beating Sweep",
           "slot": 1,
-          "cooldownSec": 5.5,
+          "cooldownSec": 6.0,
           "qiCost": 20,
-          "damageMultiplier": 2.05,
-          "hitCount": 2,
+          "damageMultiplier": 1.75,
+          "hitCount": 1,
+          "perHitMultiplier": 1.75,
           "rangeMeters": 3.0,
-          "aoeShape": "lunge_disrupt",
-          "guardBreakValue": 28,
-          "statusEffect": { "type": "interrupt_and_slow", "slowPercent": 25, "durationSec": 2.5 }
+          "aoeShape": "sweep_arc",
+          "description": "175% ATK arc + Interrupts casts",
+          "statusEffect": { "type": "interrupt_cast", "triggersExposedOnRedFlash": true }
         },
         {
           "id": "skill_beggars_02",
-          "name": "Subduing Dragon Palm",
+          "name": "Dragon Subduing Palm",
           "slot": 2,
-          "cooldownSec": 10.5,
-          "qiCost": 35,
-          "damageMultiplier": 3.60,
+          "cooldownSec": 16.0,
+          "qiCost": 38,
+          "damageMultiplier": 3.10,
           "hitCount": 1,
+          "perHitMultiplier": 3.10,
           "rangeMeters": 3.8,
-          "aoeShape": "dragon_palm_cone",
-          "guardBreakValue": 38,
-          "statusEffect": { "type": "knockback_and_disrupt", "distanceMeters": 1.8, "durationSec": 0.5 }
+          "aoeShape": "heavy_shockwave",
+          "description": "310% ATK heavy shockwave + Armor Break (4s)",
+          "statusEffect": { "type": "armor_break", "defReductionPercent": 20, "durationSec": 4.0 }
         }
       ]
     },
     {
       "orgIndex": 7,
-      "id": "blood_demon_hall",
+      "id": "blood_demon",
       "name": "Blood Demon Hall",
       "factionId": "heavenly_demon_cult",
-      "archetype": "Lifesteal; berserker sustain",
+      "archetype": "Lifesteal, berserker sustain",
       "primaryWeapon": "saber",
       "craftingSynergyStation": "alchemy_furnace",
       "craftingBonusPercent": 8,
-      "modularRobeSetId": "robe_blood_crimson_obsidian",
+      "modularRobeSetId": "robe_blood_crimson_black",
       "weaponSpriteId": "wpn_blood_crimson_saber",
-      "vfxPalette": { "primaryHex": "#C1121F", "secondaryHex": "#FF4D6D", "inkHex": "#140406" },
+      "vfxPalette": { "name": "Blood Crimson", "primaryHex": "#DC2626", "accentHex": "#111111", "inkHex": "#140406" },
       "entryRequirement": {
         "summary": "Clear a duel after dropping below 30% HP",
         "checks": [
-          { "type": "trial_mechanic", "trialId": "trial_org_blood", "mechanic": "win_after_below_hp_percent", "thresholdPercent": 30 }
+          { "type": "trial_mechanic", "trialId": "trial_org_blood_demon", "mechanic": "win_after_below_hp_percent", "thresholdPercent": 30 }
         ]
       },
-      "statModifiers": { "maxHpPercent": 8, "attackPercent": 6, "lifestealPercent": 6 },
       "passive": {
-        "id": "passive_blood_crimson_frenzy",
-        "name": "Crimson Bloodlust",
-        "description": "Gain +0.4% Attack and +0.25% Lifesteal for every 1% missing HP (capped at 70% missing HP).",
-        "effects": { "atkPerMissingHpPercent": 0.4, "lifestealPerMissingHpPercent": 0.25, "maxMissingHpCapPercent": 70 }
+        "id": "passive_blood_demon_bloodlust",
+        "name": "Bloodlust",
+        "description": "+8% Lifesteal; gain up to +20% ATK as HP drops.",
+        "effects": { "lifestealPercent": 8, "maxMissingHpAtkBonusPercent": 20 }
       },
       "starterSkills": [
         {
-          "id": "skill_blood_01",
-          "name": "Crimson Fang Rend",
+          "id": "skill_blood_demon_01",
+          "name": "Crimson Rend",
           "slot": 1,
-          "cooldownSec": 5.5,
+          "cooldownSec": 6.0,
           "qiCost": 20,
-          "damageMultiplier": 2.25,
-          "hitCount": 2,
+          "damageMultiplier": 1.85,
+          "hitCount": 1,
+          "perHitMultiplier": 1.85,
           "rangeMeters": 3.0,
-          "aoeShape": "wide_slash",
-          "guardBreakValue": 22,
-          "statusEffect": { "type": "lifesteal_heal_of_damage", "valuePercent": 22, "durationSec": 0.1 }
+          "aoeShape": "slash",
+          "description": "185% ATK + heals for 25% of damage dealt",
+          "statusEffect": { "type": "heal_percent_of_damage", "valuePercent": 25 }
         },
         {
-          "id": "skill_blood_02",
-          "name": "Blood Sea Eruption",
+          "id": "skill_blood_demon_02",
+          "name": "Blood Sea Wave",
           "slot": 2,
-          "cooldownSec": 11.0,
-          "qiCost": 34,
-          "damageMultiplier": 3.70,
-          "hitCount": 3,
-          "rangeMeters": 3.6,
-          "aoeShape": "crimson_nova",
-          "guardBreakValue": 30,
-          "statusEffect": { "type": "bleed_and_self_hp_cost", "selfHpCostPercent": 8, "bleedAtkPerSecPercent": 24, "durationSec": 4.0 }
+          "cooldownSec": 16.0,
+          "qiCost": 38,
+          "damageMultiplier": 3.00,
+          "hitCount": 1,
+          "perHitMultiplier": 3.00,
+          "rangeMeters": 4.0,
+          "aoeShape": "wide_slash",
+          "description": "300% ATK wide slash + 4s Bleed (120% ATK total)",
+          "statusEffect": { "type": "bleed", "totalAtkPercent": 120, "durationSec": 4.0 }
         }
       ]
     },
     {
       "orgIndex": 8,
-      "id": "shadow_demon_hall",
+      "id": "shadow_demon",
       "name": "Shadow Demon Hall",
       "factionId": "heavenly_demon_cult",
-      "archetype": "Critical burst; evasion; stealth",
+      "archetype": "Crit burst, evasion, stealth",
       "primaryWeapon": "hidden_weapon",
       "craftingSynergyStation": null,
       "craftingBonusPercent": 0,
-      "modularRobeSetId": "robe_shadow_night_ash",
+      "modularRobeSetId": "robe_shadow_purple_silver",
       "weaponSpriteId": "wpn_shadow_twin_daggers",
-      "vfxPalette": { "primaryHex": "#7209B7", "secondaryHex": "#B5179E", "inkHex": "#0A0710" },
+      "vfxPalette": { "name": "Abyssal Purple", "primaryHex": "#7E22CE", "accentHex": "#CBD5E1", "inkHex": "#0A0710" },
       "entryRequirement": {
-        "summary": "Manually evade five telegraphed strikes without taking damage",
+        "summary": "Manually evade 5 telegraphed strikes without taking damage",
         "checks": [
-          { "type": "trial_mechanic", "trialId": "trial_org_shadow", "mechanic": "manual_evade_telegraphs", "requiredCount": 5, "zeroDamageTaken": true }
+          { "type": "trial_mechanic", "trialId": "trial_org_shadow_demon", "mechanic": "manual_evade_telegraphs", "requiredCount": 5, "zeroDamageTaken": true }
         ]
       },
-      "statModifiers": { "critRatePercent": 8, "critDamagePercent": 12, "evasionPercent": 8 },
       "passive": {
-        "id": "passive_shadow_veil",
-        "name": "Phantom Execution",
-        "description": "Manual evades or stealth activations guarantee a Critical Hit on your next strike within 3s with +25% bonus Crit Damage.",
-        "effects": { "guaranteedCritAfterEvade": true, "bonusCritDamagePercent": 25, "windowSec": 3.0 }
+        "id": "passive_shadow_demon_phantom_step",
+        "name": "Phantom Step",
+        "description": "+10% Crit Rate; manual dodges guarantee next hit Crits.",
+        "effects": { "critRatePercent": 10, "manualDodgeGuaranteesNextCrit": true }
       },
       "starterSkills": [
         {
-          "id": "skill_shadow_01",
-          "name": "Nightstep Ambush",
+          "id": "skill_shadow_demon_01",
+          "name": "Shadow Blink",
           "slot": 1,
-          "cooldownSec": 6.0,
+          "cooldownSec": 7.0,
           "qiCost": 22,
-          "damageMultiplier": 2.35,
-          "hitCount": 2,
-          "rangeMeters": 4.0,
-          "aoeShape": "blink_backstab",
-          "guardBreakValue": 18,
-          "statusEffect": { "type": "stealth_untargetable", "durationSec": 1.2 }
+          "damageMultiplier": 1.95,
+          "hitCount": 1,
+          "perHitMultiplier": 1.95,
+          "rangeMeters": 4.2,
+          "aoeShape": "teleport_backstab",
+          "description": "Teleport behind target for 195% ATK",
+          "statusEffect": { "type": "teleport_behind_target" }
         },
         {
-          "id": "skill_shadow_02",
-          "name": "Eclipse Severance",
+          "id": "skill_shadow_demon_02",
+          "name": "Thousand Shadows Cut",
           "slot": 2,
-          "cooldownSec": 11.5,
+          "cooldownSec": 15.0,
           "qiCost": 38,
-          "damageMultiplier": 3.90,
-          "hitCount": 3,
+          "damageMultiplier": 3.30,
+          "hitCount": 1,
+          "perHitMultiplier": 3.30,
           "rangeMeters": 3.4,
-          "aoeShape": "x_cross_slash",
-          "guardBreakValue": 24,
-          "statusEffect": { "type": "execute_below_35_hp_bonus", "bonusDamagePercent": 25, "durationSec": 0.1 }
+          "aoeShape": "single_target_execute",
+          "description": "330% ATK single-target + 2s untargetable stealth",
+          "statusEffect": { "type": "untargetable_stealth", "durationSec": 2.0 }
         }
       ]
     },
     {
       "orgIndex": 9,
-      "id": "asura_demon_hall",
+      "id": "asura_demon",
       "name": "Asura Demon Hall",
       "factionId": "heavenly_demon_cult",
-      "archetype": "Heavy weapons; raw damage",
+      "archetype": "Heavy weapons, raw damage",
       "primaryWeapon": "saber_spear",
       "craftingSynergyStation": "blacksmith_forge",
       "craftingBonusPercent": 10,
-      "modularRobeSetId": "robe_asura_iron_ember",
+      "modularRobeSetId": "robe_asura_scarlet_charcoal",
       "weaponSpriteId": "wpn_asura_heavy_glaive",
-      "vfxPalette": { "primaryHex": "#FF5400", "secondaryHex": "#FFBD00", "inkHex": "#1C0B05" },
+      "vfxPalette": { "name": "Ember Scarlet", "primaryHex": "#EA580C", "accentHex": "#27272A", "inkHex": "#1C0B05" },
       "entryRequirement": {
         "summary": "Saber/Spear Lv. 3 + break an enemy's guard gauge in a brute-force duel",
         "checks": [
           { "type": "weapon_proficiency", "weapon": "saber_spear", "minLevel": 3 },
-          { "type": "trial_mechanic", "trialId": "trial_org_asura", "mechanic": "break_guard_gauge", "requiredCount": 1 }
+          { "type": "trial_mechanic", "trialId": "trial_org_asura_demon", "mechanic": "break_guard_gauge", "requiredCount": 1 }
         ]
       },
-      "statModifiers": { "attackPercent": 11, "maxHpPercent": 6, "moveSpeedPercent": -3 },
       "passive": {
-        "id": "passive_asura_unstoppable",
-        "name": "Asura's Crushing Might",
-        "description": "All strikes deal +30% Guard Gauge damage; deal +20% bonus damage to enemies whose Guard is broken.",
-        "effects": { "guardDamageBonusPercent": 30, "guardBrokenTargetDamageBonusPercent": 20 }
+        "id": "passive_asura_demon_relentless_might",
+        "name": "Relentless Might",
+        "description": "+12% Heavy Weapon DMG; attacks shred 20% extra guard.",
+        "effects": { "heavyWeaponDamagePercent": 12, "extraGuardShredPercent": 20 }
       },
       "starterSkills": [
         {
-          "id": "skill_asura_01",
-          "name": "Mountain-Cleaving Chop",
+          "id": "skill_asura_demon_01",
+          "name": "Asura Cleave",
           "slot": 1,
-          "cooldownSec": 6.5,
-          "qiCost": 24,
-          "damageMultiplier": 2.55,
+          "cooldownSec": 7.0,
+          "qiCost": 22,
+          "damageMultiplier": 2.10,
           "hitCount": 1,
+          "perHitMultiplier": 2.10,
           "rangeMeters": 3.4,
-          "aoeShape": "heavy_overhead_slam",
-          "guardBreakValue": 45,
-          "statusEffect": { "type": "super_armor", "durationSec": 1.0 }
+          "aoeShape": "heavy_arc",
+          "description": "210% ATK heavy arc",
+          "statusEffect": null
         },
         {
-          "id": "skill_asura_02",
-          "name": "Six-Armed Asura Tempest",
+          "id": "skill_asura_demon_02",
+          "name": "Annihilation Slam",
           "slot": 2,
-          "cooldownSec": 12.0,
+          "cooldownSec": 16.0,
           "qiCost": 40,
-          "damageMultiplier": 4.10,
-          "hitCount": 3,
+          "damageMultiplier": 3.60,
+          "hitCount": 1,
+          "perHitMultiplier": 3.60,
           "rangeMeters": 3.8,
-          "aoeShape": "heavy_cleave_combo",
-          "guardBreakValue": 55,
-          "statusEffect": { "type": "guard_shatter_shockwave", "bonusDamagePercent": 20, "durationSec": 0.1 }
+          "aoeShape": "ground_smash",
+          "description": "360% ATK ground smash; stuns non-bosses for 2s",
+          "statusEffect": { "type": "stun_non_boss", "durationSec": 2.0 }
         }
       ]
     },
     {
       "orgIndex": 10,
-      "id": "nether_demon_hall",
+      "id": "nether_demon",
       "name": "Nether Demon Hall",
       "factionId": "heavenly_demon_cult",
-      "archetype": "Curses; damage over time; forbidden arts",
-      "primaryWeapon": "soul_banner_or_palm",
+      "archetype": "Curses, DoT, forbidden arts",
+      "primaryWeapon": "curse_talisman",
       "craftingSynergyStation": "alchemy_furnace",
       "craftingBonusPercent": 8,
-      "modularRobeSetId": "robe_nether_ghost_jade",
+      "modularRobeSetId": "robe_nether_spectral_obsidian",
       "weaponSpriteId": "wpn_nether_curse_talisman",
-      "vfxPalette": { "primaryHex": "#38B000", "secondaryHex": "#5A189A", "inkHex": "#080D0A" },
+      "vfxPalette": { "name": "Spectral Green", "primaryHex": "#10B981", "accentHex": "#18181B", "inkHex": "#080D0A" },
       "entryRequirement": {
-        "summary": "Collect three Forbidden Lore Fragments + pass a Qi Deviation trial",
+        "summary": "Collect 3 Forbidden Lore Fragments + pass a Qi Deviation trial",
         "checks": [
           { "type": "collect_item", "itemId": "forbidden_lore_fragment", "requiredCount": 3 },
-          { "type": "trial_mechanic", "trialId": "trial_org_nether", "mechanic": "qi_deviation_trial", "durationSec": 60 }
+          { "type": "trial_mechanic", "trialId": "trial_org_nether_demon", "mechanic": "qi_deviation_trial", "durationSec": 60 }
         ]
       },
-      "statModifiers": { "internalEnergyPercent": 12, "attackPercent": 5, "critRatePercent": 2 },
       "passive": {
-        "id": "passive_nether_soul_rot",
-        "name": "Nether Soul Curse",
-        "description": "Skills inflict Nether Brand (-12% enemy Healing & Defense and 22% ATK/sec curse damage for 5s, stacks up to 3).",
-        "effects": { "enemyHealReductionPercent": 12, "enemyDefReductionPercent": 12, "curseDotAtkPerSecPercent": 22, "durationSec": 5.0, "maxStacks": 3 }
+        "id": "passive_nether_demon_soul_rot",
+        "name": "Soul Rot",
+        "description": "Skills apply Curse (-10% healing & +10% DoT taken for 6s).",
+        "effects": { "enemyHealReductionPercent": 10, "enemyDotTakenBonusPercent": 10, "durationSec": 6.0 }
       },
       "starterSkills": [
         {
-          "id": "skill_nether_01",
-          "name": "Wailing Yin Palm",
+          "id": "skill_nether_demon_01",
+          "name": "Wraith Bolt",
           "slot": 1,
           "cooldownSec": 6.0,
-          "qiCost": 24,
-          "damageMultiplier": 1.95,
-          "hitCount": 2,
-          "rangeMeters": 4.6,
-          "aoeShape": "ranged_curse_wave",
-          "guardBreakValue": 16,
-          "statusEffect": { "type": "nether_brand_stacks", "stacks": 2, "durationSec": 5.0 }
+          "qiCost": 20,
+          "damageMultiplier": 1.65,
+          "hitCount": 1,
+          "perHitMultiplier": 1.65,
+          "rangeMeters": 4.8,
+          "aoeShape": "ranged_bolt",
+          "description": "165% ATK ranged bolt + spreads Curse",
+          "statusEffect": { "type": "spread_curse", "durationSec": 6.0 }
         },
         {
-          "id": "skill_nether_02",
-          "name": "Abyssal Soul Harvest",
+          "id": "skill_nether_demon_02",
+          "name": "Nether Corruption",
           "slot": 2,
-          "cooldownSec": 11.5,
-          "qiCost": 38,
-          "damageMultiplier": 3.10,
-          "hitCount": 3,
+          "cooldownSec": 16.0,
+          "qiCost": 40,
+          "damageMultiplier": 3.00,
+          "hitCount": 5,
+          "perHitMultiplier": 0.60,
           "rangeMeters": 4.8,
-          "aoeShape": "curse_vortex",
-          "guardBreakValue": 24,
-          "statusEffect": { "type": "curse_detonate_and_drain_qi", "bonusPerStackMultiplier": 0.35, "qiRestored": 18, "durationSec": 0.1 }
+          "aoeShape": "ground_zone_25d",
+          "description": "2.5D cursed zone (5s), 60% ATK/s + drains enemy Qi",
+          "statusEffect": { "type": "cursed_zone_qi_drain", "dotAtkPerSecPercent": 60, "durationSec": 5.0 }
         }
       ]
     }
@@ -713,12 +736,14 @@
       "scope": "Same faction: formal release + pass new organization's entry test",
       "requiredItemId": "severance_edict",
       "costOptions": { "clanMeritCost": 5000, "boundOrMarketJadeCost": 800 },
+      "unspentTokenToSilverConversionRate": 0.50,
       "cooldownDaysRange": { "min": 7, "default": 10, "max": 14 }
     },
     "factionBetrayal": {
-      "scope": "Cross-faction: fight through a 2.5D Escape Gauntlet against former sect enforcers + pass rival faction trial",
+      "scope": "Cross-faction (Alliance <-> Cult): fight through a 2.5D Escape Gauntlet against former sect Enforcers + pass rival faction's trial",
       "requiredItemId": "apostates_blood_oath",
       "costOptions": { "jadeCost": 2400, "orLongExileQuestId": "quest_exile_blood_oath" },
+      "unspentTokenToSilverConversionRate": 0.50,
       "cooldownDays": 30,
       "oathbreakerBounty": {
         "title": "Apostate",
@@ -741,6 +766,7 @@
       ],
       "resetsOrLocksTemporarily": [
         "Organization Rank resets to Outer Disciple / Initiate",
+        "Unspent clan contribution tokens convert to Silver at a 50% penalty",
         "Old organization starter skills lock until new organization test is passed"
       ]
     },

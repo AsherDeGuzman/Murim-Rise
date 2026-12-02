@@ -1,7 +1,8 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "milestone": "M0",
-  "description": "Murim Rise — Three Streamlined Crafting Stations, Martial Exchange Two-Tier Currency & Anti-RMT Rules, Four-Week Seasonal Faction War Cycle, 30-Day Asymmetric Leadership, Regional Truce Meter, and Heaven Usurping Investigation Board.",
+  "specSource": "murim_rise_master_plan_v2.md & murim_rise_m0_economy_systems_sheet.md",
+  "description": "Murim Rise — Three Streamlined Crafting Stations (with all 9 canonical M0 Breakthrough Pills + Calming Pill), Martial Exchange Two-Tier Currency & Anti-RMT Rules, 4-Week Seasonal Faction War Cycle, 30-Day Asymmetric Leadership, Regional Truce Meter, and Heaven Usurping Investigation Board.",
   "currencies": [
     {
       "id": "silver",
@@ -19,13 +20,13 @@
       "id": "market_jade",
       "name": "Market Jade (Unbound)",
       "tradeableInExchange": true,
-      "scope": "Rare boss drops, crafted high-roll armor, top Breakthrough Pills in the Martial Exchange"
+      "scope": "Rare boss drops, crafted high-roll armor, top Breakthrough Pills in the Martial Exchange ($1 USD = 60 Jade)"
     },
     {
       "id": "vip_xp",
       "name": "VIP Patronage XP",
       "tradeableInExchange": false,
-      "scope": "Strictly earned from real-money top-ups (plus minor daily login drip up to VIP 3); NEVER from Marketplace trades"
+      "scope": "Strictly earned from real-money top-ups ($1 = 60 VIP XP) plus 15 VIP XP/day login drip up to VIP 3; NEVER from Marketplace trades"
     }
   ],
   "craftingStations": {
@@ -35,33 +36,34 @@
         "id": "alchemy_furnace",
         "name": "Alchemy Furnace",
         "outputs": ["Breakthrough Pills", "Calming Pills", "Combat Buffs", "Poisons", "Antidotes"],
-        "economicAndWarRole": "Permanent consumable sink for breakthroughs and War Week",
-        "synergyOrganizations": ["tang_clan", "blood_demon_hall", "nether_demon_hall"],
+        "economicAndWarRole": "Permanent consumable sink for breakthroughs & War Week",
+        "synergyOrganizations": ["tang", "blood_demon", "nether_demon"],
         "recipes": [
-          { "recipeId": "rcp_calming_pill",       "outputItemId": "calming_pill",         "name": "Meridian Calming Pill",     "craftTimeSec": 45,   "silverCost": 250,    "ingredients": [{ "itemId": "herb_dew_lotus", "qty": 3 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_basic_antidote",     "outputItemId": "basic_antidote",       "name": "Basic Antidote Vial",       "craftTimeSec": 30,   "silverCost": 180,    "ingredients": [{ "itemId": "herb_dew_lotus", "qty": 2 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_basic_poison_vial",  "outputItemId": "basic_poison_vial",    "name": "Basic Poison Vial",         "craftTimeSec": 30,   "silverCost": 180,    "ingredients": [{ "itemId": "herb_dew_lotus", "qty": 2 }, { "itemId": "mat_venom_gland", "qty": 1 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_bt_third_rate",      "outputItemId": "pill_bt_third_rate",   "name": "Third-Rate Breakthrough Pill","craftTimeSec": 60, "silverCost": 400,    "ingredients": [{ "itemId": "herb_dew_lotus", "qty": 5 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_bt_second_rate",     "outputItemId": "pill_bt_second_rate",  "name": "Second-Rate Breakthrough Pill","craftTimeSec": 120,"silverCost": 1500,   "ingredients": [{ "itemId": "herb_iron_ginseng", "qty": 6 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_bt_first_rate",      "outputItemId": "pill_bt_first_rate",   "name": "First-Rate Breakthrough Pill","craftTimeSec": 240,"silverCost": 5000,   "ingredients": [{ "itemId": "herb_crimson_lingzhi", "qty": 8 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
-          { "recipeId": "rcp_bt_peak_expert",     "outputItemId": "pill_bt_peak_expert",  "name": "Peak Expert Breakthrough Pill","craftTimeSec": 480,"silverCost": 18000, "ingredients": [{ "itemId": "herb_jade_marrow", "qty": 10 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
-          { "recipeId": "rcp_bt_profound_master", "outputItemId": "pill_bt_profound_master","name": "Profound Breakthrough Pill","craftTimeSec": 900,"silverCost": 65000,  "ingredients": [{ "itemId": "herb_blood_orchid", "qty": 12 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
-          { "recipeId": "rcp_bt_supreme_master",  "outputItemId": "pill_bt_supreme_master","name": "Supreme Breakthrough Pill","craftTimeSec": 1800,"silverCost": 220000,  "ingredients": [{ "itemId": "herb_frost_snow_lotus", "qty": 15 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
-          { "recipeId": "rcp_bt_transcendent",    "outputItemId": "pill_bt_transcendent", "name": "Transcendent Breakthrough Pill","craftTimeSec": 3600,"silverCost": 750000,"ingredients": [{ "itemId": "herb_nine_heavens_root", "qty": 20 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
-          { "recipeId": "rcp_bt_martial_saint",   "outputItemId": "pill_bt_martial_saint","name": "Martial Saint Sovereign Pill","craftTimeSec": 7200,"silverCost": 2500000,"ingredients": [{ "itemId": "herb_sovereign_spirit_dew", "qty": 30 }], "tradeCurrency": "market_jade", "bindOnPurchase": true }
+          { "recipeId": "rcp_calming_pill",       "outputItemId": "calming_pill",          "name": "Calming Pill",           "craftTimeSec": 45,   "silverCost": 250,     "ingredients": [{ "itemId": "herb_dew_lotus", "qty": 3 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_basic_antidote",     "outputItemId": "basic_antidote",        "name": "Basic Antidote Vial",    "craftTimeSec": 30,   "silverCost": 180,     "ingredients": [{ "itemId": "herb_dew_lotus", "qty": 2 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_basic_poison_vial",  "outputItemId": "basic_poison_vial",     "name": "Basic Poison Vial",      "craftTimeSec": 30,   "silverCost": 180,     "ingredients": [{ "itemId": "herb_dew_lotus", "qty": 2 }, { "itemId": "mat_venom_gland", "qty": 1 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_qi_gathering",       "outputItemId": "pill_qi_gathering",     "name": "Qi Gathering Pill",      "craftTimeSec": 60,   "silverCost": 300,     "ingredients": [{ "itemId": "herb_dew_lotus", "qty": 3 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_meridian_opening",   "outputItemId": "pill_meridian_opening", "name": "Meridian Opening Pill",  "craftTimeSec": 120,  "silverCost": 1200,    "ingredients": [{ "itemId": "herb_iron_ginseng", "qty": 5 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_spirit_essence",     "outputItemId": "pill_spirit_essence",   "name": "Spirit Essence Pill",    "craftTimeSec": 240,  "silverCost": 4500,    "ingredients": [{ "itemId": "herb_crimson_lingzhi", "qty": 7 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
+          { "recipeId": "rcp_bone_tempering",     "outputItemId": "pill_bone_tempering",   "name": "Bone Tempering Pill",    "craftTimeSec": 480,  "silverCost": 15000,   "ingredients": [{ "itemId": "herb_jade_marrow", "qty": 9 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
+          { "recipeId": "rcp_pure_yang_yin",      "outputItemId": "pill_pure_yang_yin",    "name": "Pure Yang / Yin Pill",   "craftTimeSec": 900,  "silverCost": 50000,   "ingredients": [{ "itemId": "herb_blood_orchid", "qty": 12 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
+          { "recipeId": "rcp_heart_intent",       "outputItemId": "pill_heart_intent",     "name": "Heart-Intent Elixir",    "craftTimeSec": 1800, "silverCost": 180000,  "ingredients": [{ "itemId": "herb_frost_snow_lotus", "qty": 15 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
+          { "recipeId": "rcp_dragon_blood",       "outputItemId": "pill_dragon_blood",     "name": "Dragon-Blood Pill",      "craftTimeSec": 2700, "silverCost": 550000,  "ingredients": [{ "itemId": "herb_nine_heavens_root", "qty": 18 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
+          { "recipeId": "rcp_heaven_forged",      "outputItemId": "pill_heaven_forged",    "name": "Heaven-Forged Pill",     "craftTimeSec": 3600, "silverCost": 1600000, "ingredients": [{ "itemId": "herb_sovereign_spirit_dew", "qty": 24 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
+          { "recipeId": "rcp_saint_ascension",    "outputItemId": "pill_saint_ascension",  "name": "Saint Ascension Elixir", "craftTimeSec": 7200, "silverCost": 4500000, "ingredients": [{ "itemId": "herb_sovereign_spirit_dew", "qty": 35 }], "tradeCurrency": "market_jade", "bindOnPurchase": true }
         ]
       },
       {
         "id": "blacksmith_forge",
         "name": "Blacksmith Forge",
         "outputs": ["Armor", "Accessories", "Affix Rerolls", "Refinement Stones"],
-        "economicAndWarRole": "Supports gacha Mythic weapons with refinement and armor builds",
-        "synergyOrganizations": ["asura_demon_hall", "shaolin_sect", "namgung_clan"],
+        "economicAndWarRole": "Supports Gacha Mythic weapons with refinement & armor builds",
+        "synergyOrganizations": ["asura_demon", "shaolin", "namgung"],
         "recipes": [
-          { "recipeId": "rcp_refinement_stone",   "outputItemId": "mat_refinement_stone", "name": "Refinement Stone",          "craftTimeSec": 90,   "silverCost": 1200,   "ingredients": [{ "itemId": "mat_cold_iron_ore", "qty": 5 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_frontier_robe_t1",   "outputItemId": "armor_frontier_t1",    "name": "Tempered Frontier Robe",    "craftTimeSec": 180,  "silverCost": 3500,   "ingredients": [{ "itemId": "mat_cold_iron_ore", "qty": 10 }, { "itemId": "mat_woven_silk", "qty": 6 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_elite_jade_armor_t2","outputItemId": "armor_elite_t2",       "name": "Spirit-Weave Martial Armor","craftTimeSec": 600,  "silverCost": 25000,  "ingredients": [{ "itemId": "mat_black_steel", "qty": 15 }, { "itemId": "mat_boss_core_t2", "qty": 2 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
-          { "recipeId": "rcp_affix_reroll_seal",  "outputItemId": "item_affix_reroll",    "name": "Forge Tempering Seal",      "craftTimeSec": 300,  "silverCost": 8000,   "ingredients": [{ "itemId": "mat_refinement_stone", "qty": 3 }], "tradeCurrency": "silver", "bindOnPurchase": true }
+          { "recipeId": "rcp_refinement_stone",    "outputItemId": "mat_refinement_stone", "name": "Refinement Stone",           "craftTimeSec": 90,  "silverCost": 1200,  "ingredients": [{ "itemId": "mat_cold_iron_ore", "qty": 5 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_frontier_robe_t1",    "outputItemId": "armor_frontier_t1",    "name": "Tempered Frontier Robe",     "craftTimeSec": 180, "silverCost": 3500,  "ingredients": [{ "itemId": "mat_cold_iron_ore", "qty": 10 }, { "itemId": "mat_woven_silk", "qty": 6 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_elite_jade_armor_t2", "outputItemId": "armor_elite_t2",       "name": "Spirit-Weave Martial Armor", "craftTimeSec": 600, "silverCost": 25000, "ingredients": [{ "itemId": "mat_black_steel", "qty": 15 }, { "itemId": "mat_boss_core_t2", "qty": 2 }], "tradeCurrency": "market_jade", "bindOnPurchase": true },
+          { "recipeId": "rcp_affix_reroll_seal",   "outputItemId": "item_affix_reroll",    "name": "Forge Tempering Seal",       "craftTimeSec": 300, "silverCost": 8000,  "ingredients": [{ "itemId": "mat_refinement_stone", "qty": 3 }], "tradeCurrency": "silver", "bindOnPurchase": true }
         ]
       },
       {
@@ -69,17 +71,17 @@
         "name": "Formation Workshop",
         "outputs": ["Personal Qi Arrays", "2.5D Traps", "Supply Line War Kits"],
         "economicAndWarRole": "Directly fuels War Week battlefield modifiers",
-        "synergyOrganizations": ["zhuge_clan"],
+        "synergyOrganizations": ["zhuge"],
         "recipes": [
-          { "recipeId": "rcp_personal_qi_array",  "outputItemId": "array_personal_qi",    "name": "Lesser Qi Gathering Array", "craftTimeSec": 180,  "silverCost": 4000,   "ingredients": [{ "itemId": "mat_jade_shard", "qty": 8 }, { "itemId": "mat_ink_talisman", "qty": 4 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_trap_snare_25d",     "outputItemId": "trap_25d_snare",       "name": "2.5D Bagua Snare Trap",     "craftTimeSec": 120,  "silverCost": 2200,   "ingredients": [{ "itemId": "mat_ink_talisman", "qty": 5 }], "tradeCurrency": "silver", "bindOnPurchase": true },
-          { "recipeId": "rcp_supply_war_kit",     "outputItemId": "war_kit_supply_line",  "name": "Supply Line War Kit",       "craftTimeSec": 300,  "silverCost": 9500,   "ingredients": [{ "itemId": "mat_jade_shard", "qty": 10 }, { "itemId": "mat_cold_iron_ore", "qty": 10 }, { "itemId": "calming_pill", "qty": 1 }], "tradeCurrency": "market_jade", "bindOnPurchase": true }
+          { "recipeId": "rcp_personal_qi_array", "outputItemId": "array_personal_qi",   "name": "Lesser Qi Gathering Array", "craftTimeSec": 180, "silverCost": 4000, "ingredients": [{ "itemId": "mat_jade_shard", "qty": 8 }, { "itemId": "mat_ink_talisman", "qty": 4 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_trap_snare_25d",    "outputItemId": "trap_25d_snare",      "name": "2.5D Bagua Snare Trap",     "craftTimeSec": 120, "silverCost": 2200, "ingredients": [{ "itemId": "mat_ink_talisman", "qty": 5 }], "tradeCurrency": "silver", "bindOnPurchase": true },
+          { "recipeId": "rcp_supply_war_kit",    "outputItemId": "war_kit_supply_line", "name": "Supply Line War Kit",       "craftTimeSec": 300, "silverCost": 9500, "ingredients": [{ "itemId": "mat_jade_shard", "qty": 10 }, { "itemId": "mat_cold_iron_ore", "qty": 10 }, { "itemId": "calming_pill", "qty": 1 }], "tradeCurrency": "market_jade", "bindOnPurchase": true }
         ]
       }
     ]
   },
   "martialExchangeAntiRmt": {
-    "taxPercentRange": { "base": 10.0, "minWithMidVip": 5.0 },
+    "taxPercentRange": { "base": 10.0, "vip5": 8.0, "vip8Plus": 6.0, "designFloor": 5.0 },
     "anonymousLowestPriceFirst": true,
     "directOneOnOneTradeAllowed": false,
     "bindOnPurchaseOneTradeRule": true,
@@ -99,7 +101,7 @@
       "Leadership Trophies"
     ],
     "primaryEconomicSinks": [
-      "5-10% Marketplace transaction tax",
+      "6-10% Marketplace transaction tax (VIP discounted from 10% -> 8% at VIP 5 -> 6% at VIP 8)",
       "Permanent Breakthrough Pill & Calming Pill consumption",
       "Gear dismantling & affix rerolls",
       "Seasonal Supply Line War Kits consumed every 4-week cycle"
@@ -109,10 +111,10 @@
     "cycleDurationWeeks": 4,
     "syncedToWarPass": true,
     "weeks": [
-      { "week": 1, "phase": "Preparation — Uneasy Peace",      "betrayalOpen": true,  "coreActivity": "Stockpile pills / kits, upgrade formations, set 2.5D garrisons" },
-      { "week": 2, "phase": "Escalation — Border Skirmishes",  "betrayalOpen": true,  "coreActivity": "Push Regional Truce Meter, qualify for Leadership Trials, gather Heaven Usurping clues" },
-      { "week": 3, "phase": "War Week — Broken Truce",         "betrayalOpen": false, "coreActivity": "Main faction war strongholds + Alliance Assembly and Heavenly Demon Succession finals" },
-      { "week": 4, "phase": "Resolution — The Reckoning",      "betrayalOpen": false, "coreActivity": "New 30-day leaders crowned; Heaven Usurping Executive co-op boss spawns; territory and payouts settle" }
+      { "week": 1, "phase": "Preparation — Uneasy Peace",     "betrayalOpen": true,  "coreActivity": "Stockpile pills/kits, upgrade formations, set 2.5D garrisons" },
+      { "week": 2, "phase": "Escalation — Border Skirmishes", "betrayalOpen": true,  "coreActivity": "Push Regional Truce Meter, qualify for Leadership Trials, gather Heaven Usurping clues" },
+      { "week": 3, "phase": "War Week — Broken Truce",        "betrayalOpen": false, "coreActivity": "Main Faction War strongholds + Alliance Assembly & Heavenly Demon Succession finals" },
+      { "week": 4, "phase": "Resolution — The Reckoning",     "betrayalOpen": false, "coreActivity": "New 30-day leaders crowned; Heaven Usurping Executive co-op boss spawns; territory & payouts settle" }
     ],
     "regionalTruceMeter": {
       "stages": [
@@ -123,7 +125,7 @@
     },
     "threeWarFronts": [
       { "id": "frontline_strongholds", "name": "Frontline Strongholds",   "mode": "PvP / high-CP raids", "audience": "Competitive veterans & spenders" },
-      { "id": "supply_lines_sabotage", "name": "Supply Lines & Sabotage", "mode": "Asynchronous PvE / crafting", "audience": "All players; applies direct buffs/debuffs to frontline fortresses" },
+      { "id": "supply_lines_sabotage", "name": "Supply Lines & Sabotage", "mode": "Async PvE / crafting", "audience": "All players; applies direct buffs/debuffs to Frontline fortresses" },
       { "id": "shadow_front",          "name": "The Shadow Front",        "mode": "Co-op Heaven Usurping interception", "audience": "All players; guarantees personal rewards" }
     ],
     "asymmetricLeadership30DayTerms": {
@@ -168,22 +170,22 @@
       {
         "clueId": "clue_01_silent_catalyst",
         "title": "The Silent Catalyst (Inside Betrayal)",
-        "revelation": "Traitors planted in both camps introduced a dormant, dual-half toxin designed to detonate only when two Transcendent-level Qi signatures violently collided.",
-        "orthodoxEvidence": "Doctored Alliance Council apothecary records & missing Sichuan poison ledgers",
-        "cultEvidence": "Intercepted Nether Hall reagent manifests & silenced Blood Hall alchemist confessions"
+        "revelation": "Traitors planted in both camps introduced a dormant, dual-half toxin designed to detonate only when two Transcendent-level qi signatures violently collided.",
+        "orthodoxEvidence": "Doctored council records & missing poison ledgers",
+        "cultEvidence": "Corrupted Shadow/Nether intel & silenced alchemist manifests"
       },
       {
         "clueId": "clue_02_buried_inversion_array",
         "title": "The Buried Inversion Array",
         "revelation": "A subterranean suppression array secretly carved beneath the duel site inverted both masters' final techniques at the climax of the clash.",
-        "orthodoxEvidence": "Zhuge Clan geomagnetic survey notes & tampered foundation blueprints from the Duel Valley",
-        "cultEvidence": "Corrupted Shadow Hall scout maps showing unauthorized excavation shafts under the cliffside"
+        "orthodoxEvidence": "Zhuge Clan geomagnetic survey notes & tampered foundation blueprints from the duel valley",
+        "cultEvidence": "Corrupted Shadow Hall scout maps showing unauthorized excavation shafts under the duel site"
       },
       {
         "clueId": "clue_03_the_aftermath",
         "title": "The Aftermath",
         "revelation": "The Heavenly Demon fought free through sheer willpower and sealed himself away to suppress internal devastation, while the Alliance Leader disappeared—leaving only a broken sword and a trail of cover-ups.",
-        "orthodoxEvidence": "A chipped shard of the Supreme Alliance Leader's sword recovered with masked syndicate insignia",
+        "orthodoxEvidence": "A chipped shard of the Supreme Alliance Leader's sword bearing masked syndicate insignia",
         "cultEvidence": "Sealed blood-script decrees from Demon Mountain warning of traitors wearing both banners"
       }
     ],
@@ -191,7 +193,7 @@
       "bossId": "boss_hu_masked_executive",
       "name": "Masked Executive of Heaven Usurping",
       "spawnsInWeek": 4,
-      "mode": "Cross-player co-op raid"
+      "mode": "Co-op raid"
     }
   }
 }

@@ -1,9 +1,17 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "milestone": "M0",
-  "description": "Murim Rise — VIP Patronage (15 tiers), Pavilion of Lost Arts Gacha Banners (with exact per-item drop rates summing to 100% and hard pity), Duplicate Awakening, Top-Up Milestones, Passes & Subscriptions, and Compliance Guardrails.",
+  "specSource": "murim_rise_m0_economy_systems_sheet.md",
+  "description": "Murim Rise — Currency Exchange ($1 = 60 Jade, 2x first-buy), VIP Patronage (0..15, $1 = 60 VIP XP, 15 XP/day F2P drip), Pavilion of Lost Arts Gacha Banners (150/1500 Jade, exact per-item rates summing to 100%, 10-pull Epic+ guarantee, 50/100/120 hard pity, 60/40/20/10 duplicate shards), Top-Up Milestones, Passes & Subscriptions, and Store Compliance Guardrails.",
+  "currencyExchange": {
+    "standardJadePerUsd": 60,
+    "firstTimeDoubleBonusJadePerUsd": 120,
+    "singlePullJade": 150,
+    "tenPullJade": 1500
+  },
   "complianceGuardrails": {
     "serverAuthoritativeRollsAndPity": true,
+    "cryptographicRngRequired": true,
     "immutableCurrencyLedger": true,
     "vipXpStrictlyFromRealMoneyOrDailyDripNeverMarketplace": true,
     "publishExactPerItemDropRatesInBannerUi": true,
@@ -13,53 +21,66 @@
   },
   "vipPatronage": {
     "maxTier": 15,
-    "vipXpPerUsd": 100,
+    "vipXpPerUsd": 60,
     "dailyLoginVipXpDrip": {
-      "xpPerDailyLogin": 25,
+      "xpPerDailyLogin": 15,
       "maxTierReachableViaFreeDrip": 3,
-      "notes": "Free players naturally progress up to VIP 2-3 via daily login VIP XP drip."
+      "notes": "F2P players earn 15 VIP XP/day from daily login streaks (VIP 1 in 4 days; VIP 2 in 20 days / ~16 days with streak milestones; VIP 3 up to free drip cap). VIP XP is NEVER earned from Marketplace trades."
     },
     "tiers": [
-      { "tier": 0,  "cumulativeVipXp": 0,      "battleSpeedUnlock": 1, "offlineCapHours": 8,  "alchemyQueues": 1, "blacksmithQueues": 1, "bonusBossEntries": 0, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_humble_pavilion",  "factionRedEnvelopeGrant": null },
-      { "tier": 1,  "cumulativeVipXp": 100,    "battleSpeedUnlock": 2, "offlineCapHours": 9,  "alchemyQueues": 1, "blacksmithQueues": 1, "bonusBossEntries": 1, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_humble_pavilion",  "factionRedEnvelopeGrant": null },
-      { "tier": 2,  "cumulativeVipXp": 300,    "battleSpeedUnlock": 2, "offlineCapHours": 10, "alchemyQueues": 2, "blacksmithQueues": 1, "bonusBossEntries": 1, "marketplaceTaxPercent": 9.5,  "courtyardThemeId": "courtyard_bamboo_mist",      "factionRedEnvelopeGrant": null },
-      { "tier": 3,  "cumulativeVipXp": 700,    "battleSpeedUnlock": 3, "offlineCapHours": 12, "alchemyQueues": 2, "blacksmithQueues": 2, "bonusBossEntries": 2, "marketplaceTaxPercent": 9.0,  "courtyardThemeId": "courtyard_bamboo_mist",      "factionRedEnvelopeGrant": { "envelopeTier": "minor", "totalBoundJadePool": 300, "qiBonusPercent": 5, "recipientSlots": 15 } },
-      { "tier": 4,  "cumulativeVipXp": 1500,   "battleSpeedUnlock": 3, "offlineCapHours": 13, "alchemyQueues": 2, "blacksmithQueues": 2, "bonusBossEntries": 2, "marketplaceTaxPercent": 8.5,  "courtyardThemeId": "courtyard_jade_garden",      "factionRedEnvelopeGrant": null },
-      { "tier": 5,  "cumulativeVipXp": 3000,   "battleSpeedUnlock": 3, "offlineCapHours": 14, "alchemyQueues": 2, "blacksmithQueues": 2, "bonusBossEntries": 2, "marketplaceTaxPercent": 8.0,  "courtyardThemeId": "courtyard_jade_garden",      "factionRedEnvelopeGrant": { "envelopeTier": "standard", "totalBoundJadePool": 800, "qiBonusPercent": 8, "recipientSlots": 25 } },
-      { "tier": 6,  "cumulativeVipXp": 5500,   "battleSpeedUnlock": 3, "offlineCapHours": 15, "alchemyQueues": 3, "blacksmithQueues": 2, "bonusBossEntries": 3, "marketplaceTaxPercent": 7.5,  "courtyardThemeId": "courtyard_ink_waterfall",    "factionRedEnvelopeGrant": null },
-      { "tier": 7,  "cumulativeVipXp": 9000,   "battleSpeedUnlock": 3, "offlineCapHours": 16, "alchemyQueues": 3, "blacksmithQueues": 3, "bonusBossEntries": 3, "marketplaceTaxPercent": 7.0,  "courtyardThemeId": "courtyard_ink_waterfall",    "factionRedEnvelopeGrant": { "envelopeTier": "grand", "totalBoundJadePool": 1500, "qiBonusPercent": 10, "recipientSlots": 35 } },
-      { "tier": 8,  "cumulativeVipXp": 15000,  "battleSpeedUnlock": 3, "offlineCapHours": 17, "alchemyQueues": 3, "blacksmithQueues": 3, "bonusBossEntries": 3, "marketplaceTaxPercent": 6.5,  "courtyardThemeId": "courtyard_cloud_peak",       "factionRedEnvelopeGrant": null },
-      { "tier": 9,  "cumulativeVipXp": 25000,  "battleSpeedUnlock": 3, "offlineCapHours": 18, "alchemyQueues": 3, "blacksmithQueues": 3, "bonusBossEntries": 4, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_cloud_peak",       "factionRedEnvelopeGrant": { "envelopeTier": "grand", "totalBoundJadePool": 2500, "qiBonusPercent": 12, "recipientSlots": 45 } },
-      { "tier": 10, "cumulativeVipXp": 40000,  "battleSpeedUnlock": 3, "offlineCapHours": 19, "alchemyQueues": 3, "blacksmithQueues": 3, "bonusBossEntries": 4, "marketplaceTaxPercent": 5.5,  "courtyardThemeId": "courtyard_golden_hall",      "factionRedEnvelopeGrant": { "envelopeTier": "royal", "totalBoundJadePool": 4000, "qiBonusPercent": 15, "recipientSlots": 60 } },
-      { "tier": 11, "cumulativeVipXp": 65000,  "battleSpeedUnlock": 3, "offlineCapHours": 20, "alchemyQueues": 4, "blacksmithQueues": 3, "bonusBossEntries": 4, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_golden_hall",      "factionRedEnvelopeGrant": null },
-      { "tier": 12, "cumulativeVipXp": 100000, "battleSpeedUnlock": 3, "offlineCapHours": 21, "alchemyQueues": 4, "blacksmithQueues": 4, "bonusBossEntries": 5, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_crimson_eclipse",  "factionRedEnvelopeGrant": { "envelopeTier": "royal", "totalBoundJadePool": 6500, "qiBonusPercent": 18, "recipientSlots": 80 } },
-      { "tier": 13, "cumulativeVipXp": 150000, "battleSpeedUnlock": 3, "offlineCapHours": 22, "alchemyQueues": 4, "blacksmithQueues": 4, "bonusBossEntries": 5, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_crimson_eclipse",  "factionRedEnvelopeGrant": null },
-      { "tier": 14, "cumulativeVipXp": 220000, "battleSpeedUnlock": 3, "offlineCapHours": 23, "alchemyQueues": 4, "blacksmithQueues": 4, "bonusBossEntries": 5, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_sovereign_summit", "factionRedEnvelopeGrant": { "envelopeTier": "sovereign", "totalBoundJadePool": 10000, "qiBonusPercent": 20, "recipientSlots": 100 } },
-      { "tier": 15, "cumulativeVipXp": 320000, "battleSpeedUnlock": 3, "offlineCapHours": 24, "alchemyQueues": 4, "blacksmithQueues": 4, "bonusBossEntries": 6, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_sovereign_summit", "factionRedEnvelopeGrant": { "envelopeTier": "sovereign", "totalBoundJadePool": 18000, "qiBonusPercent": 25, "recipientSlots": 150 } }
+      { "tier": 0,  "cumulativeUsd": 0,     "cumulativeVipXp": 0,      "battleSpeedUnlock": 1, "offlineCapBonusHours": 0, "offlineCapHours": 4,  "offlineEfficiency": 0.85, "idleQiBonusPercent": 0,  "flatCombatMultiplierPercent": 0,  "alchemyQueues": 1, "blacksmithQueues": 1, "formationQueues": 1, "bonusBossEntries": 0, "bonusDungeonEntries": 0, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_humble_pavilion",  "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 1,  "cumulativeUsd": 1,     "cumulativeVipXp": 60,     "battleSpeedUnlock": 2, "offlineCapBonusHours": 1, "offlineCapHours": 5,  "offlineEfficiency": 0.85, "idleQiBonusPercent": 0,  "flatCombatMultiplierPercent": 0,  "alchemyQueues": 1, "blacksmithQueues": 1, "formationQueues": 1, "bonusBossEntries": 0, "bonusDungeonEntries": 0, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_humble_pavilion",  "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 2,  "cumulativeUsd": 5,     "cumulativeVipXp": 300,    "battleSpeedUnlock": 2, "offlineCapBonusHours": 2, "offlineCapHours": 6,  "offlineEfficiency": 0.85, "idleQiBonusPercent": 0,  "flatCombatMultiplierPercent": 0,  "alchemyQueues": 2, "blacksmithQueues": 1, "formationQueues": 1, "bonusBossEntries": 0, "bonusDungeonEntries": 0, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_bamboo_mist",      "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 3,  "cumulativeUsd": 15,    "cumulativeVipXp": 900,    "battleSpeedUnlock": 3, "offlineCapBonusHours": 2, "offlineCapHours": 6,  "offlineEfficiency": 0.85, "idleQiBonusPercent": 0,  "flatCombatMultiplierPercent": 0,  "alchemyQueues": 2, "blacksmithQueues": 2, "formationQueues": 1, "bonusBossEntries": 0, "bonusDungeonEntries": 0, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_bamboo_mist",      "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 4,  "cumulativeUsd": 35,    "cumulativeVipXp": 2100,   "battleSpeedUnlock": 3, "offlineCapBonusHours": 2, "offlineCapHours": 8,  "offlineEfficiency": 0.85, "idleQiBonusPercent": 5,  "flatCombatMultiplierPercent": 0,  "alchemyQueues": 2, "blacksmithQueues": 2, "formationQueues": 1, "bonusBossEntries": 1, "bonusDungeonEntries": 0, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_jade_garden",      "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 5,  "cumulativeUsd": 75,    "cumulativeVipXp": 4500,   "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 9,  "offlineEfficiency": 0.85, "idleQiBonusPercent": 5,  "flatCombatMultiplierPercent": 0,  "alchemyQueues": 2, "blacksmithQueues": 2, "formationQueues": 1, "bonusBossEntries": 1, "bonusDungeonEntries": 0, "marketplaceTaxPercent": 8.0,  "courtyardThemeId": "courtyard_jade_garden",      "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 6,  "cumulativeUsd": 150,   "cumulativeVipXp": 9000,   "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 11, "offlineEfficiency": 0.85, "idleQiBonusPercent": 10, "flatCombatMultiplierPercent": 0,  "alchemyQueues": 2, "blacksmithQueues": 2, "formationQueues": 1, "bonusBossEntries": 1, "bonusDungeonEntries": 1, "marketplaceTaxPercent": 8.0,  "courtyardThemeId": "courtyard_ink_waterfall",    "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 7,  "cumulativeUsd": 300,   "cumulativeVipXp": 18000,  "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 11, "offlineEfficiency": 0.95, "idleQiBonusPercent": 10, "flatCombatMultiplierPercent": 0,  "alchemyQueues": 2, "blacksmithQueues": 2, "formationQueues": 2, "bonusBossEntries": 1, "bonusDungeonEntries": 1, "marketplaceTaxPercent": 8.0,  "courtyardThemeId": "courtyard_ink_waterfall",    "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 8,  "cumulativeUsd": 500,   "cumulativeVipXp": 30000,  "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 13, "offlineEfficiency": 0.95, "idleQiBonusPercent": 15, "flatCombatMultiplierPercent": 0,  "alchemyQueues": 2, "blacksmithQueues": 2, "formationQueues": 2, "bonusBossEntries": 1, "bonusDungeonEntries": 1, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_cloud_peak",       "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 9,  "cumulativeUsd": 800,   "cumulativeVipXp": 48000,  "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 13, "offlineEfficiency": 0.95, "idleQiBonusPercent": 15, "flatCombatMultiplierPercent": 0,  "alchemyQueues": 2, "blacksmithQueues": 2, "formationQueues": 2, "bonusBossEntries": 2, "bonusDungeonEntries": 1, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_exclusive_25d",    "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": null },
+      { "tier": 10, "cumulativeUsd": 1200,  "cumulativeVipXp": 72000,  "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 15, "offlineEfficiency": 1.00, "idleQiBonusPercent": 15, "flatCombatMultiplierPercent": 0,  "alchemyQueues": 3, "blacksmithQueues": 2, "formationQueues": 2, "bonusBossEntries": 2, "bonusDungeonEntries": 1, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_golden_hall",      "serverEntryBanner": false, "mythicAura": false, "factionRedEnvelopeGrant": { "envelopeTier": "faction", "totalBoundJadePool": 4000, "qiBonusPercent": 15, "recipientSlots": 60 } },
+      { "tier": 11, "cumulativeUsd": 2000,  "cumulativeVipXp": 120000, "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 15, "offlineEfficiency": 1.00, "idleQiBonusPercent": 20, "flatCombatMultiplierPercent": 5,  "alchemyQueues": 3, "blacksmithQueues": 3, "formationQueues": 2, "bonusBossEntries": 2, "bonusDungeonEntries": 2, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_golden_hall",      "serverEntryBanner": true,  "mythicAura": false, "factionRedEnvelopeGrant": { "envelopeTier": "royal", "totalBoundJadePool": 5500, "qiBonusPercent": 16, "recipientSlots": 75 } },
+      { "tier": 12, "cumulativeUsd": 3500,  "cumulativeVipXp": 210000, "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 15, "offlineEfficiency": 1.00, "idleQiBonusPercent": 25, "flatCombatMultiplierPercent": 8,  "alchemyQueues": 3, "blacksmithQueues": 3, "formationQueues": 2, "bonusBossEntries": 3, "bonusDungeonEntries": 2, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_crimson_eclipse",  "serverEntryBanner": true,  "mythicAura": false, "factionRedEnvelopeGrant": { "envelopeTier": "royal", "totalBoundJadePool": 7500, "qiBonusPercent": 18, "recipientSlots": 90 } },
+      { "tier": 13, "cumulativeUsd": 5000,  "cumulativeVipXp": 300000, "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 15, "offlineEfficiency": 1.00, "idleQiBonusPercent": 25, "flatCombatMultiplierPercent": 10, "alchemyQueues": 4, "blacksmithQueues": 3, "formationQueues": 3, "bonusBossEntries": 3, "bonusDungeonEntries": 2, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_crimson_eclipse",  "serverEntryBanner": true,  "mythicAura": true,  "factionRedEnvelopeGrant": { "envelopeTier": "weekly_supreme", "totalBoundJadePool": 10000, "qiBonusPercent": 20, "recipientSlots": 100 } },
+      { "tier": 14, "cumulativeUsd": 8000,  "cumulativeVipXp": 480000, "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 15, "offlineEfficiency": 1.00, "idleQiBonusPercent": 25, "flatCombatMultiplierPercent": 12, "alchemyQueues": 4, "blacksmithQueues": 4, "formationQueues": 3, "bonusBossEntries": 4, "bonusDungeonEntries": 3, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_sovereign_summit", "serverEntryBanner": true,  "mythicAura": true,  "factionRedEnvelopeGrant": { "envelopeTier": "weekly_supreme", "totalBoundJadePool": 14000, "qiBonusPercent": 22, "recipientSlots": 125 } },
+      { "tier": 15, "cumulativeUsd": 12000, "cumulativeVipXp": 720000, "battleSpeedUnlock": 3, "offlineCapBonusHours": 3, "offlineCapHours": 15, "offlineEfficiency": 1.00, "idleQiBonusPercent": 25, "flatCombatMultiplierPercent": 15, "alchemyQueues": 4, "blacksmithQueues": 4, "formationQueues": 3, "bonusBossEntries": 4, "bonusDungeonEntries": 3, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_sovereign_summit", "serverEntryBanner": true,  "mythicAura": true,  "factionRedEnvelopeGrant": { "envelopeTier": "weekly_supreme", "totalBoundJadePool": 18000, "qiBonusPercent": 25, "recipientSlots": 150 } }
     ]
   },
   "pavilionOfLostArtsGacha": {
     "pullCosts": {
-      "singlePullJade": 160,
-      "tenPullJade": 1600,
+      "singlePullJade": 150,
+      "tenPullJade": 1500,
+      "tenPullGuaranteesAtLeast": "epic",
       "ticketItemId": "lost_arts_scroll"
     },
     "duplicateAwakening": {
       "maxStars": 5,
-      "duplicatesPerStar": [1, 1, 2, 2, 3],
-      "skillMultiplierBonusPerStarPercent": 15,
+      "shardsPerDuplicate": {
+        "mythic_forbidden": 60,
+        "mythic_featured": 60,
+        "mythic_standard": 60,
+        "legendary": 40,
+        "epic": 20,
+        "rare": 10
+      },
+      "excessRareConvertsTo": "refining_dust",
+      "shardsRequiredPerStarUp": [60, 60, 120, 120, 180],
+      "skillMultiplierBonusPerStarPercent": 12,
+      "maxAwakeningMultiplierBonusPercent": 60,
+      "vfxUpgradeStars": [3, 5],
       "vfxUpgradeMilestones": {
-        "star1": "Enhanced ink-wash rim glow",
-        "star3": "Expanded slash arc + secondary elemental particles",
-        "star5": "Awakened Mythic calligraphy flash & ground fracture"
+        "star3": "Upgraded 2.5D ink-wash slash arc + utility perk unlocked",
+        "star5": "Awakened Mythic 2.5D VFX + capstone utility perk (+60% max skill multiplier)"
       }
     },
     "banners": [
       {
         "bannerId": "banner_core_lost_arts",
+        "apiAlias": "core_pavilion",
         "name": "Pavilion of Lost Arts — Core Banner",
         "rotationDays": null,
         "pityRules": {
+          "tenPullEpicPlusGuarantee": true,
           "legendaryHardPity": 50,
           "mythicHardPity": 120,
           "pityCarriesAcrossCore": true
@@ -93,9 +114,11 @@
       },
       {
         "bannerId": "banner_featured_rotation_01",
+        "apiAlias": "featured_limited",
         "name": "Featured Limited Banner — Echoes of the Vacant Throne",
         "rotationDays": 14,
         "pityRules": {
+          "tenPullEpicPlusGuarantee": true,
           "legendaryHardPity": 50,
           "featuredMythicHardPity": 100,
           "featuredMythicRateUpSharePercent": 50,
@@ -155,9 +178,9 @@
     "triggerPopUpPacks": {
       "windowDurationHours": 2,
       "triggers": [
-        { "triggerId": "trigger_new_realm",       "condition": "Reach a new Major Martial Realm", "priceUsd": 4.99, "contents": "Realm Breakthrough Pill Pack + 500 Jade + 10 Refinement Stones" },
-        { "triggerId": "trigger_new_region",      "condition": "Unlock a new Murim Region",       "priceUsd": 9.99, "contents": "Regional Supply War Kit + 1,000 Jade + 10 Lost Arts Scrolls" },
-        { "triggerId": "trigger_bt_fail_twice",   "condition": "Fail a Breakthrough Trial twice", "priceUsd": 1.99, "contents": "3 Calming Pills + 2 Breakthrough Pills + 300 Bound Jade" }
+        { "triggerId": "trigger_new_realm",     "condition": "Reach a new Major Martial Realm", "priceUsd": 4.99, "contents": "Realm Breakthrough Pill Pack + 300 Jade + 10 Refinement Stones" },
+        { "triggerId": "trigger_new_region",    "condition": "Unlock a new Murim Region",       "priceUsd": 9.99, "contents": "Regional Supply War Kit + 600 Jade + 10 Lost Arts Scrolls" },
+        { "triggerId": "trigger_bt_fail_twice", "condition": "Fail a Breakthrough Trial twice", "priceUsd": 1.99, "contents": "3 Calming Pills + 2 Breakthrough Pills + 120 Bound Jade" }
       ]
     }
   },
@@ -168,17 +191,19 @@
       "priceUsd": 4.99,
       "durationDays": 30,
       "instantMarketJade": 300,
-      "dailyBoundJade": 120,
-      "bonusPerks": ["+10% Offline Qi Claim Bonus", "VIP XP +499 on purchase"]
+      "dailyBoundJade": 100,
+      "vipXpGrant": 300,
+      "bonusPerks": ["+10% Idle Qi/sec", "VIP XP +300 on purchase ($1 = 60 VIP XP)"]
     },
     {
       "id": "pass_supreme_cultivation_card",
       "name": "Supreme Cultivation Card",
       "priceUsd": 14.99,
       "durationDays": 30,
-      "instantMarketJade": 980,
-      "dailyBoundJade": 260,
-      "bonusPerks": ["+20% Idle Qi/sec", "+4h Offline Cap", "Free Daily Calming Pill x1", "VIP XP +1499 on purchase"]
+      "instantMarketJade": 900,
+      "dailyBoundJade": 200,
+      "vipXpGrant": 900,
+      "bonusPerks": ["100% Offline Efficiency", "+20% Idle Qi/sec", "+4h Offline Cap", "Free Daily Calming Pill x1", "VIP XP +900 on purchase"]
     },
     {
       "id": "pass_seasonal_war_standard",
@@ -187,6 +212,7 @@
       "durationDays": 28,
       "syncedToFourWeekSeason": true,
       "tiers": 50,
+      "vipXpGrant": 600,
       "bonusPerks": ["Unlocks Premium War Pass track (Scrolls, War Kits, Bound Jade, Seasonal Robe)"]
     },
     {
@@ -197,6 +223,7 @@
       "syncedToFourWeekSeason": true,
       "tiers": 50,
       "instantTierBoost": 15,
+      "vipXpGrant": 1200,
       "bonusPerks": ["All Standard perks + 15 instant tiers + Exclusive Ink-Wash Cut-In Frame + Faction Red Envelope"]
     },
     {

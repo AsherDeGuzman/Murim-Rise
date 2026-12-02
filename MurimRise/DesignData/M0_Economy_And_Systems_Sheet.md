@@ -1,100 +1,70 @@
-# Murim Rise — Milestone M0: Economy & Systems Sheet
+# Murim Rise — Milestone M0: Economy & Systems Sheet (Canonical v2.0)
 
-> Strictly aligned with [Murim_Rise_Master_Plan_v2.pdf](file:///d:/MurimRise/Murim_Rise_Master_Plan_v2.pdf) (Unity 6.6 `6000.6.11f1` 3D URP client + ASP.NET Core authoritative backend data architecture).
+> Strictly aligned with `murim_rise_master_plan_v2.md`, `murim_rise_m0_economy_systems_sheet.md`, and the M1–M4 technical specifications (`Unity 6 3D URP` + `Shared/MurimRise.Core` `.NET Standard 2.1` + `ASP.NET Core` authoritative backend).
 
-All numbers below are backed by canonical machine-readable JSON schemas in `d:\MurimRise\DesignData\`, ready to be imported into Unity `ScriptableObjects` (M1) and mirrored directly to the ASP.NET Core server (M3):
+## Canonical M0 Deliverables
 
-- [cultivation_realms.json](file:///d:/MurimRise/DesignData/cultivation_realms.json)
-- [organizations.json](file:///d:/MurimRise/DesignData/organizations.json)
-- [monetization_vip_gacha.json](file:///d:/MurimRise/DesignData/monetization_vip_gacha.json)
-- [economy_crafting_seasons.json](file:///d:/MurimRise/DesignData/economy_crafting_seasons.json)
-- Automated verification script: [validate_m0.ps1](file:///d:/MurimRise/DesignData/validate_m0.ps1)
-
----
-
-## 1. Grounded Realm Ladder, Idle Qi/sec Curves & Zero-RNG Breakthrough Sinks
-
-- **9 Major Realms × 4 Sub-Stages** (`Early`, `Middle`, `Late`, `Peak`) = **36 stages**, strictly capped at **Martial Saint** (no cosmic tiers).
-- **Zero-RNG Breakthroughs**:
-  - Sub-stage advances: instant `Refine` tap when Dantian is full (consumes Silver, never fails).
-  - Major breakthroughs: require full Internal Energy + crafted Alchemy Breakthrough Pill + herbs + Silver + clearing a playable **2.5D Breakthrough Trial**.
-  - Defeat in the 2.5D trial NEVER deletes stored Internal Energy; it applies a `Meridian Recovery` cooldown skippable via a crafted `Calming Pill`.
-- **Manual Skill Bonus**: Manual dodging (`0.35s` i-frames, `+18%` counter bonus), timed parrying (`0.25s` window), and skill timing allow clearing Breakthrough Trials at **20% lower CP** than pure auto-battle (within the Master Plan's 15–25% target).
-
-| # | Realm | Political Standing | Base Qi/sec | Full-Realm Idle Time | Next Breakthrough Trial (Auto CP / Manual CP) | Pill Sink | Recovery CD |
-|---|---|---|---:|---:|---|---|---:|
-| 0 | **Body Tempering** | Village rookie | 4.0 | 11.1 min | Gatekeeper Duel (620 / 495) | 1× Third-Rate Pill | 5 min |
-| 1 | **Third-Rate** | Local sect disciple / Cult initiate | 18.0 | 1.23 hr | Qi Deviation Survival (1,950 / 1,560) | 2× Second-Rate Pill | 10 min |
-| 2 | **Second-Rate** | Border field operative | 72.0 | 3.70 hr | Telegraphed Boss Check (5,400 / 4,320) | 3× First-Rate Pill | 15 min |
-| 3 | **First-Rate** | Recognized elite fighter | 260.0 | 8.88 hr | Gatekeeper Duel (14,500 / 11,600) | 4× Peak Expert Pill | 20 min |
-| 4 | **Peak Expert** | Clan captain / major wall | 920.0 | 17.75 hr | Qi Deviation Survival (38,500 / 30,800) | 5× Profound Pill | 30 min |
-| 5 | **Profound Master** | Hall Commander / Sect Elder | 3,200.0 | 31.06 hr | Telegraphed Boss Check (102K / 81.6K) | 6× Supreme Pill | 40 min |
-| 6 | **Supreme Master** | Clan Head / Demon Lord rival | 11,000.0 | 49.87 hr | Gatekeeper Duel (275K / 220K) | 8× Transcendent Pill | 60 min |
-| 7 | **Transcendent** | Top 10 in Murim; succession contender | 38,000.0 | 75.01 hr | Telegraphed Boss Check (740K / 592K) | 10× Martial Saint Pill | 90 min |
-| 8 | **Martial Saint** | Era-defining legend | 130,000.0 | 109.04 hr | **Grounded Realm Cap** | — | — |
+- **Machine-Readable Design Schemas (`MurimRise/DesignData/` — mirrored to `MurimRise/MurimRiseClient/Assets/StreamingAssets/DesignData/`):**
+  - `cultivation_realms.json` — 9 Grounded Realms × 4 Sub-Stages (36 milestones), exact `Cost(R, s)` curve, offline rules, Zero-RNG Breakthroughs (30-min Meridian Recovery), Combat & CP formulas
+  - `monetization_vip_gacha.json` — Currency exchange (`$1 = 60 Jade`), VIP 0–15 (`$1 = 60 VIP XP`, `15 XP/day` F2P drip), Pavilion of Lost Arts Gacha (`150/1500 Jade`, 10-pull Epic+ guarantee, 50/100/120 hard pity, 60/40/20/10 duplicate shards), Top-Up Milestones & Passes
+  - `organizations.json` — All 11 Playable Organizations (7 Orthodox Alliance + 4 Heavenly Demon Cult), Day-1 kits (1 Passive + 2 Starter Skills), M4 VFX hex palettes, M2 faction UI theme tokens, Betrayal & Sect Transfer rules
+  - `economy_crafting_seasons.json` — 3 Crafting Stations (with all 9 canonical Breakthrough Pill recipes + Calming Pill), Martial Exchange Anti-RMT rules, 4-Week Seasonal War Cycle, 30-Day Asymmetric Leadership & *Heaven Usurping* Investigation Board
+- **Shared Pure C# M0 Core (`MurimRise/Shared/MurimRise.Core/`):**
+  - Zero `UnityEngine` dependencies (`.NET Standard 2.1` + Unity `.asmdef`)
+  - `Formulas/CultivationMath.cs`, `Formulas/CombatMath.cs`, `Formulas/NumberFormatter.cs`
+  - `Config/RealmTable.cs`, `Config/VipTable.cs`, `Config/GachaTables.cs`, `Config/OrganizationCatalog.cs`
+- **Automated Verification & Balance Simulation:**
+  - `MurimRise/DesignData/validate_m0.ps1` — Full schema, formula, cross-reference & StreamingAssets parity validator
+  - `MurimRise/Tools/m0_balance_simulator.py` — 36-stage pacing, 15–25% Manual Skill Bonus proof, 100,000-pull CSPRNG Gacha Monte Carlo & 11-org kit parity auditor
+  - `MurimRise/DesignData/M0_Balance_Simulation_Report.md` — Generated simulation & balance audit output
 
 ---
 
-## 2. All 11 Playable Organizations — Compact Launch Kit Balance
+## 1. Idle Qi/sec, 36 Sub-Stage Curve & Zero-RNG Breakthrough Sinks
 
-Every organization shares the 4–5-head 2D skeletal rig (`hero_murim_2d_skeletal_v1`), differentiated by modular robes, weapon sprites, and ink-wash VFX shader palettes. Each launches with **1 unique passive** and **2 signature starter skills**.
+- **Effective Qi/sec (Additive):** `Qi/sec = BaseQi(R) * (1 + M_dantian + M_meridian + M_VIP/Card + M_decree)`
+- **Sub-Stage Energy Cost:** `Cost(R, s) = 100 * 4.2^(R - 1) * 1.45^(s - 1)` for `R in 1..9`, `s in 1..4`
+- **Server-Authoritative Offline Earnings:** `OfflineQi = Qi/sec * min(Δt_away, Cap_hours * 3600) * Efficiency` (`0.85` base, `0.95` VIP 7+, `1.00` VIP 10+ or Supreme Card)
+- **Breakthrough Trial Failure Rule:** Zero RNG failure; losing a 2.5D trial triggers a **30-minute Meridian Recovery** cooldown (`1800s`, instant reset via `1x Calming Pill` or `50 Jade`) with **zero Qi lost**.
 
-### Orthodox Alliance (Jeongpa — Jade & Gold Theme) — 7 Sects & Clans
-
-| Organization | Identity | Primary Weapon | Crafting Synergy | Direct Skill Mult/s | Passive Trait | Starter Skills (2) |
-|---|---|---|---|---:|---|---|
-| **Namgung Clan** | Direct swordsmanship; burst | Sword | Blacksmith (+8%) | 0.750 | *Emperor's Sword Intent* | Heaven-Splitting Thrust / Creation Sword Wave |
-| **Mount Hua Sect** | Speed; sword combos | Sword | — | 0.775 | *Twenty-Four Plum Petals* | Falling Blossom Flurry / Plum Phantom Dance |
-| **Wudang Sect** | Balanced internal arts; counters | Sword | — | 0.652 | *Soft Overcomes Hard* | Taiji Circle Deflection / Cloud-Dispelling Palm & Sword |
-| **Shaolin Sect** | Defense; body refinement | Staff | Blacksmith (+8%) | 0.650 | *Golden Bell Body* | Arhat Sweeping Staff / Vajra Quake Slam |
-| **Tang Clan** | Poison; hidden weapons; traps | Hidden Weapon | Alchemy (+10%) | 0.593 (+Venom DoT) | *Sichuan Venom Mastery* | Rain of Thousand Needles / Violet Miasma Snare |
-| **Zhuge Clan** | Strategy; formations; support | Feather Fan | Formation (+12%) | 0.590 (+Zone/Vuln) | *Eight Trigrams Foresight* | Bagua Binding Sigil / Formation of Shifting Stars |
-| **Beggars' Sect** | Mobility; intel; disruption | Fist / Palm | — | 0.716 | *Thousand Eyes of the Alley* | Dog-Beating Trip Strike / Subduing Dragon Palm |
-
-### Heavenly Demon Cult (Ma-Gyo — Obsidian & Crimson Theme) — 4 Demon Halls
-
-| Demon Hall | Identity | Primary Weapon | Crafting Synergy | Direct Skill Mult/s | Passive Trait | Starter Skills (2) |
-|---|---|---|---|---:|---|---|
-| **Blood Demon Hall** | Lifesteal; berserker sustain | Saber | Alchemy (+8%) | 0.745 | *Crimson Bloodlust* | Crimson Fang Rend / Blood Sea Eruption |
-| **Shadow Demon Hall** | Critical burst; evasion; stealth | Hidden Weapon | — | 0.731 | *Phantom Execution* | Nightstep Ambush / Eclipse Severance |
-| **Asura Demon Hall** | Heavy weapons; raw damage | Saber / Spear | Blacksmith (+10%) | 0.734 | *Asura's Crushing Might* | Mountain-Cleaving Chop / Six-Armed Asura Tempest |
-| **Nether Demon Hall** | Curses; DoT; forbidden arts | Curse Talisman | Alchemy (+8%) | 0.595 (+Curse DoT) | *Nether Soul Curse* | Wailing Yin Palm / Abyssal Soul Harvest |
-
-### Betrayal & Sect Transfer Guardrails
-- **Sect Transfer (Same Faction)**: `Severance Edict` (5,000 Clan Merit or 800 Jade) + 10-day default cooldown (7–14 range) + pass new org entry trial.
-- **Faction Betrayal (Cross-Faction)**: `Apostate's Blood Oath` (2,400 Jade or long exile quest) + 2.5D Escape Gauntlet + pass rival faction trial + 30-day cooldown + 5-day `Apostate` title (opt-in bounty board, zero idle progress loss).
-- **Paid Progress Protection**: Martial Realm, Internal Energy, Meridians, Equipment, VIP tier, Gacha Manuals, and Mythic Weapons are permanently preserved.
-- **Anti-Abuse**: Locked during Season Week 3 & Week 4; sitting leaders must abdicate first; underdog faction gets 50% discount (waived below 40% population ratio).
+| # | Realm | Target F2P Clear Time | Base Qi/s | Early / Mid / Late / Peak Qi | Breakthrough Pill Sink | Base Offline Cap | Auto / Manual Trial CP |
+|---|---|---|---:|---|---|---:|---:|
+| 1 | **Body Tempering** | 20–30 min (Tutorial) | 2 / s | 100 / 145 / 210 / 305 | 1× Qi Gathering Pill (Free/Quest) | 4 hrs | 1,650 / 1,320 |
+| 2 | **Third-Rate** | Day 1–2 | 8 / s | 420 / 609 / 883 / 1.28K | 2× Meridian Opening Pill | 6 hrs | 3,200 / 2,560 |
+| 3 | **Second-Rate** | Day 3–5 | 30 / s | 1.76K / 2.56K / 3.71K / 5.38K | 3× Spirit Essence Pill | 8 hrs | 6,500 / 5,200 |
+| 4 | **First-Rate** | Week 2 | 110 / s | 7.41K / 10.7K / 15.6K / 22.6K | 5× Bone Tempering Pill | 8 hrs | 14,500 / 11,600 |
+| 5 | **Peak Expert** | Weeks 3–4 (First Wall) | 380 / s | 31.1K / 45.1K / 65.4K / 94.9K | 8× Pure Yang / Yin Pill | 10 hrs | 34,000 / 27,200 |
+| 6 | **Profound Master** | Month 2 | 1.3K / s | 130.7K / 189.5K / 274.8K / 398K | 12× Heart-Intent Elixir | 10 hrs | 82,000 / 65,600 |
+| 7 | **Supreme Master** | Months 3–4 | 4.2K / s | 548.9K / 795.9K / 1.15M / 1.67M | 20× Dragon-Blood Pill | 12 hrs | 200,000 / 160,000 |
+| 8 | **Transcendent** | Months 5–7 | 13K / s | 2.31M / 3.34M / 4.85M / 7.03M | 35× Heaven-Forged Pill | 12 hrs | 500,000 / 400,000 |
+| 9 | **Martial Saint** | Month 8+ (Endgame Cap) | 40K / s | 9.68M / 14.04M / 20.36M / 29.5M | 50× Saint Ascension Elixir | 12 hrs | Grounded Cap |
 
 ---
 
-## 3. VIP Patronage (15 Tiers), Gacha Drop Tables & Passes
+## 2. Combat Power (CP) & 15–25% Manual Skill Bonus
 
-- **VIP 0–15**: Free daily login VIP XP drip (`25 XP/day`) reaches **VIP 3 in 28 days** (unlocking `2x` at VIP 1, `3x` at VIP 3, `12h` offline cap, and `9.0%` tax). VIP XP is NEVER earned from Marketplace trades.
-- **Marketplace Tax Discount**: Smoothly scales from `10.0%` (VIP 0–1) down to `5.0%` (VIP 11–15).
-- **Offline Cap Scaling**: `8h` (VIP 0) → `24h` (VIP 15).
-- **Faction Red Envelopes**: Granted at VIP 3, 5, 7, 9, 10, 12, 14, and 15 (gifting Bound Jade & Qi boosts to allies).
-- **Pavilion of Lost Arts Gacha** (`160 Jade` single / `1,600 Jade` 10-pull, all pulls `Account-Bound`):
-  - **Core Banner**: Mythic/Forbidden `1.00%` (4 items × `0.25%`), Legendary `4.00%` (4 items × `1.00%`), Epic `18.00%` (4 items × `4.50%`), Rare `77.00%` (`25% + 26% + 26%`) = **100.00%**. Hard pity: Legendary at `50`, Mythic at `120`.
-  - **Featured Limited Banner (14-day rotation)**: Featured Mythic `0.60%`, Standard Mythic `0.60%`, Legendary `4.80%`, Epic `19.00%`, Rare `75.00%` = **100.00%**. Hard pity: Legendary at `50`, Featured Mythic at `100`.
-- **Top-Up & Passes**: First Top-Up (`\$0.99+`), Permanent & Weekly Cumulative Tracks, 2-hour Trigger Pop-Up Packs, Monthly Jade Card (`\$4.99`), Supreme Cultivation Card (`\$14.99`), 30-Day Seasonal War Pass (`\$9.99` / `\$19.99`), Mini Event Passes (`\$4.99–\$9.99`).
+- **Core Damage Formula:** `Damage = ATK * SkillMult * (1000 / (1000 + DEF_eff)) * (1 + CritDmg_if_crit) * (1 + Elem/FactionBonus)`
+- **Combat Power Formula:** `CP = (ATK * 4.0) + (HP * 0.4) + (DEF * 3.5) + (CritRate% * 120) + (MasteryScore * 15)`
+- **Manual Skill Bonus:** Boss telegraphs deal `35–45%` Max HP (`1.2s` red ground slam) if facetanked on Auto-Move; landing a **Timed Parry / Interrupt** during the `0.8s` red-flash cast window applies `2.5s Exposed (+30% damage taken)`, enabling manual clears **20% below Auto-Battle CP** (within the 15–25% target).
 
 ---
 
-## 4. Crafting, Martial Exchange & 4-Week Seasonal War Cycle
+## 3. VIP Patronage (0–15) & Pavilion of Lost Arts Gacha
 
-- **Three Stations**: `Alchemy Furnace`, `Blacksmith Forge`, `Formation Workshop` (Herbalism folded into idle gathering; Poison folded into Alchemy).
-- **Two-Tier Currency + Anti-RMT**: `Silver` & `Market Jade` (unbound) vs. `Bound Jade`; `5–10%` tax; dynamic price bands (`±30%` consumables / `±50%` rare armor & boss drops vs. rolling 7-day average); anonymous lowest-price-first listings; Bind-on-Purchase; `Third-Rate + Faction Trial` selling gate.
-- **4-Week Season Cycle**: Week 1 *Preparation (Uneasy Peace)* → Week 2 *Escalation (Border Skirmishes)* → Week 3 *War Week (Broken Truce, Betrayal Locked)* → Week 4 *Resolution (The Reckoning, Betrayal Locked, Masked Heaven Usurping Executive Co-op Boss)*.
+- **Currency Exchange:** `\$1.00 USD = 60 Jade` (`120 Jade/\$1` on first purchase per tier). Single pull = `150 Jade`; 10-Pull = `1,500 Jade`.
+- **VIP Patronage:** `\$1 USD = 60 VIP XP`; F2P daily login drip = `15 VIP XP/day` (capped at VIP 3). VIP XP is NEVER earned from Marketplace trades.
+  - Key milestones: VIP 1 (`\$1`, 2x Speed, +1h Cap), VIP 3 (`\$15`, 3x Speed, +1 Forge), VIP 5 (`\$75`, 8% Market Tax, +3h Cap), VIP 7 (`\$300`, 95% Offline Eff, +1 Formation), VIP 8 (`\$500`, 6% Market Tax, +15% Idle Qi), VIP 10 (`\$1,200`, 100% Offline Eff, Faction Red Envelopes), VIP 11–15 (`\$2,000–\$12,000`, +5%–15% Flat Combat Mult, Mythic Aura, Weekly Supreme Red Envelopes).
+- **Gacha Drop Tables (100.00% Published Item Rates):**
+  - **Core (`core_pavilion`):** Mythic `1.0%`, Legendary `4.0%`, Epic `18.0%`, Rare `77.0%` | Pity: 10-pull Epic+, 50 Legendary+, 120 Mythic.
+  - **Featured Limited (`featured_limited`, 14-day rotation):** Mythic `1.2%` (`0.6%` Featured + `0.6%` Standard; 50/50 then 100% Featured on 2nd), Legendary `4.8%`, Epic `19.0%`, Rare `75.0%` | Pity: 10-pull Epic+, 50 Legendary+, 100 Featured Mythic.
+  - **Duplicate Awakening:** `60` Mythic / `40` Legendary / `20` Epic / `10` Rare Shards (excess Rare → Refining Dust); `+12%` skill multiplier per star (`+60%` max at 5★); 2.5D VFX upgrades at 3★ & 5★.
 
 ---
 
-## 5. Planned Workspace Architecture (Starting in Milestone M1)
+## 4. All 11 Organizations — Day-1 Starter Kit Matrix
 
-```text
-d:\MurimRise\
-├── Murim_Rise_Master_Plan_v2.pdf   # Master blueprint
-├── DesignData\                     # Canonical M0 JSON tables & validator (shared by Unity & Server)
-├── MurimRiseClient\                # Unity 6000.6.11f1 (3D URP) project — add this folder in Unity Hub!
-└── MurimRiseServer\                # ASP.NET Core (C#) Authoritative Backend (built in M3)
-```
+All 11 organizations share `hero_murim_2d_skeletal_v1` with modular robes/weapons and `SG_InkSlash_Modular.shadergraph` driven by per-org hex palettes, launching with **1 Passive Trait + 2 Starter Skills**:
+
+- **Orthodox Alliance (7):** `namgung` (`#38BDF8`), `mount_hua` (`#F472B6`), `wudang` (`#2DD4BF`), `shaolin` (`#F59E0B`), `tang` (`#A855F7`), `zhuge` (`#6366F1`), `beggars` (`#D97706`)
+- **Heavenly Demon Cult (4):** `blood_demon` (`#DC2626`), `shadow_demon` (`#7E22CE`), `asura_demon` (`#EA580C`), `nether_demon` (`#10B981`)
+- **Betrayal & Transfer Guardrails:** Same-faction Sect Transfer (`Severance Edict`, 7–14d CD, rank reset, 50% unspent token → Silver) vs. Cross-Faction Betrayal (`Apostate's Blood Oath`, 2.5D Escape Gauntlet, 30d CD, 3–7d `Apostate` opt-in bounty). **Paid Progress Protection** preserves Realm, Qi, Meridians, Equipment, VIP, and all Gacha Manuals/Weapons. Locked during War Week (Week 3) & Resolution Week (Week 4) and for sitting leaders.
