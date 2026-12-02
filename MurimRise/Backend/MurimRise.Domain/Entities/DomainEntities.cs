@@ -121,6 +121,7 @@ public sealed class PlayerInventoryItem
     public InventoryItemType ItemType { get; set; }
     public long Quantity { get; set; }
     public int StarLevel { get; set; }
+    public bool IsBound { get; set; } = false; // Enforces M5 Bind-on-Purchase (1-trade rule) & Account-Bound items
 }
 
 public sealed class TrialSession

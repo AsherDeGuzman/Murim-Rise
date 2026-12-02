@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="CraftingExchangeRoot" class="modal-card">
+        <ui:Label text="CRAFTING PAVILION &amp; MARTIAL EXCHANGE" class="modal-title" />
+
+        <!-- Sub-Tab Switcher: 3 Crafting Stations + Martial Exchange -->
+        <ui:VisualElement style="flex-direction: row; justify-content: space-between; margin-bottom: 12px;">
+            <ui:Button name="BtnStationAlchemy" text="ALCHEMY" class="nav-tab-btn nav-tab-btn--selected" />
+            <ui:Button name="BtnStationBlacksmith" text="FORGE" class="nav-tab-btn" />
+            <ui:Button name="BtnStationFormation" text="FORMATION" class="nav-tab-btn" />
+            <ui:Button name="BtnTabExchange" text="EXCHANGE" class="nav-tab-btn" />
+        </ui:VisualElement>
+
+        <!-- Crafting Station View -->
+        <ui:VisualElement name="CraftingStationView">
+            <ui:Label name="CraftingStationSummaryLabel" text="Alchemy Furnace — Breakthrough Pills, Calming Pills, Poisons &amp; Antidotes" class="qi-rate-label" />
+            <ui:Label name="CraftingSynergyLabel" text="Org Synergy: +0% | VIP Queue Slots: 0/1" class="modal-body" />
+            <ui:ScrollView name="CraftingRecipeList" style="max-height: 280px; margin-bottom: 10px;" />
+            <ui:Button name="BtnStartSelectedCraft" text="CRAFT SELECTED RECIPE" class="primary-action-btn" />
+        </ui:VisualElement>
+
+        <!-- Martial Exchange View (Anonymous Anti-RMT Marketplace) -->
+        <ui:VisualElement name="MartialExchangeView" class="hidden">
+            <ui:Label name="ExchangeGuardrailsLabel" text="ANTI-RMT EXCHANGE: Anonymous Lowest-Price-First • Bind-on-Purchase • ±30-50% Price Bands • 0 VIP XP from Trades" class="qi-rate-label" />
+            <ui:Label name="ExchangeTaxAndGateLabel" text="Selling Gate: Third-Rate + Faction Trial | Current VIP Tax: 10%" class="modal-body" />
+            <ui:Label name="ExchangeOrderBookLabel" text="Lowest Active Listing: Calming Pill — 420 Silver (Band: 315–585 Silver)" class="modal-body" />
+
+            <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+                <ui:Button name="BtnExchangeBuyLowest" text="BUY LOWEST (ANONYMOUS)" class="primary-action-btn" style="flex-grow: 1; margin-right: 8px;" />
+                <ui:Button name="BtnExchangeListItem" text="LIST ITEM (IN BAND)" class="secondary-action-btn" style="flex-grow: 1;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Button name="BtnCloseCraftingExchange" text="RETURN TO ARENA" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

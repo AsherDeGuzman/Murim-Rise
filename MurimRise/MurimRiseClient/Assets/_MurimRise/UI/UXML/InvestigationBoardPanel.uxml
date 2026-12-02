@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="InvestigationBoardRoot" class="modal-card">
+        <ui:Label text="HEAVEN USURPING — INVESTIGATION BOARD" class="modal-title" />
+        <ui:Label name="BoardOverviewLabel" text="Uncover both Orthodox Alliance &amp; Heavenly Demon Cult halves of the Vacant Thrones conspiracy." class="modal-body" />
+
+        <!-- 3 Interlocking Clues -->
+        <ui:VisualElement name="CluePillar1Card" style="margin-bottom: 10px;">
+            <ui:Label name="Clue1TitleLabel" text="I. The Silent Catalyst (Inside Betrayal)" class="qi-rate-label" />
+            <ui:Label name="Clue1EvidenceLabel" text="Orthodox: Locked | Cult: Locked" class="modal-body" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="CluePillar2Card" style="margin-bottom: 10px;">
+            <ui:Label name="Clue2TitleLabel" text="II. The Buried Inversion Array" class="qi-rate-label" />
+            <ui:Label name="Clue2EvidenceLabel" text="Orthodox: Locked | Cult: Locked" class="modal-body" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="CluePillar3Card" style="margin-bottom: 14px;">
+            <ui:Label name="Clue3TitleLabel" text="III. The Aftermath" class="qi-rate-label" />
+            <ui:Label name="Clue3EvidenceLabel" text="Orthodox: Locked | Cult: Locked" class="modal-body" />
+        </ui:VisualElement>
+
+        <!-- Co-op Boss Raid Section (Shadow Front) -->
+        <ui:VisualElement name="CoopBossSection">
+            <ui:Label name="CoopBossTitleLabel" text="CO-OP RAID: MASKED EXECUTIVE OF HEAVEN USURPING" class="qi-rate-label" />
+            <ui:VisualElement class="dantian-bar-bg">
+                <ui:VisualElement name="CoopBossHpFill" class="dantian-bar-fill" style="width: 100%;" />
+            </ui:VisualElement>
+            <ui:Label name="CoopBossHpLabel" text="Boss HP: 250K / 250K | Guaranteed Personal Silver &amp; Clue Drops" class="modal-body" />
+            <ui:Button name="BtnStrikeCoopBoss" text="JOIN CO-OP RAID STRIKE" class="primary-action-btn" />
+        </ui:VisualElement>
+
+        <ui:Button name="BtnCloseInvestigationBoard" text="RETURN TO ARENA" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

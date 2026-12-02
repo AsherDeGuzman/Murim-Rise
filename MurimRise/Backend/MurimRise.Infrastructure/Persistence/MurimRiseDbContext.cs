@@ -28,6 +28,14 @@ public sealed class MurimRiseDbContext : DbContext
     public DbSet<OathbreakerBounty> OathbreakerBounties => Set<OathbreakerBounty>();
     public DbSet<BetrayalEscapeSession> BetrayalEscapeSessions => Set<BetrayalEscapeSession>();
 
+    // M5 Economy, Crafting, Martial Exchange, Co-op Bosses & Investigation Board
+    public DbSet<CraftingJob> CraftingJobs => Set<CraftingJob>();
+    public DbSet<MarketListing> MarketListings => Set<MarketListing>();
+    public DbSet<MarketPriceAverage> MarketPriceAverages => Set<MarketPriceAverage>();
+    public DbSet<PlayerInvestigationClue> PlayerInvestigationClues => Set<PlayerInvestigationClue>();
+    public DbSet<CoopBossRaid> CoopBossRaids => Set<CoopBossRaid>();
+    public DbSet<CoopBossContribution> CoopBossContributions => Set<CoopBossContribution>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Account>(e =>
@@ -144,6 +152,7 @@ public sealed class MurimRiseDbContext : DbContext
             e.Property(x => x.ItemType).HasColumnName("item_type").HasConversion<string>();
             e.Property(x => x.Quantity).HasColumnName("quantity");
             e.Property(x => x.StarLevel).HasColumnName("star_level");
+            e.Property(x => x.IsBound).HasColumnName("is_bound");
         });
 
         modelBuilder.Entity<TrialSession>(e =>
@@ -213,6 +222,84 @@ public sealed class MurimRiseDbContext : DbContext
             e.Property(x => x.StartedUtc).HasColumnName("started_utc");
             e.Property(x => x.ExpiresUtc).HasColumnName("expires_utc");
             e.Property(x => x.Status).HasColumnName("status").HasConversion<string>();
+        });
+
+        modelBuilder.Entity<CraftingJob>(e =>
+        {
+            e.ToTable("crafting_jobs");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.Station).HasColumnName("station").HasConversion<string>();
+            e.Property(x => x.RecipeId).HasColumnName("recipe_id").IsRequired();
+            e.Property(x => x.OutputItemId).HasColumnName("output_item_id").IsRequired();
+            e.Property(x => x.OutputQuantity).HasColumnName("output_quantity");
+            e.Property(x => x.OrgSynergyBonusPercent).HasColumnName("org_synergy_bonus_percent");
+            e.Property(x => x.StartedUtc).HasColumnName("started_utc");
+            e.Property(x => x.CompletesUtc).HasColumnName("completes_utc");
+            e.Property(x => x.IsClaimed).HasColumnName("is_claimed");
+        });
+
+        modelBuilder.Entity<MarketListing>(e =>
+        {
+            e.ToTable("market_listings");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.SellerPlayerId).HasColumnName("seller_player_id");
+            e.Property(x => x.ItemId).HasColumnName("item_id").IsRequired();
+            e.Property(x => x.Currency).HasColumnName("currency").HasConversion<string>();
+            e.Property(x => x.Quantity).HasColumnName("quantity");
+            e.Property(x => x.UnitPrice).HasColumnName("unit_price");
+            e.Property(x => x.Status).HasColumnName("status").HasConversion<string>();
+            e.Property(x => x.CreatedUtc).HasColumnName("created_utc");
+            e.Property(x => x.SoldUtc).HasColumnName("sold_utc");
+        });
+
+        modelBuilder.Entity<MarketPriceAverage>(e =>
+        {
+            e.ToTable("market_price_averages");
+            e.HasKey(x => x.ItemId);
+            e.Property(x => x.ItemId).HasColumnName("item_id");
+            e.Property(x => x.Currency).HasColumnName("currency").HasConversion<string>();
+            e.Property(x => x.Rolling7DayAvgPrice).HasColumnName("rolling_7day_avg_price");
+            e.Property(x => x.TradeSampleCount).HasColumnName("trade_sample_count");
+            e.Property(x => x.UpdatedUtc).HasColumnName("updated_utc");
+        });
+
+        modelBuilder.Entity<PlayerInvestigationClue>(e =>
+        {
+            e.ToTable("player_investigation_clues");
+            e.HasKey(x => new { x.PlayerId, x.ClueId });
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.ClueId).HasColumnName("clue_id");
+            e.Property(x => x.OrthodoxHalfUnlocked).HasColumnName("orthodox_half_unlocked");
+            e.Property(x => x.CultHalfUnlocked).HasColumnName("cult_half_unlocked");
+            e.Property(x => x.UpdatedUtc).HasColumnName("updated_utc");
+        });
+
+        modelBuilder.Entity<CoopBossRaid>(e =>
+        {
+            e.ToTable("coop_boss_raids");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.BossId).HasColumnName("boss_id");
+            e.Property(x => x.BossName).HasColumnName("boss_name");
+            e.Property(x => x.MaxHp).HasColumnName("max_hp");
+            e.Property(x => x.RemainingHp).HasColumnName("remaining_hp");
+            e.Property(x => x.Status).HasColumnName("status").HasConversion<string>();
+            e.Property(x => x.StartedUtc).HasColumnName("started_utc");
+            e.Property(x => x.ExpiresUtc).HasColumnName("expires_utc");
+        });
+
+        modelBuilder.Entity<CoopBossContribution>(e =>
+        {
+            e.ToTable("coop_boss_contributions");
+            e.HasKey(x => new { x.RaidId, x.PlayerId });
+            e.Property(x => x.RaidId).HasColumnName("raid_id");
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.TotalDamage).HasColumnName("total_damage");
+            e.Property(x => x.RewardClaimed).HasColumnName("reward_claimed");
+            e.Property(x => x.UpdatedUtc).HasColumnName("updated_utc");
         });
     }
 

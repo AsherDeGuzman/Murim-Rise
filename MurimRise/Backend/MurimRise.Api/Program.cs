@@ -24,6 +24,7 @@ builder.Services.AddSingleton<ISeasonWeekProvider, DefaultSeasonWeekProvider>();
 builder.Services.AddScoped<IIapReceiptValidator, MockIapValidator>();
 builder.Services.AddScoped<AuthoritativeGameplayService>();
 builder.Services.AddScoped<OrganizationAndBetrayalService>();
+builder.Services.AddScoped<EconomySocialInvestigationService>();
 
 string jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "MurimRise.Api";
 string jwtAudience = builder.Configuration["Jwt:Audience"] ?? "MurimRise.Client";
@@ -212,6 +213,63 @@ app.MapGet("/api/bounties/oathbreakers", async (HttpContext ctx, OrganizationAnd
 {
     Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
     return Results.Ok(await svc.GetOathbreakerBountiesAsync(playerId, ct));
+}).RequireAuthorization();
+
+// --- M5: 3 Crafting Stations, Martial Exchange (Anti-RMT), Co-op Bosses & Investigation Board ---
+app.MapGet("/api/crafting/recipes", () => Results.Ok(MurimRise.Core.Config.CraftingAndInvestigationCatalog.Recipes)).RequireAuthorization();
+
+app.MapGet("/api/crafting/jobs", async (HttpContext ctx, EconomySocialInvestigationService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.GetCraftingJobsAsync(playerId, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/crafting/start", async (HttpContext ctx, StartCraftRequest req, EconomySocialInvestigationService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.StartCraftAsync(playerId, req, GetIdemKey(ctx), ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/crafting/{jobId:guid}/claim", async (HttpContext ctx, Guid jobId, EconomySocialInvestigationService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.ClaimCraftAsync(playerId, jobId, ct));
+}).RequireAuthorization();
+
+app.MapGet("/api/market/orderbook/{itemId}", async (string itemId, EconomySocialInvestigationService svc, CancellationToken ct) =>
+    Results.Ok(await svc.GetMarketOrderBookAsync(itemId, ct))).RequireAuthorization();
+
+app.MapPost("/api/market/list", async (HttpContext ctx, CreateMarketListingRequest req, EconomySocialInvestigationService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.CreateMarketListingAsync(playerId, req, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/market/buy-lowest", async (HttpContext ctx, BuyLowestMarketRequest req, EconomySocialInvestigationService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.BuyLowestListingAsync(playerId, req, GetIdemKey(ctx), ct));
+}).RequireAuthorization();
+
+app.MapGet("/api/investigation/board", async (HttpContext ctx, EconomySocialInvestigationService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.GetInvestigationBoardAsync(playerId, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/investigation/unlock", async (HttpContext ctx, UnlockClueRequest req, EconomySocialInvestigationService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.UnlockClueEvidenceAsync(playerId, req, ct));
+}).RequireAuthorization();
+
+app.MapGet("/api/coop/boss/active", async (EconomySocialInvestigationService svc, CancellationToken ct) =>
+    Results.Ok(await svc.GetOrSpawnActiveCoopBossAsync(ct))).RequireAuthorization();
+
+app.MapPost("/api/coop/boss/contribute", async (HttpContext ctx, CoopBossContributeRequest req, EconomySocialInvestigationService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.ContributeToCoopBossAsync(playerId, req, GetIdemKey(ctx), ct));
 }).RequireAuthorization();
 
 app.Run();
