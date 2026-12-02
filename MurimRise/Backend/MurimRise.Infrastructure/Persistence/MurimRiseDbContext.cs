@@ -36,6 +36,15 @@ public sealed class MurimRiseDbContext : DbContext
     public DbSet<CoopBossRaid> CoopBossRaids => Set<CoopBossRaid>();
     public DbSet<CoopBossContribution> CoopBossContributions => Set<CoopBossContribution>();
 
+    // M6 Seasonal Faction Wars, 30-Day Asymmetric Leadership & Faction Red Envelopes
+    public DbSet<SeasonState> Seasons => Set<SeasonState>();
+    public DbSet<WarFrontContribution> WarFrontContributions => Set<WarFrontContribution>();
+    public DbSet<LeadershipCandidacy> LeadershipCandidacies => Set<LeadershipCandidacy>();
+    public DbSet<AllianceCouncilVote> AllianceCouncilVotes => Set<AllianceCouncilVote>();
+    public DbSet<StrategicDecree> StrategicDecrees => Set<StrategicDecree>();
+    public DbSet<FactionRedEnvelope> FactionRedEnvelopes => Set<FactionRedEnvelope>();
+    public DbSet<RedEnvelopeClaim> RedEnvelopeClaims => Set<RedEnvelopeClaim>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Account>(e =>
@@ -300,6 +309,98 @@ public sealed class MurimRiseDbContext : DbContext
             e.Property(x => x.TotalDamage).HasColumnName("total_damage");
             e.Property(x => x.RewardClaimed).HasColumnName("reward_claimed");
             e.Property(x => x.UpdatedUtc).HasColumnName("updated_utc");
+        });
+
+        modelBuilder.Entity<SeasonState>(e =>
+        {
+            e.ToTable("seasons");
+            e.HasKey(x => x.SeasonNumber);
+            e.Property(x => x.SeasonNumber).HasColumnName("season_number");
+            e.Property(x => x.CurrentWeek).HasColumnName("current_week");
+            e.Property(x => x.RegionalTrucePercent).HasColumnName("regional_truce_percent");
+            e.Property(x => x.OrthodoxWarScore).HasColumnName("orthodox_war_score");
+            e.Property(x => x.CultWarScore).HasColumnName("cult_war_score");
+            e.Property(x => x.OrthodoxSupplyBuffPct).HasColumnName("orthodox_supply_buff_pct");
+            e.Property(x => x.CultSupplyBuffPct).HasColumnName("cult_supply_buff_pct");
+            e.Property(x => x.StartedUtc).HasColumnName("started_utc");
+            e.Property(x => x.UpdatedUtc).HasColumnName("updated_utc");
+        });
+
+        modelBuilder.Entity<WarFrontContribution>(e =>
+        {
+            e.ToTable("war_front_contributions");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.SeasonNumber).HasColumnName("season_number");
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.Faction).HasColumnName("faction").HasConversion<string>();
+            e.Property(x => x.OrgId).HasColumnName("org_id");
+            e.Property(x => x.Front).HasColumnName("front").HasConversion<string>();
+            e.Property(x => x.PointsAwarded).HasColumnName("points_awarded");
+            e.Property(x => x.CreatedUtc).HasColumnName("created_utc");
+        });
+
+        modelBuilder.Entity<LeadershipCandidacy>(e =>
+        {
+            e.ToTable("leadership_candidacies");
+            e.HasKey(x => new { x.SeasonNumber, x.PlayerId });
+            e.Property(x => x.SeasonNumber).HasColumnName("season_number");
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.Faction).HasColumnName("faction").HasConversion<string>();
+            e.Property(x => x.OrgId).HasColumnName("org_id");
+            e.Property(x => x.AssemblyOrGauntletScore).HasColumnName("assembly_or_gauntlet_score");
+            e.Property(x => x.CouncilVotesReceived).HasColumnName("council_votes_received");
+            e.Property(x => x.CrownedTitle).HasColumnName("crowned_title").HasConversion<string>();
+            e.Property(x => x.TermExpiresUtc).HasColumnName("term_expires_utc");
+        });
+
+        modelBuilder.Entity<AllianceCouncilVote>(e =>
+        {
+            e.ToTable("alliance_council_votes");
+            e.HasKey(x => new { x.SeasonNumber, x.VoterPlayerId });
+            e.Property(x => x.SeasonNumber).HasColumnName("season_number");
+            e.Property(x => x.VoterPlayerId).HasColumnName("voter_player_id");
+            e.Property(x => x.CandidatePlayerId).HasColumnName("candidate_player_id");
+            e.Property(x => x.VoteWeight).HasColumnName("vote_weight");
+            e.Property(x => x.VotedUtc).HasColumnName("voted_utc");
+        });
+
+        modelBuilder.Entity<StrategicDecree>(e =>
+        {
+            e.ToTable("strategic_decrees");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.Faction).HasColumnName("faction").HasConversion<string>();
+            e.Property(x => x.IssuedByPlayerId).HasColumnName("issued_by_player_id");
+            e.Property(x => x.DecreeKind).HasColumnName("decree_kind").HasConversion<string>();
+            e.Property(x => x.BonusPercent).HasColumnName("bonus_percent");
+            e.Property(x => x.IssuedUtc).HasColumnName("issued_utc");
+            e.Property(x => x.ExpiresUtc).HasColumnName("expires_utc");
+        });
+
+        modelBuilder.Entity<FactionRedEnvelope>(e =>
+        {
+            e.ToTable("faction_red_envelopes");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.Faction).HasColumnName("faction").HasConversion<string>();
+            e.Property(x => x.SenderPlayerId).HasColumnName("sender_player_id");
+            e.Property(x => x.SenderDisplayName).HasColumnName("sender_display_name");
+            e.Property(x => x.Label).HasColumnName("label");
+            e.Property(x => x.RemainingJadePool).HasColumnName("remaining_jade_pool");
+            e.Property(x => x.RemainingSlots).HasColumnName("remaining_slots");
+            e.Property(x => x.CreatedUtc).HasColumnName("created_utc");
+            e.Property(x => x.ExpiresUtc).HasColumnName("expires_utc");
+        });
+
+        modelBuilder.Entity<RedEnvelopeClaim>(e =>
+        {
+            e.ToTable("red_envelope_claims");
+            e.HasKey(x => new { x.EnvelopeId, x.ClaimerPlayerId });
+            e.Property(x => x.EnvelopeId).HasColumnName("envelope_id");
+            e.Property(x => x.ClaimerPlayerId).HasColumnName("claimer_player_id");
+            e.Property(x => x.JadeClaimed).HasColumnName("jade_claimed");
+            e.Property(x => x.ClaimedUtc).HasColumnName("claimed_utc");
         });
     }
 

@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="SeasonalWarRoot" class="modal-card">
+        <ui:Label name="SeasonHeaderLabel" text="SEASON 1 • WEEK 1: PREPARATION (UNEASY PEACE)" class="modal-title" />
+
+        <!-- Regional Truce Meter -->
+        <ui:Label name="TruceStageSummaryLabel" text="Regional Truce Meter: 10% (Uneasy Peace) | Betrayal: OPEN" class="qi-rate-label" />
+        <ui:VisualElement class="dantian-bar-bg">
+            <ui:VisualElement name="RegionalTruceFill" class="dantian-bar-fill" style="width: 10%;" />
+        </ui:VisualElement>
+
+        <!-- Sub-Tab Switcher: 3 War Fronts | Asymmetric Leadership | Red Envelopes -->
+        <ui:VisualElement style="flex-direction: row; justify-content: space-between; margin-bottom: 10px;">
+            <ui:Button name="BtnWarTabFronts" text="3 WAR FRONTS" class="nav-tab-btn nav-tab-btn--selected" />
+            <ui:Button name="BtnWarTabLeadership" text="LEADERSHIP (30D)" class="nav-tab-btn" />
+            <ui:Button name="BtnWarTabEnvelopes" text="RED ENVELOPES" class="nav-tab-btn" />
+        </ui:VisualElement>
+
+        <!-- 1. THREE WAR FRONTS -->
+        <ui:VisualElement name="WarFrontsView">
+            <ui:Label name="WarScoresLabel" text="Orthodox: 0 | Cult: 0 | Supply Fortress Buff: +0% | Underdog: 1.00x" class="modal-body" />
+            <ui:Button name="BtnFrontlineRaid" text="FRONTLINE STRONGHOLDS (PVP / HIGH-CP)" class="primary-action-btn" />
+            <ui:Button name="BtnSupplyLineKit" text="SUPPLY LINES &amp; SABOTAGE (CRAFTED WAR KIT -> +5% FORTRESS BUFF)" class="secondary-action-btn" />
+            <ui:Button name="BtnShadowFrontCoop" text="THE SHADOW FRONT (CO-OP INTERCEPTION — GUARANTEED REWARDS)" class="secondary-action-btn" />
+        </ui:VisualElement>
+
+        <!-- 2. ASYMMETRIC 30-DAY LEADERSHIP -->
+        <ui:VisualElement name="LeadershipView" class="hidden">
+            <ui:Label name="LeadershipPathLabel" text="Orthodox: 7 Clan Masters + 50/50 Assembly &amp; Council Vote | Cult: 4 Demon Lords + 100% Blood Succession" class="modal-body" />
+            <ui:Label name="LeadershipGuardrailLabel" text="Leader Powers: Hub Statue, Aura, Coronation Red Envelopes, 2 Daily Decrees (NO hidden PvP stats / NO kick powers)." class="chat-text" />
+            <ui:Label name="DailyDecreeCountLabel" text="Strategic Decrees Issued Today: 0 / 2" class="qi-rate-label" />
+            <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+                <ui:Button name="BtnIssueQiSurge" text="DECREE: QI SURGE (+15% QI)" class="primary-action-btn" style="flex-grow: 1; margin-right: 8px;" />
+                <ui:Button name="BtnIssueWarRally" text="DECREE: WAR RALLY (+10% SCORE)" class="secondary-action-btn" style="flex-grow: 1;" />
+            </ui:VisualElement>
+            <ui:Button name="BtnAbdicateLeader" text="ABDICATE LEADERSHIP TITLE" class="secondary-action-btn" />
+        </ui:VisualElement>
+
+        <!-- 3. FACTION RED ENVELOPES -->
+        <ui:VisualElement name="RedEnvelopesView" class="hidden">
+            <ui:Label name="EnvelopeStatusLabel" text="Coronation &amp; VIP 10+ Faction Red Envelopes Available: 0" class="modal-body" />
+            <ui:Button name="BtnClaimFactionEnvelope" text="CLAIM FACTION RED ENVELOPE (BOUND JADE)" class="primary-action-btn" />
+        </ui:VisualElement>
+
+        <ui:Button name="BtnCloseSeasonalWar" text="RETURN TO ARENA" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

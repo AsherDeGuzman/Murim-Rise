@@ -25,6 +25,7 @@ builder.Services.AddScoped<IIapReceiptValidator, MockIapValidator>();
 builder.Services.AddScoped<AuthoritativeGameplayService>();
 builder.Services.AddScoped<OrganizationAndBetrayalService>();
 builder.Services.AddScoped<EconomySocialInvestigationService>();
+builder.Services.AddScoped<SeasonalWarAndLeadershipService>();
 
 string jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "MurimRise.Api";
 string jwtAudience = builder.Configuration["Jwt:Audience"] ?? "MurimRise.Client";
@@ -270,6 +271,59 @@ app.MapPost("/api/coop/boss/contribute", async (HttpContext ctx, CoopBossContrib
 {
     Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
     return Results.Ok(await svc.ContributeToCoopBossAsync(playerId, req, GetIdemKey(ctx), ct));
+}).RequireAuthorization();
+
+// --- M6: 4-Week Seasonal Wars, Regional Truce Meter, 3 War Fronts, 30-Day Leadership & Red Envelopes ---
+app.MapGet("/api/season/current", async (SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+    Results.Ok(await svc.GetCurrentSeasonAsync(ct))).RequireAuthorization();
+
+app.MapPost("/api/season/week/{week:int}", async (int week, SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+    Results.Ok(await svc.SetSeasonWeekAsync(week, ct))).RequireAuthorization();
+
+app.MapPost("/api/war/contribute", async (HttpContext ctx, WarFrontContributeRequest req, SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.ContributeToWarFrontAsync(playerId, req, GetIdemKey(ctx), ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/leadership/trial-score", async (HttpContext ctx, SubmitLeadershipScoreRequest req, SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    await svc.SubmitLeadershipTrialScoreAsync(playerId, req, ct);
+    return Results.Ok(new { recorded = true });
+}).RequireAuthorization();
+
+app.MapPost("/api/leadership/council-vote", async (HttpContext ctx, CastCouncilVoteRequest req, SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.CastAllianceCouncilVoteAsync(playerId, req, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/leadership/crown", async (SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+    Results.Ok(await svc.CrownSeasonLeadersAsync(ct))).RequireAuthorization();
+
+app.MapPost("/api/leadership/decree", async (HttpContext ctx, IssueDecreeRequest req, SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.IssueStrategicDecreeAsync(playerId, req, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/leadership/abdicate", async (HttpContext ctx, SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(new { abdicated = await svc.AbdicateLeadershipAsync(playerId, ct) });
+}).RequireAuthorization();
+
+app.MapGet("/api/envelopes/active", async (HttpContext ctx, SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.GetActiveRedEnvelopesAsync(playerId, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/envelopes/{envelopeId:guid}/claim", async (HttpContext ctx, Guid envelopeId, SeasonalWarAndLeadershipService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.ClaimRedEnvelopeAsync(playerId, envelopeId, GetIdemKey(ctx), ct));
 }).RequireAuthorization();
 
 app.Run();
