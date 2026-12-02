@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.10" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.1.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\MurimRise.Core\MurimRise.Core.csproj" />
+    <ProjectReference Include="..\MurimRise.Domain\MurimRise.Domain.csproj" />
+    <ProjectReference Include="..\MurimRise.Infrastructure\MurimRise.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

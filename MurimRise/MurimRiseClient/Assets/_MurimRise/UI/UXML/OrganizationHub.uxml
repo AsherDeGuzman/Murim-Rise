@@ -1,0 +1,56 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="OrganizationHubRoot" class="modal-card">
+        <ui:Label name="OrgHubHeaderTitle" text="ORGANIZATION HALL" class="modal-title" />
+        <ui:Label name="ApostateBadgeLabel" text="TITLE: APOSTATE (OATHBREAKER BOUNTY ACTIVE)" class="vip-badge hidden" />
+
+        <!-- Sub-Tab Switcher -->
+        <ui:VisualElement name="OrgSubTabBar" style="flex-direction: row; justify-content: space-between; margin-bottom: 12px;">
+            <ui:Button name="BtnSubTabRecruitment" text="RECRUITMENT" class="nav-tab-btn nav-tab-btn--selected" />
+            <ui:Button name="BtnSubTabMemberHub" text="MEMBER HUB" class="nav-tab-btn" />
+            <ui:Button name="BtnSubTabBetrayal" text="TRANSFER / BETRAY" class="nav-tab-btn" />
+        </ui:VisualElement>
+
+        <!-- 1. RECRUITMENT HALL -->
+        <ui:VisualElement name="RecruitmentHallView">
+            <ui:Label name="RecruitmentFilterLabel" text="Eligible Organizations for Current Faction" class="qi-rate-label" />
+            <ui:ScrollView name="RecruitmentOrgList" style="max-height: 260px; margin-bottom: 10px;" />
+            <ui:Label name="SelectedOrgDetailsLabel" text="Select an organization to inspect entry requirements &amp; starter kit." class="modal-body" />
+            <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+                <ui:Button name="BtnPreviewOrgVfx" text="PREVIEW 2.5D VFX" class="secondary-action-btn" style="flex-grow: 1; margin-right: 8px;" />
+                <ui:Button name="BtnJoinSelectedOrg" text="PASS TRIAL &amp; JOIN" class="primary-action-btn" style="flex-grow: 1;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 2. MEMBER HUB -->
+        <ui:VisualElement name="MemberHubView" class="hidden">
+            <ui:Label name="MemberOrgNameLabel" text="Current Organization: Unaffiliated" class="qi-rate-label" />
+            <ui:Label name="MemberRankLabel" text="Rank: Outer Disciple (1/5) | Tokens: 0" class="modal-body" />
+            <ui:Label name="MemberFacilityLabel" text="Shared Facility Bonus: Crafting Synergy +8-12% &amp; Daily Merit" class="modal-body" />
+            <ui:Button name="BtnClaimContributionShopPill" text="CONTRIBUTION SHOP: CALMING PILL (500 TOKENS)" class="primary-action-btn" />
+        </ui:VisualElement>
+
+        <!-- 3. BETRAYAL & TRANSFER HALL -->
+        <ui:VisualElement name="BetrayalHallView" class="hidden">
+            <ui:Label name="PaidProtectionBanner" text="PAID PROGRESS PROTECTION: Martial Realm, Qi, Meridians, Equipment, VIP Tier &amp; Gacha Manuals/Mythic Weapons are 100% PRESERVED." class="qi-rate-label" />
+            <ui:Label name="WarWeekLockStatusLabel" text="Season Status: Week 1 (Betrayal Open) | Transfer CD: Ready | Betrayal CD: Ready" class="modal-body" />
+
+            <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+                <ui:VisualElement style="flex-grow: 1; margin-right: 8px;">
+                    <ui:Label text="SECT TRANSFER (SAME FACTION)" class="qi-rate-label" />
+                    <ui:Label text="Severance Edict (5,000 Merit or 800 Jade) • 7-14d CD • Rank -> 1 • 50% Token->Silver" class="modal-body" />
+                    <ui:Button name="BtnConfirmSectTransfer" text="EXECUTE SECT TRANSFER" class="secondary-action-btn" />
+                </ui:VisualElement>
+
+                <ui:VisualElement style="flex-grow: 1;">
+                    <ui:Label text="FACTION BETRAYAL (CROSS-FACTION)" class="qi-rate-label" />
+                    <ui:Label text="Apostate's Blood Oath • 2.5D Escape Gauntlet • 30d CD • 5d Apostate Bounty • Locked Week 3-4" class="modal-body" />
+                    <ui:Button name="BtnStartCrossFactionBetrayal" text="LAUNCH ESCAPE GAUNTLET" class="primary-action-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- World Tab Oathbreaker Bounty Feed Preview -->
+        <ui:Label name="OathbreakerBoardLabel" text="Active Oathbreaker Bounties: None" class="chat-text" style="margin-top: 10px;" />
+        <ui:Button name="BtnCloseOrgHub" text="RETURN TO ARENA" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

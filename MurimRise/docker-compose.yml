@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: murim_rise_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: murim_rise
+      POSTGRES_USER: murim_admin
+      POSTGRES_PASSWORD: murim_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - murim_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U murim_admin -d murim_rise"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  adminer:
+    image: adminer:4
+    container_name: murim_rise_adminer
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  murim_pgdata:
