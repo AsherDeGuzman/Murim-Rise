@@ -1,0 +1,332 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: CultivationDatabase
+  m_EditorClassIdentifier: Assembly-CSharp:MurimRise.Data:CultivationDatabaseSO
+  subStages:
+  - subStageIndex: 0
+    id: early
+    label: Early
+    qiCapFactor: 1
+    qiRateFactor: 1
+    statFactor: 1
+    silverRefineFactor: 1
+  - subStageIndex: 1
+    id: middle
+    label: Middle
+    qiCapFactor: 1.45
+    qiRateFactor: 1.18
+    statFactor: 1.14
+    silverRefineFactor: 1.35
+  - subStageIndex: 2
+    id: late
+    label: Late
+    qiCapFactor: 2.1
+    qiRateFactor: 1.4
+    statFactor: 1.3
+    silverRefineFactor: 1.8
+  - subStageIndex: 3
+    id: peak
+    label: Peak
+    qiCapFactor: 3
+    qiRateFactor: 1.65
+    statFactor: 1.48
+    silverRefineFactor: 2.4
+  realms:
+  - realmIndex: 0
+    id: body_tempering
+    name: Body Tempering
+    politicalStanding: Village rookie
+    visualCombatMilestone: Crisp physical strikes; dust and ink trails
+    vfxTier: 0
+    baseQiPerSec: 4
+    baseSubStageQiCap: 480
+    baseSubStageSilverCost: 150
+    baseStats:
+      maxHp: 600
+      attack: 48
+      defense: 26
+      internalEnergy: 100
+      critRate: 5
+      critDamage: 150
+      evasion: 4
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: third_rate
+      trialType: gatekeeper_duel
+      trialName: "Trial of Opened Dantian \u2014 Village Gatekeeper"
+      trialRecommendedAutoCp: 620
+      trialClearableManualCp: 495
+      trialTimeLimitSec: 90
+      requiredPillId: pill_bt_third_rate
+      requiredPillQty: 1
+      requiredHerbId: herb_dew_lotus
+      requiredHerbQty: 5
+      silverCost: 1200
+      meridianRecoveryCooldownSec: 300
+      calmingPillSkipQty: 1
+  - realmIndex: 1
+    id: third_rate
+    name: Third-Rate
+    politicalStanding: Local sect disciple / Cult initiate
+    visualCombatMilestone: Basic Qi flashes on skills
+    vfxTier: 1
+    baseQiPerSec: 18
+    baseSubStageQiCap: 14400
+    baseSubStageSilverCost: 1200
+    baseStats:
+      maxHp: 1450
+      attack: 118
+      defense: 68
+      internalEnergy: 280
+      critRate: 6.5
+      critDamage: 155
+      evasion: 5
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: second_rate
+      trialType: qi_deviation_survival
+      trialName: "Trial of Flowing Channels \u2014 Qi Deviation Survival"
+      trialRecommendedAutoCp: 1950
+      trialClearableManualCp: 1560
+      trialTimeLimitSec: 60
+      requiredPillId: pill_bt_second_rate
+      requiredPillQty: 2
+      requiredHerbId: herb_iron_ginseng
+      requiredHerbQty: 10
+      silverCost: 6500
+      meridianRecoveryCooldownSec: 600
+      calmingPillSkipQty: 1
+  - realmIndex: 2
+    id: second_rate
+    name: Second-Rate
+    politicalStanding: Border field operative
+    visualCombatMilestone: Distinct faction-colored weapon trails
+    vfxTier: 2
+    baseQiPerSec: 72
+    baseSubStageQiCap: 172800
+    baseSubStageSilverCost: 6000
+    baseStats:
+      maxHp: 3400
+      attack: 285
+      defense: 170
+      internalEnergy: 720
+      critRate: 8
+      critDamage: 162
+      evasion: 6
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: first_rate
+      trialType: telegraphed_boss_check
+      trialName: "Trial of Tempered Edge \u2014 Border Enforcer"
+      trialRecommendedAutoCp: 5400
+      trialClearableManualCp: 4320
+      trialTimeLimitSec: 120
+      requiredPillId: pill_bt_first_rate
+      requiredPillQty: 3
+      requiredHerbId: herb_crimson_lingzhi
+      requiredHerbQty: 15
+      silverCost: 28000
+      meridianRecoveryCooldownSec: 900
+      calmingPillSkipQty: 2
+  - realmIndex: 3
+    id: first_rate
+    name: First-Rate
+    politicalStanding: Recognized elite fighter
+    visualCombatMilestone: 'Weapon Qi: sustained aura coating weapon'
+    vfxTier: 3
+    baseQiPerSec: 260
+    baseSubStageQiCap: 1497600
+    baseSubStageSilverCost: 25000
+    baseStats:
+      maxHp: 8200
+      attack: 690
+      defense: 420
+      internalEnergy: 1850
+      critRate: 10
+      critDamage: 170
+      evasion: 7.5
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: peak_expert
+      trialType: gatekeeper_duel
+      trialName: "Trial of Projected Blade \u2014 Hall Gatekeeper"
+      trialRecommendedAutoCp: 14500
+      trialClearableManualCp: 11600
+      trialTimeLimitSec: 120
+      requiredPillId: pill_bt_peak_expert
+      requiredPillQty: 4
+      requiredHerbId: herb_jade_marrow
+      requiredHerbQty: 20
+      silverCost: 110000
+      meridianRecoveryCooldownSec: 1200
+      calmingPillSkipQty: 2
+  - realmIndex: 4
+    id: peak_expert
+    name: Peak Expert
+    politicalStanding: Clan captain / major wall
+    visualCombatMilestone: 'Qi Projection: ranged ink-wash slash waves'
+    vfxTier: 4
+    baseQiPerSec: 920
+    baseSubStageQiCap: 10600000
+    baseSubStageSilverCost: 95000
+    baseStats:
+      maxHp: 19800
+      attack: 1680
+      defense: 1040
+      internalEnergy: 4600
+      critRate: 12.5
+      critDamage: 180
+      evasion: 9
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: profound_master
+      trialType: qi_deviation_survival
+      trialName: "Trial of the Profound Wall \u2014 Inner Demon Crucible"
+      trialRecommendedAutoCp: 38500
+      trialClearableManualCp: 30800
+      trialTimeLimitSec: 90
+      requiredPillId: pill_bt_profound_master
+      requiredPillQty: 5
+      requiredHerbId: herb_blood_orchid
+      requiredHerbQty: 25
+      silverCost: 420000
+      meridianRecoveryCooldownSec: 1800
+      calmingPillSkipQty: 3
+  - realmIndex: 5
+    id: profound_master
+    name: Profound Master
+    politicalStanding: Hall Commander / Sect Elder
+    visualCombatMilestone: 'Martial Intent: arena lighting shifts on ultimates'
+    vfxTier: 5
+    baseQiPerSec: 3200
+    baseSubStageQiCap: 64500000
+    baseSubStageSilverCost: 360000
+    baseStats:
+      maxHp: 48000
+      attack: 4100
+      defense: 2580
+      internalEnergy: 11500
+      critRate: 15
+      critDamage: 192
+      evasion: 11
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: supreme_master
+      trialType: telegraphed_boss_check
+      trialName: "Trial of Body Reconstruction \u2014 Shadow Arbiter"
+      trialRecommendedAutoCp: 102000
+      trialClearableManualCp: 81600
+      trialTimeLimitSec: 150
+      requiredPillId: pill_bt_supreme_master
+      requiredPillQty: 6
+      requiredHerbId: herb_frost_snow_lotus
+      requiredHerbQty: 35
+      silverCost: 1600000
+      meridianRecoveryCooldownSec: 2400
+      calmingPillSkipQty: 4
+  - realmIndex: 6
+    id: supreme_master
+    name: Supreme Master
+    politicalStanding: Clan Head / Demon Lord rival
+    visualCombatMilestone: 'Body Reconstruction: permanent glowing meridian aura'
+    vfxTier: 6
+    baseQiPerSec: 11000
+    baseSubStageQiCap: 356000000
+    baseSubStageSilverCost: 1350000
+    baseStats:
+      maxHp: 118000
+      attack: 10200
+      defense: 6450
+      internalEnergy: 28800
+      critRate: 18
+      critDamage: 208
+      evasion: 13
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: transcendent
+      trialType: gatekeeper_duel
+      trialName: "Trial of Detached Qi \u2014 Echo of the Vacant Throne"
+      trialRecommendedAutoCp: 275000
+      trialClearableManualCp: 220000
+      trialTimeLimitSec: 180
+      requiredPillId: pill_bt_transcendent
+      requiredPillQty: 8
+      requiredHerbId: herb_nine_heavens_root
+      requiredHerbQty: 50
+      silverCost: 6000000
+      meridianRecoveryCooldownSec: 3600
+      calmingPillSkipQty: 5
+  - realmIndex: 7
+    id: transcendent
+    name: Transcendent
+    politicalStanding: Top 10 in Murim; succession contender
+    visualCombatMilestone: 'Air Qi: detached strikes; full-screen manhwa cut-ins'
+    vfxTier: 7
+    baseQiPerSec: 38000
+    baseSubStageQiCap: 1850000000
+    baseSubStageSilverCost: 5200000
+    baseStats:
+      maxHp: 295000
+      attack: 25800
+      defense: 16400
+      internalEnergy: 72500
+      critRate: 21.5
+      critDamage: 225
+      evasion: 15.5
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: martial_saint
+      trialType: telegraphed_boss_check
+      trialName: "Trial of the Martial Saint \u2014 Convergence of Both Thrones"
+      trialRecommendedAutoCp: 740000
+      trialClearableManualCp: 592000
+      trialTimeLimitSec: 180
+      requiredPillId: pill_bt_martial_saint
+      requiredPillQty: 10
+      requiredHerbId: herb_sovereign_spirit_dew
+      requiredHerbQty: 80
+      silverCost: 25000000
+      meridianRecoveryCooldownSec: 5400
+      calmingPillSkipQty: 8
+  - realmIndex: 8
+    id: martial_saint
+    name: Martial Saint
+    politicalStanding: Era-defining legend
+    visualCombatMilestone: Unique server-level presence and mythic aura
+    vfxTier: 8
+    baseQiPerSec: 130000
+    baseSubStageQiCap: 9200000000
+    baseSubStageSilverCost: 20000000
+    baseStats:
+      maxHp: 760000
+      attack: 66500
+      defense: 42500
+      internalEnergy: 185000
+      critRate: 25
+      critDamage: 245
+      evasion: 18
+      moveSpeed: 3.8
+    nextMajorBreakthrough:
+      targetRealmId: 
+      trialType: 
+      trialName: 
+      trialRecommendedAutoCp: 0
+      trialClearableManualCp: 0
+      trialTimeLimitSec: 0
+      requiredPillId: 
+      requiredPillQty: 0
+      requiredHerbId: 
+      requiredHerbQty: 0
+      silverCost: 0
+      meridianRecoveryCooldownSec: 0
+      calmingPillSkipQty: 0

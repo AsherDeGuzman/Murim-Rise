@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "milestone": "M0",
+  "description": "Murim Rise — VIP Patronage (15 tiers), Pavilion of Lost Arts Gacha Banners (with exact per-item drop rates summing to 100% and hard pity), Duplicate Awakening, Top-Up Milestones, Passes & Subscriptions, and Compliance Guardrails.",
+  "complianceGuardrails": {
+    "serverAuthoritativeRollsAndPity": true,
+    "immutableCurrencyLedger": true,
+    "vipXpStrictlyFromRealMoneyOrDailyDripNeverMarketplace": true,
+    "publishExactPerItemDropRatesInBannerUi": true,
+    "publishPityRulesInBannerUi": true,
+    "regionalAgeGatingHooksEnabled": true,
+    "gachaManualsAndRelicsAccountBound": true
+  },
+  "vipPatronage": {
+    "maxTier": 15,
+    "vipXpPerUsd": 100,
+    "dailyLoginVipXpDrip": {
+      "xpPerDailyLogin": 25,
+      "maxTierReachableViaFreeDrip": 3,
+      "notes": "Free players naturally progress up to VIP 2-3 via daily login VIP XP drip."
+    },
+    "tiers": [
+      { "tier": 0,  "cumulativeVipXp": 0,      "battleSpeedUnlock": 1, "offlineCapHours": 8,  "alchemyQueues": 1, "blacksmithQueues": 1, "bonusBossEntries": 0, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_humble_pavilion",  "factionRedEnvelopeGrant": null },
+      { "tier": 1,  "cumulativeVipXp": 100,    "battleSpeedUnlock": 2, "offlineCapHours": 9,  "alchemyQueues": 1, "blacksmithQueues": 1, "bonusBossEntries": 1, "marketplaceTaxPercent": 10.0, "courtyardThemeId": "courtyard_humble_pavilion",  "factionRedEnvelopeGrant": null },
+      { "tier": 2,  "cumulativeVipXp": 300,    "battleSpeedUnlock": 2, "offlineCapHours": 10, "alchemyQueues": 2, "blacksmithQueues": 1, "bonusBossEntries": 1, "marketplaceTaxPercent": 9.5,  "courtyardThemeId": "courtyard_bamboo_mist",      "factionRedEnvelopeGrant": null },
+      { "tier": 3,  "cumulativeVipXp": 700,    "battleSpeedUnlock": 3, "offlineCapHours": 12, "alchemyQueues": 2, "blacksmithQueues": 2, "bonusBossEntries": 2, "marketplaceTaxPercent": 9.0,  "courtyardThemeId": "courtyard_bamboo_mist",      "factionRedEnvelopeGrant": { "envelopeTier": "minor", "totalBoundJadePool": 300, "qiBonusPercent": 5, "recipientSlots": 15 } },
+      { "tier": 4,  "cumulativeVipXp": 1500,   "battleSpeedUnlock": 3, "offlineCapHours": 13, "alchemyQueues": 2, "blacksmithQueues": 2, "bonusBossEntries": 2, "marketplaceTaxPercent": 8.5,  "courtyardThemeId": "courtyard_jade_garden",      "factionRedEnvelopeGrant": null },
+      { "tier": 5,  "cumulativeVipXp": 3000,   "battleSpeedUnlock": 3, "offlineCapHours": 14, "alchemyQueues": 2, "blacksmithQueues": 2, "bonusBossEntries": 2, "marketplaceTaxPercent": 8.0,  "courtyardThemeId": "courtyard_jade_garden",      "factionRedEnvelopeGrant": { "envelopeTier": "standard", "totalBoundJadePool": 800, "qiBonusPercent": 8, "recipientSlots": 25 } },
+      { "tier": 6,  "cumulativeVipXp": 5500,   "battleSpeedUnlock": 3, "offlineCapHours": 15, "alchemyQueues": 3, "blacksmithQueues": 2, "bonusBossEntries": 3, "marketplaceTaxPercent": 7.5,  "courtyardThemeId": "courtyard_ink_waterfall",    "factionRedEnvelopeGrant": null },
+      { "tier": 7,  "cumulativeVipXp": 9000,   "battleSpeedUnlock": 3, "offlineCapHours": 16, "alchemyQueues": 3, "blacksmithQueues": 3, "bonusBossEntries": 3, "marketplaceTaxPercent": 7.0,  "courtyardThemeId": "courtyard_ink_waterfall",    "factionRedEnvelopeGrant": { "envelopeTier": "grand", "totalBoundJadePool": 1500, "qiBonusPercent": 10, "recipientSlots": 35 } },
+      { "tier": 8,  "cumulativeVipXp": 15000,  "battleSpeedUnlock": 3, "offlineCapHours": 17, "alchemyQueues": 3, "blacksmithQueues": 3, "bonusBossEntries": 3, "marketplaceTaxPercent": 6.5,  "courtyardThemeId": "courtyard_cloud_peak",       "factionRedEnvelopeGrant": null },
+      { "tier": 9,  "cumulativeVipXp": 25000,  "battleSpeedUnlock": 3, "offlineCapHours": 18, "alchemyQueues": 3, "blacksmithQueues": 3, "bonusBossEntries": 4, "marketplaceTaxPercent": 6.0,  "courtyardThemeId": "courtyard_cloud_peak",       "factionRedEnvelopeGrant": { "envelopeTier": "grand", "totalBoundJadePool": 2500, "qiBonusPercent": 12, "recipientSlots": 45 } },
+      { "tier": 10, "cumulativeVipXp": 40000,  "battleSpeedUnlock": 3, "offlineCapHours": 19, "alchemyQueues": 3, "blacksmithQueues": 3, "bonusBossEntries": 4, "marketplaceTaxPercent": 5.5,  "courtyardThemeId": "courtyard_golden_hall",      "factionRedEnvelopeGrant": { "envelopeTier": "royal", "totalBoundJadePool": 4000, "qiBonusPercent": 15, "recipientSlots": 60 } },
+      { "tier": 11, "cumulativeVipXp": 65000,  "battleSpeedUnlock": 3, "offlineCapHours": 20, "alchemyQueues": 4, "blacksmithQueues": 3, "bonusBossEntries": 4, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_golden_hall",      "factionRedEnvelopeGrant": null },
+      { "tier": 12, "cumulativeVipXp": 100000, "battleSpeedUnlock": 3, "offlineCapHours": 21, "alchemyQueues": 4, "blacksmithQueues": 4, "bonusBossEntries": 5, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_crimson_eclipse",  "factionRedEnvelopeGrant": { "envelopeTier": "royal", "totalBoundJadePool": 6500, "qiBonusPercent": 18, "recipientSlots": 80 } },
+      { "tier": 13, "cumulativeVipXp": 150000, "battleSpeedUnlock": 3, "offlineCapHours": 22, "alchemyQueues": 4, "blacksmithQueues": 4, "bonusBossEntries": 5, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_crimson_eclipse",  "factionRedEnvelopeGrant": null },
+      { "tier": 14, "cumulativeVipXp": 220000, "battleSpeedUnlock": 3, "offlineCapHours": 23, "alchemyQueues": 4, "blacksmithQueues": 4, "bonusBossEntries": 5, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_sovereign_summit", "factionRedEnvelopeGrant": { "envelopeTier": "sovereign", "totalBoundJadePool": 10000, "qiBonusPercent": 20, "recipientSlots": 100 } },
+      { "tier": 15, "cumulativeVipXp": 320000, "battleSpeedUnlock": 3, "offlineCapHours": 24, "alchemyQueues": 4, "blacksmithQueues": 4, "bonusBossEntries": 6, "marketplaceTaxPercent": 5.0,  "courtyardThemeId": "courtyard_sovereign_summit", "factionRedEnvelopeGrant": { "envelopeTier": "sovereign", "totalBoundJadePool": 18000, "qiBonusPercent": 25, "recipientSlots": 150 } }
+    ]
+  },
+  "pavilionOfLostArtsGacha": {
+    "pullCosts": {
+      "singlePullJade": 160,
+      "tenPullJade": 1600,
+      "ticketItemId": "lost_arts_scroll"
+    },
+    "duplicateAwakening": {
+      "maxStars": 5,
+      "duplicatesPerStar": [1, 1, 2, 2, 3],
+      "skillMultiplierBonusPerStarPercent": 15,
+      "vfxUpgradeMilestones": {
+        "star1": "Enhanced ink-wash rim glow",
+        "star3": "Expanded slash arc + secondary elemental particles",
+        "star5": "Awakened Mythic calligraphy flash & ground fracture"
+      }
+    },
+    "banners": [
+      {
+        "bannerId": "banner_core_lost_arts",
+        "name": "Pavilion of Lost Arts — Core Banner",
+        "rotationDays": null,
+        "pityRules": {
+          "legendaryHardPity": 50,
+          "mythicHardPity": 120,
+          "pityCarriesAcrossCore": true
+        },
+        "rarityWeightsPercent": {
+          "mythic_forbidden": 1.00,
+          "legendary": 4.00,
+          "epic": 18.00,
+          "rare": 77.00
+        },
+        "itemPool": [
+          { "itemId": "manual_mythic_nine_swords",       "name": "Nine Heavens Sword Scripture",      "category": "manual", "rarity": "mythic_forbidden", "accountBound": true, "dropRatePercent": 0.25 },
+          { "itemId": "manual_mythic_heavenly_demon_qi", "name": "Heavenly Demon Primordial Art",     "category": "manual", "rarity": "mythic_forbidden", "accountBound": true, "dropRatePercent": 0.25 },
+          { "itemId": "wpn_mythic_broken_throne_blade",  "name": "Shattered Throne Jian",             "category": "weapon", "rarity": "mythic_forbidden", "accountBound": true, "dropRatePercent": 0.25 },
+          { "itemId": "wpn_mythic_asura_blood_glaive",   "name": "Asura Sovereign Glaive",            "category": "weapon", "rarity": "mythic_forbidden", "accountBound": true, "dropRatePercent": 0.25 },
+
+          { "itemId": "manual_leg_plum_storm",           "name": "Mount Hua Seven-Blossom Manual",    "category": "manual", "rarity": "legendary",        "accountBound": true, "dropRatePercent": 1.00 },
+          { "itemId": "manual_leg_taiji_void",           "name": "Wudang Primordial Taiji Scroll",    "category": "manual", "rarity": "legendary",        "accountBound": true, "dropRatePercent": 1.00 },
+          { "itemId": "manual_leg_blood_river",          "name": "Blood River Frenzy Codex",          "category": "manual", "rarity": "legendary",        "accountBound": true, "dropRatePercent": 1.00 },
+          { "itemId": "wpn_leg_jade_venom_fan",          "name": "Jade-Viper Hidden Fan",             "category": "weapon", "rarity": "legendary",        "accountBound": true, "dropRatePercent": 1.00 },
+
+          { "itemId": "manual_epic_iron_bell",           "name": "Iron Bell Meditation Volume",       "category": "manual", "rarity": "epic",             "accountBound": true, "dropRatePercent": 4.50 },
+          { "itemId": "manual_epic_shadow_step",         "name": "Phantom Alley Footwork",            "category": "manual", "rarity": "epic",             "accountBound": true, "dropRatePercent": 4.50 },
+          { "itemId": "wpn_epic_cold_iron_sword",        "name": "Cold-Iron Martial Sword",           "category": "weapon", "rarity": "epic",             "accountBound": true, "dropRatePercent": 4.50 },
+          { "itemId": "wpn_epic_obsidian_saber",         "name": "Obsidian Crescent Saber",           "category": "weapon", "rarity": "epic",             "accountBound": true, "dropRatePercent": 4.50 },
+
+          { "itemId": "manual_rare_basic_qi",            "name": "Wandering Warrior Qi Notes",        "category": "manual", "rarity": "rare",             "accountBound": true, "dropRatePercent": 25.00 },
+          { "itemId": "manual_rare_stance",              "name": "Outer Disciple Stance Primer",      "category": "manual", "rarity": "rare",             "accountBound": true, "dropRatePercent": 26.00 },
+          { "itemId": "wpn_rare_tempered_blade",         "name": "Tempered Frontier Weapon",          "category": "weapon", "rarity": "rare",             "accountBound": true, "dropRatePercent": 26.00 }
+        ]
+      },
+      {
+        "bannerId": "banner_featured_rotation_01",
+        "name": "Featured Limited Banner — Echoes of the Vacant Throne",
+        "rotationDays": 14,
+        "pityRules": {
+          "legendaryHardPity": 50,
+          "featuredMythicHardPity": 100,
+          "featuredMythicRateUpSharePercent": 50,
+          "guaranteedFeaturedOnSecondMythicOrHardPity": true
+        },
+        "rarityWeightsPercent": {
+          "mythic_featured": 0.60,
+          "mythic_standard": 0.60,
+          "legendary": 4.80,
+          "epic": 19.00,
+          "rare": 75.00
+        },
+        "itemPool": [
+          { "itemId": "relic_hu_inversion_seal",         "name": "Heaven Usurping: Inversion Seal",   "category": "relic",  "rarity": "mythic_featured",  "accountBound": true, "dropRatePercent": 0.30 },
+          { "itemId": "manual_mythic_namgung_emperor",   "name": "Namgung Imperial Sword Canon",      "category": "manual", "rarity": "mythic_featured",  "accountBound": true, "dropRatePercent": 0.30 },
+          { "itemId": "manual_mythic_nine_swords",       "name": "Nine Heavens Sword Scripture",      "category": "manual", "rarity": "mythic_standard",  "accountBound": true, "dropRatePercent": 0.30 },
+          { "itemId": "manual_mythic_heavenly_demon_qi", "name": "Heavenly Demon Primordial Art",     "category": "manual", "rarity": "mythic_standard",  "accountBound": true, "dropRatePercent": 0.30 },
+
+          { "itemId": "manual_leg_plum_storm",           "name": "Mount Hua Seven-Blossom Manual",    "category": "manual", "rarity": "legendary",        "accountBound": true, "dropRatePercent": 1.20 },
+          { "itemId": "manual_leg_taiji_void",           "name": "Wudang Primordial Taiji Scroll",    "category": "manual", "rarity": "legendary",        "accountBound": true, "dropRatePercent": 1.20 },
+          { "itemId": "manual_leg_blood_river",          "name": "Blood River Frenzy Codex",          "category": "manual", "rarity": "legendary",        "accountBound": true, "dropRatePercent": 1.20 },
+          { "itemId": "wpn_leg_jade_venom_fan",          "name": "Jade-Viper Hidden Fan",             "category": "weapon", "rarity": "legendary",        "accountBound": true, "dropRatePercent": 1.20 },
+
+          { "itemId": "manual_epic_iron_bell",           "name": "Iron Bell Meditation Volume",       "category": "manual", "rarity": "epic",             "accountBound": true, "dropRatePercent": 4.75 },
+          { "itemId": "manual_epic_shadow_step",         "name": "Phantom Alley Footwork",            "category": "manual", "rarity": "epic",             "accountBound": true, "dropRatePercent": 4.75 },
+          { "itemId": "wpn_epic_cold_iron_sword",        "name": "Cold-Iron Martial Sword",           "category": "weapon", "rarity": "epic",             "accountBound": true, "dropRatePercent": 4.75 },
+          { "itemId": "wpn_epic_obsidian_saber",         "name": "Obsidian Crescent Saber",           "category": "weapon", "rarity": "epic",             "accountBound": true, "dropRatePercent": 4.75 },
+
+          { "itemId": "manual_rare_basic_qi",            "name": "Wandering Warrior Qi Notes",        "category": "manual", "rarity": "rare",             "accountBound": true, "dropRatePercent": 25.00 },
+          { "itemId": "manual_rare_stance",              "name": "Outer Disciple Stance Primer",      "category": "manual", "rarity": "rare",             "accountBound": true, "dropRatePercent": 25.00 },
+          { "itemId": "wpn_rare_tempered_blade",         "name": "Tempered Frontier Weapon",          "category": "weapon", "rarity": "rare",             "accountBound": true, "dropRatePercent": 25.00 }
+        ]
+      }
+    ]
+  },
+  "topUpMilestones": {
+    "firstTopUp": {
+      "minUsd": 0.99,
+      "rewards": [
+        { "itemId": "wpn_epic_first_topup_signature", "name": "Ink-Steel Signature Weapon", "qty": 1, "accountBound": true },
+        { "itemId": "manual_epic_starter_flow",       "name": "Flowing Meridian Primer",    "qty": 1, "accountBound": true },
+        { "itemId": "cosmetic_aura_ink_wash",         "name": "Ink-Wash Stepping Aura",     "qty": 1, "accountBound": true }
+      ]
+    },
+    "permanentCumulativeTrackUsd": [
+      { "usdThreshold": 5,    "rewardSummary": "10 Lost Arts Scrolls + 50,000 Silver", "accountBound": true },
+      { "usdThreshold": 25,   "rewardSummary": "Legendary Manual Selector Chest + 1,000 Bound Jade", "accountBound": true },
+      { "usdThreshold": 100,  "rewardSummary": "Prestige Ink-Dragon Robe + 30 Lost Arts Scrolls", "accountBound": true },
+      { "usdThreshold": 300,  "rewardSummary": "Mythic Weapon Selector + Grand Faction Red Envelope", "accountBound": true },
+      { "usdThreshold": 1000, "rewardSummary": "Sovereign Courtyard Effect + Awakened Mythic Relic", "accountBound": true }
+    ],
+    "weeklyResetTrackUsd": [
+      { "usdThreshold": 5,   "rewardSummary": "3 Calming Pills + 5 Lost Arts Scrolls" },
+      { "usdThreshold": 20,  "rewardSummary": "15 Refinement Stones + 10 Lost Arts Scrolls" },
+      { "usdThreshold": 50,  "rewardSummary": "Epic-to-Legendary Manual Chest + 20 Lost Arts Scrolls" }
+    ],
+    "triggerPopUpPacks": {
+      "windowDurationHours": 2,
+      "triggers": [
+        { "triggerId": "trigger_new_realm",       "condition": "Reach a new Major Martial Realm", "priceUsd": 4.99, "contents": "Realm Breakthrough Pill Pack + 500 Jade + 10 Refinement Stones" },
+        { "triggerId": "trigger_new_region",      "condition": "Unlock a new Murim Region",       "priceUsd": 9.99, "contents": "Regional Supply War Kit + 1,000 Jade + 10 Lost Arts Scrolls" },
+        { "triggerId": "trigger_bt_fail_twice",   "condition": "Fail a Breakthrough Trial twice", "priceUsd": 1.99, "contents": "3 Calming Pills + 2 Breakthrough Pills + 300 Bound Jade" }
+      ]
+    }
+  },
+  "passesAndSubscriptions": [
+    {
+      "id": "pass_monthly_jade_card",
+      "name": "Monthly Jade Card",
+      "priceUsd": 4.99,
+      "durationDays": 30,
+      "instantMarketJade": 300,
+      "dailyBoundJade": 120,
+      "bonusPerks": ["+10% Offline Qi Claim Bonus", "VIP XP +499 on purchase"]
+    },
+    {
+      "id": "pass_supreme_cultivation_card",
+      "name": "Supreme Cultivation Card",
+      "priceUsd": 14.99,
+      "durationDays": 30,
+      "instantMarketJade": 980,
+      "dailyBoundJade": 260,
+      "bonusPerks": ["+20% Idle Qi/sec", "+4h Offline Cap", "Free Daily Calming Pill x1", "VIP XP +1499 on purchase"]
+    },
+    {
+      "id": "pass_seasonal_war_standard",
+      "name": "30-Day Seasonal War Pass (Standard)",
+      "priceUsd": 9.99,
+      "durationDays": 28,
+      "syncedToFourWeekSeason": true,
+      "tiers": 50,
+      "bonusPerks": ["Unlocks Premium War Pass track (Scrolls, War Kits, Bound Jade, Seasonal Robe)"]
+    },
+    {
+      "id": "pass_seasonal_war_sovereign",
+      "name": "30-Day Seasonal War Pass (Sovereign)",
+      "priceUsd": 19.99,
+      "durationDays": 28,
+      "syncedToFourWeekSeason": true,
+      "tiers": 50,
+      "instantTierBoost": 15,
+      "bonusPerks": ["All Standard perks + 15 instant tiers + Exclusive Ink-Wash Cut-In Frame + Faction Red Envelope"]
+    },
+    {
+      "id": "pass_mini_event",
+      "name": "Mini Event Pass",
+      "priceUsdRange": { "min": 4.99, "max": 9.99 },
+      "durationDaysRange": { "min": 7, "max": 14 },
+      "bonusPerks": ["Event-specific manuals, pills, and Investigation Clue boosters"]
+    }
+  ],
+  "webshopPostLaunchConfig": {
+    "plannedPostLaunch": true,
+    "bonusBoundJadePercent": 10
+  }
+}

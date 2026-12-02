@@ -1,0 +1,343 @@
+{
+  "schemaVersion": "1.0.0",
+  "milestone": "M0",
+  "description": "Murim Rise — Grounded Realm Ladder (capped at Martial Saint), Idle Qi/sec curves, Dantian capacities, Zero-RNG Breakthrough Trials, Meridian Recovery, and Combat/CP formulas.",
+  "progressionPillars": [
+    {
+      "id": "cultivation",
+      "name": "Cultivation (Dantian + Internal Energy)",
+      "unlockRealmId": "body_tempering",
+      "function": "Core idle engine and offline cap"
+    },
+    {
+      "id": "meridians",
+      "name": "Meridians",
+      "unlockRealmId": "third_rate",
+      "function": "Unlocks at Third-Rate; passive build-specialization tree"
+    },
+    {
+      "id": "martial_mastery",
+      "name": "Martial Mastery (Techniques + Weapon Proficiency)",
+      "unlockRealmId": "body_tempering",
+      "function": "Active 2.5D combat kit, move unlocks, VFX and multiplier upgrades"
+    },
+    {
+      "id": "murim_standing",
+      "name": "Murim Standing (Reputation + Investigation)",
+      "unlockRealmId": "body_tempering",
+      "function": "Unlocks faction ranks, council votes, and Heaven Usurping story leads"
+    }
+  ],
+  "combatAndCpFormulas": {
+    "manualSkillBonusTargetRange": {
+      "minPercent": 15,
+      "maxPercent": 25,
+      "mechanics": {
+        "perfectDodgeIFramesSec": 0.35,
+        "perfectDodgeBonusDamagePercent": 18,
+        "perfectDodgeQiRefund": 15,
+        "timedParryWindowSec": 0.25,
+        "timedParryGuardBreakBonus": 35,
+        "timedParryCounterMultiplier": 1.45,
+        "manualSkillTimingCritBonusPercent": 12
+      }
+    },
+    "hybridControlConfig": {
+      "defaultAutoMove": true,
+      "defaultAutoSkills": true,
+      "defaultAutoBasicAttackInRange": true,
+      "floatingJoystickReleaseResumeAutoMoveSec": 1.5,
+      "battleSpeedMultipliers": [1.0, 2.0, 3.0]
+    },
+    "cpWeights": {
+      "maxHp": 0.35,
+      "attack": 4.0,
+      "defense": 3.2,
+      "internalEnergyStat": 2.5,
+      "critRatePercent": 45.0,
+      "critDamagePercent": 15.0,
+      "evasionPercent": 35.0,
+      "moveSpeed": 20.0
+    },
+    "damageFormula": "max(1, (ATK * skillMultiplier * realmSuppressionFactor) * (100 / (100 + targetDEF * 0.85)) * critFactor * elementalVfxBonus)",
+    "offlineCultivationRules": {
+      "serverAuthoritativeTimestamp": true,
+      "baseOfflineCapHours": 8.0,
+      "maxOfflineCapHoursWithVipAndUpgrades": 24.0,
+      "offlineQiEfficiencyPercent": 100,
+      "offlineSilverAndHerbDropIntervalSec": 60,
+      "minClaimableOfflineSec": 60
+    }
+  },
+  "breakthroughRules": {
+    "zeroRngFailure": true,
+    "subStageAdvance": {
+      "method": "Instant Refine tap when Dantian Internal Energy reaches sub-stage cap",
+      "canFail": false,
+      "consumesSilver": true,
+      "consumesPills": false
+    },
+    "majorRealmBreakthrough": {
+      "requiresFullDantian": true,
+      "requiresCraftedBreakthroughPill": true,
+      "requiresPlayable25DTrial": true,
+      "retainsStoredQiOnDefeat": true,
+      "failureTrigger": "Only if defeated in the playable 2.5D Breakthrough Trial",
+      "meridianRecoverySkipItemId": "calming_pill"
+    }
+  },
+  "subStageMultipliers": [
+    { "subStageIndex": 0, "id": "early",  "label": "Early",  "qiCapFactor": 1.00, "qiRateFactor": 1.00, "statFactor": 1.00, "silverRefineFactor": 1.00 },
+    { "subStageIndex": 1, "id": "middle", "label": "Middle", "qiCapFactor": 1.45, "qiRateFactor": 1.18, "statFactor": 1.14, "silverRefineFactor": 1.35 },
+    { "subStageIndex": 2, "id": "late",   "label": "Late",   "qiCapFactor": 2.10, "qiRateFactor": 1.40, "statFactor": 1.30, "silverRefineFactor": 1.80 },
+    { "subStageIndex": 3, "id": "peak",   "label": "Peak",   "qiCapFactor": 3.00, "qiRateFactor": 1.65, "statFactor": 1.48, "silverRefineFactor": 2.40 }
+  ],
+  "realms": [
+    {
+      "realmIndex": 0,
+      "id": "body_tempering",
+      "name": "Body Tempering",
+      "politicalStanding": "Village rookie",
+      "visualCombatMilestone": "Crisp physical strikes; dust and ink trails",
+      "vfxTier": 0,
+      "baseQiPerSec": 4.0,
+      "baseSubStageQiCap": 480,
+      "baseSubStageSilverCost": 150,
+      "baseStats": { "maxHp": 600, "attack": 48, "defense": 26, "internalEnergy": 100, "critRate": 5.0, "critDamage": 150.0, "evasion": 4.0 },
+      "unlocksAtRealm": ["Quiet Village", "Hybrid Controls", "Starter Weapons", "Alchemy Basics"],
+      "nextMajorBreakthrough": {
+        "targetRealmId": "third_rate",
+        "trialType": "gatekeeper_duel",
+        "trialName": "Trial of Opened Dantian — Village Gatekeeper",
+        "trialRecommendedAutoCp": 620,
+        "trialClearableManualCp": 495,
+        "trialTimeLimitSec": 90,
+        "requiredPillId": "pill_bt_third_rate",
+        "requiredPillQty": 1,
+        "requiredHerbId": "herb_dew_lotus",
+        "requiredHerbQty": 5,
+        "silverCost": 1200,
+        "meridianRecoveryCooldownSec": 300,
+        "calmingPillSkipQty": 1
+      }
+    },
+    {
+      "realmIndex": 1,
+      "id": "third_rate",
+      "name": "Third-Rate",
+      "politicalStanding": "Local sect disciple / Cult initiate",
+      "visualCombatMilestone": "Basic Qi flashes on skills",
+      "vfxTier": 1,
+      "baseQiPerSec": 18.0,
+      "baseSubStageQiCap": 14400,
+      "baseSubStageSilverCost": 1200,
+      "baseStats": { "maxHp": 1450, "attack": 118, "defense": 68, "internalEnergy": 280, "critRate": 6.5, "critDamage": 155.0, "evasion": 5.0 },
+      "unlocksAtRealm": ["Faction Entry Trials (Alliance / Cult)", "Meridians Pillar", "Martial Exchange Selling (post-Faction Trial)"],
+      "nextMajorBreakthrough": {
+        "targetRealmId": "second_rate",
+        "trialType": "qi_deviation_survival",
+        "trialName": "Trial of Flowing Channels — Qi Deviation Survival",
+        "trialRecommendedAutoCp": 1950,
+        "trialClearableManualCp": 1560,
+        "trialTimeLimitSec": 60,
+        "requiredPillId": "pill_bt_second_rate",
+        "requiredPillQty": 2,
+        "requiredHerbId": "herb_iron_ginseng",
+        "requiredHerbQty": 10,
+        "silverCost": 6500,
+        "meridianRecoveryCooldownSec": 600,
+        "calmingPillSkipQty": 1
+      }
+    },
+    {
+      "realmIndex": 2,
+      "id": "second_rate",
+      "name": "Second-Rate",
+      "politicalStanding": "Border field operative",
+      "visualCombatMilestone": "Distinct faction-colored weapon trails",
+      "vfxTier": 2,
+      "baseQiPerSec": 72.0,
+      "baseSubStageQiCap": 172800,
+      "baseSubStageSilverCost": 6000,
+      "baseStats": { "maxHp": 3400, "attack": 285, "defense": 170, "internalEnergy": 720, "critRate": 8.0, "critDamage": 162.0, "evasion": 6.0 },
+      "unlocksAtRealm": ["Border Skirmish Arenas", "Formation Workshop Tier 1", "Supply Line Missions"],
+      "nextMajorBreakthrough": {
+        "targetRealmId": "first_rate",
+        "trialType": "telegraphed_boss_check",
+        "trialName": "Trial of Tempered Edge — Border Enforcer",
+        "trialRecommendedAutoCp": 5400,
+        "trialClearableManualCp": 4320,
+        "trialTimeLimitSec": 120,
+        "requiredPillId": "pill_bt_first_rate",
+        "requiredPillQty": 3,
+        "requiredHerbId": "herb_crimson_lingzhi",
+        "requiredHerbQty": 15,
+        "silverCost": 28000,
+        "meridianRecoveryCooldownSec": 900,
+        "calmingPillSkipQty": 2
+      }
+    },
+    {
+      "realmIndex": 3,
+      "id": "first_rate",
+      "name": "First-Rate",
+      "politicalStanding": "Recognized elite fighter",
+      "visualCombatMilestone": "Weapon Qi: sustained aura coating weapon",
+      "vfxTier": 3,
+      "baseQiPerSec": 260.0,
+      "baseSubStageQiCap": 1497600,
+      "baseSubStageSilverCost": 25000,
+      "baseStats": { "maxHp": 8200, "attack": 690, "defense": 420, "internalEnergy": 1850, "critRate": 10.0, "critDamage": 170.0, "evasion": 7.5 },
+      "unlocksAtRealm": ["Weapon Qi Shader Aura", "Elite Boss Hunts", "Shadow Front Co-op Tier 1"],
+      "nextMajorBreakthrough": {
+        "targetRealmId": "peak_expert",
+        "trialType": "gatekeeper_duel",
+        "trialName": "Trial of Projected Blade — Hall Gatekeeper",
+        "trialRecommendedAutoCp": 14500,
+        "trialClearableManualCp": 11600,
+        "trialTimeLimitSec": 120,
+        "requiredPillId": "pill_bt_peak_expert",
+        "requiredPillQty": 4,
+        "requiredHerbId": "herb_jade_marrow",
+        "requiredHerbQty": 20,
+        "silverCost": 110000,
+        "meridianRecoveryCooldownSec": 1200,
+        "calmingPillSkipQty": 2
+      }
+    },
+    {
+      "realmIndex": 4,
+      "id": "peak_expert",
+      "name": "Peak Expert",
+      "politicalStanding": "Clan captain / major wall",
+      "visualCombatMilestone": "Qi Projection: ranged ink-wash slash waves",
+      "vfxTier": 4,
+      "baseQiPerSec": 920.0,
+      "baseSubStageQiCap": 10600000,
+      "baseSubStageSilverCost": 95000,
+      "baseStats": { "maxHp": 19800, "attack": 1680, "defense": 1040, "internalEnergy": 4600, "critRate": 12.5, "critDamage": 180.0, "evasion": 9.0 },
+      "unlocksAtRealm": ["Qi Projection Ranged Slash Waves", "Council Voting Eligibility", "Stronghold Garrison Captain"],
+      "nextMajorBreakthrough": {
+        "targetRealmId": "profound_master",
+        "trialType": "qi_deviation_survival",
+        "trialName": "Trial of the Profound Wall — Inner Demon Crucible",
+        "trialRecommendedAutoCp": 38500,
+        "trialClearableManualCp": 30800,
+        "trialTimeLimitSec": 90,
+        "requiredPillId": "pill_bt_profound_master",
+        "requiredPillQty": 5,
+        "requiredHerbId": "herb_blood_orchid",
+        "requiredHerbQty": 25,
+        "silverCost": 420000,
+        "meridianRecoveryCooldownSec": 1800,
+        "calmingPillSkipQty": 3
+      }
+    },
+    {
+      "realmIndex": 5,
+      "id": "profound_master",
+      "name": "Profound Master",
+      "politicalStanding": "Hall Commander / Sect Elder",
+      "visualCombatMilestone": "Martial Intent: arena lighting shifts on ultimates",
+      "vfxTier": 5,
+      "baseQiPerSec": 3200.0,
+      "baseSubStageQiCap": 64500000,
+      "baseSubStageSilverCost": 360000,
+      "baseStats": { "maxHp": 48000, "attack": 4100, "defense": 2580, "internalEnergy": 11500, "critRate": 15.0, "critDamage": 192.0, "evasion": 11.0 },
+      "unlocksAtRealm": ["Martial Intent Arena Lighting Shift", "Sect Elder / Hall Commander Rank", "Heaven Usurping Executive Raid"],
+      "nextMajorBreakthrough": {
+        "targetRealmId": "supreme_master",
+        "trialType": "telegraphed_boss_check",
+        "trialName": "Trial of Body Reconstruction — Shadow Arbiter",
+        "trialRecommendedAutoCp": 102000,
+        "trialClearableManualCp": 81600,
+        "trialTimeLimitSec": 150,
+        "requiredPillId": "pill_bt_supreme_master",
+        "requiredPillQty": 6,
+        "requiredHerbId": "herb_frost_snow_lotus",
+        "requiredHerbQty": 35,
+        "silverCost": 1600000,
+        "meridianRecoveryCooldownSec": 2400,
+        "calmingPillSkipQty": 4
+      }
+    },
+    {
+      "realmIndex": 6,
+      "id": "supreme_master",
+      "name": "Supreme Master",
+      "politicalStanding": "Clan Head / Demon Lord rival",
+      "visualCombatMilestone": "Body Reconstruction: permanent glowing meridian aura",
+      "vfxTier": 6,
+      "baseQiPerSec": 11000.0,
+      "baseSubStageQiCap": 356000000,
+      "baseSubStageSilverCost": 1350000,
+      "baseStats": { "maxHp": 118000, "attack": 10200, "defense": 6450, "internalEnergy": 28800, "critRate": 18.0, "critDamage": 208.0, "evasion": 13.0 },
+      "unlocksAtRealm": ["Permanent Meridian Aura", "Clan Master / Demon Lord Contender", "Mythic Armor Reforge"],
+      "nextMajorBreakthrough": {
+        "targetRealmId": "transcendent",
+        "trialType": "gatekeeper_duel",
+        "trialName": "Trial of Detached Qi — Echo of the Vacant Throne",
+        "trialRecommendedAutoCp": 275000,
+        "trialClearableManualCp": 220000,
+        "trialTimeLimitSec": 180,
+        "requiredPillId": "pill_bt_transcendent",
+        "requiredPillQty": 8,
+        "requiredHerbId": "herb_nine_heavens_root",
+        "requiredHerbQty": 50,
+        "silverCost": 6000000,
+        "meridianRecoveryCooldownSec": 3600,
+        "calmingPillSkipQty": 5
+      }
+    },
+    {
+      "realmIndex": 7,
+      "id": "transcendent",
+      "name": "Transcendent",
+      "politicalStanding": "Top 10 in Murim; succession contender",
+      "visualCombatMilestone": "Air Qi: detached strikes; full-screen manhwa cut-ins",
+      "vfxTier": 7,
+      "baseQiPerSec": 38000.0,
+      "baseSubStageQiCap": 1850000000,
+      "baseSubStageSilverCost": 5200000,
+      "baseStats": { "maxHp": 295000, "attack": 25800, "defense": 16400, "internalEnergy": 72500, "critRate": 21.5, "critDamage": 225.0, "evasion": 15.5 },
+      "unlocksAtRealm": ["Air Qi Detached Strikes", "Full-Screen Manhwa Cut-Ins", "Alliance Leader / Heavenly Demon Succession Eligibility"],
+      "nextMajorBreakthrough": {
+        "targetRealmId": "martial_saint",
+        "trialType": "telegraphed_boss_check",
+        "trialName": "Trial of the Martial Saint — Convergence of Both Thrones",
+        "trialRecommendedAutoCp": 740000,
+        "trialClearableManualCp": 592000,
+        "trialTimeLimitSec": 180,
+        "requiredPillId": "pill_bt_martial_saint",
+        "requiredPillQty": 10,
+        "requiredHerbId": "herb_sovereign_spirit_dew",
+        "requiredHerbQty": 80,
+        "silverCost": 25000000,
+        "meridianRecoveryCooldownSec": 5400,
+        "calmingPillSkipQty": 8
+      }
+    },
+    {
+      "realmIndex": 8,
+      "id": "martial_saint",
+      "name": "Martial Saint",
+      "politicalStanding": "Era-defining legend",
+      "visualCombatMilestone": "Unique server-level presence and mythic aura",
+      "vfxTier": 8,
+      "baseQiPerSec": 130000.0,
+      "baseSubStageQiCap": 9200000000,
+      "baseSubStageSilverCost": 20000000,
+      "baseStats": { "maxHp": 760000, "attack": 66500, "defense": 42500, "internalEnergy": 185000, "critRate": 25.0, "critDamage": 245.0, "evasion": 18.0 },
+      "unlocksAtRealm": ["Unique Server-Level Presence", "Mythic Saint Aura", "Grounded Realm Cap Reached"],
+      "nextMajorBreakthrough": null
+    }
+  ],
+  "meridianNodes": [
+    { "id": "meridian_ren",    "name": "Ren Vessel (Conception)",   "branch": "sustain",   "maxLevel": 50, "statPerLevel": { "maxHpPercent": 1.2, "qiRegenPercent": 0.8 }, "unlockRealm": "third_rate" },
+    { "id": "meridian_du",     "name": "Du Vessel (Governing)",     "branch": "offense",   "maxLevel": 50, "statPerLevel": { "attackPercent": 1.1, "critDamagePercent": 1.0 }, "unlockRealm": "third_rate" },
+    { "id": "meridian_chong",  "name": "Chong Vessel (Thoroughfare)","branch": "burst",    "maxLevel": 50, "statPerLevel": { "critRatePercent": 0.25, "skillDamagePercent": 1.0 }, "unlockRealm": "second_rate" },
+    { "id": "meridian_dai",    "name": "Dai Vessel (Belt)",         "branch": "defense",   "maxLevel": 50, "statPerLevel": { "defensePercent": 1.2, "guardGaugePercent": 1.0 }, "unlockRealm": "second_rate" },
+    { "id": "meridian_yinqiao","name": "Yin Qiao Vessel",           "branch": "agility",   "maxLevel": 50, "statPerLevel": { "evasionPercent": 0.25, "moveSpeedPercent": 0.35 }, "unlockRealm": "first_rate" },
+    { "id": "meridian_yangwei","name": "Yang Wei Vessel",           "branch": "cultivation","maxLevel": 50, "statPerLevel": { "idleQiPerSecPercent": 1.5, "offlineCapMinutes": 6 }, "unlockRealm": "first_rate" }
+  ]
+}
