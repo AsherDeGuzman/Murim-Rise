@@ -1,0 +1,94 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="SafeAreaContainer" class="safe-area-root">
+        <!-- Zone 1: Top Status Bar (10%) -->
+        <ui:VisualElement name="TopStatusBar" class="top-status-bar">
+            <ui:VisualElement name="HeroPortraitFrame" class="portrait-frame">
+                <ui:Label name="VipBadgeLabel" text="VIP 0" class="vip-badge" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="StatusInfoCol" class="status-info-col">
+                <ui:Label name="RealmTitleLabel" text="Body Tempering • Early" class="realm-title" />
+                <ui:Label name="CpLabel" text="CP 1.2K" class="cp-label" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="WalletCol" class="wallet-col">
+                <ui:Label name="SilverLabel" text="Silver: 1.8K" class="wallet-line" />
+                <ui:Label name="JadeLabel" text="Jade: 320" class="wallet-line" />
+            </ui:VisualElement>
+
+            <ui:Button name="DrawerToggleBtn" text="☰" class="drawer-toggle-btn" />
+        </ui:VisualElement>
+
+        <!-- Zone 2 + 3: 2.5D Live Viewport (48%, pass-through) + Event & Deal Ribbon -->
+        <ui:VisualElement name="ViewportZone" class="viewport-zone">
+            <ui:VisualElement name="EventDealRibbon" class="event-ribbon">
+                <ui:Label name="TruceMeterLabel" text="QUIET VILLAGE • TRUCE: UNEASY PEACE (14%)" class="truce-text" />
+                <ui:Button name="SideDealsBtn" text="DEALS" class="side-deal-btn" />
+            </ui:VisualElement>
+            <ui:VisualElement name="LiveArenaPassThrough" class="viewport-passthrough" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Zone 4: Combat & Control Strip (12%) -->
+        <ui:VisualElement name="CombatControlStrip" class="combat-strip">
+            <ui:VisualElement name="SkillGroup" class="skill-group">
+                <ui:Button name="BtnSkill1" text="SLASH&#10;[1]" class="skill-btn" />
+                <ui:Button name="BtnSkill2" text="DASH&#10;[3]" class="skill-btn" />
+                <ui:Button name="BtnSkill3" text="PARRY&#10;[4]" class="skill-btn" />
+            </ui:VisualElement>
+
+            <ui:Button name="BtnRefineBreakthrough" text="REFINE" class="refine-btn" />
+
+            <ui:VisualElement name="ToggleCol" class="toggle-col">
+                <ui:Button name="BtnAutoMove" text="AUTO MOVE: ON" class="toggle-btn toggle-btn--active" />
+                <ui:Button name="BtnAutoSkills" text="AUTO SKILL: ON" class="toggle-btn toggle-btn--active" />
+                <ui:Button name="BtnSpeed" text="1x SPEED" class="toggle-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Zone 5: Quick-Action & Chat Bar (18%) -->
+        <ui:VisualElement name="QuickActionChatBar" class="quick-action-bar">
+            <ui:VisualElement name="QiHeaderRow" class="qi-header-row">
+                <ui:Label name="QiPerSecLabel" text="Qi/sec: +2/s" class="qi-rate-label" />
+                <ui:Label name="DantianLabel" text="Dantian: 0 / 100" class="qi-rate-label" />
+                <ui:Button name="BtnOfflineChest" text="OFFLINE (+4H)" class="offline-chest-btn" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="DantianBarBg" class="dantian-bar-bg">
+                <ui:VisualElement name="DantianBarFill" class="dantian-bar-fill" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="QuestClueRow" class="quest-clue-row">
+                <ui:Label name="QuestTrackerLabel" text="Quest: Clear Quiet Village bandits &amp; challenge Bandit Chief" class="quest-label" />
+                <ui:Button name="BtnSpawnBanditChief" text="BOSS" class="offline-chest-btn" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="ChatBox" class="chat-box">
+                <ui:Label name="ChatLogLabel" text="• Entered Quiet Village. Drag 2.5D arena for floating joystick override." class="chat-text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Zone 6: Bottom Navigation Bar (12%) — 5 Thumb-Zone Tabs -->
+        <ui:VisualElement name="BottomNavBar" class="bottom-nav-bar">
+            <ui:Button name="TabCharacter" text="CHARACTER" class="nav-tab-btn" />
+            <ui:Button name="TabPavilion" text="PAVILION" class="nav-tab-btn" />
+            <ui:Button name="TabArena" text="ARENA" class="nav-tab-btn nav-tab-btn--selected" />
+            <ui:Button name="TabOrganization" text="ORG" class="nav-tab-btn" />
+            <ui:Button name="TabWorld" text="WORLD" class="nav-tab-btn" />
+        </ui:VisualElement>
+
+        <!-- Slide-out Top-Right Drawer (Friends, Mail, Rankings, Collection, Settings) -->
+        <ui:VisualElement name="TopRightDrawer" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-card">
+                <ui:Label text="MURIM ARCHIVE &amp; SETTINGS" class="modal-title" />
+                <ui:Label name="DrawerBodyLabel" text="Friends • Mail • Rankings • Collection Book • Settings" class="modal-body" />
+                <ui:Button name="BtnDrawerSimOffline" text="DEBUG: SIMULATE +4 HOURS OFFLINE" class="primary-action-btn" />
+                <ui:Button name="BtnDrawerOpenTrials" text="FACTION ENTRY TRIALS" class="secondary-action-btn" />
+                <ui:Button name="BtnDrawerClose" text="CLOSE" class="secondary-action-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Sub-panel containers populated from UXML templates -->
+        <ui:VisualElement name="TabOverlayHost" class="modal-overlay hidden" />
+        <ui:VisualElement name="ModalOverlayHost" class="modal-overlay hidden" />
+    </ui:VisualElement>
+</ui:UXML>

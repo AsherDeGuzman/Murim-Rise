@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="FactionTrialModalRoot" class="modal-card">
+        <ui:Label name="FactionModalTitle" text="FACTION ENTRY TRIALS (THIRD-RATE)" class="modal-title" />
+        <ui:Label name="Clue01BannerLabel" text="Clue I: The Poisoned Ledger — A torn apothecary manifest bearing Orthodox &amp; Cult seals was found on the Bandit Chief." class="modal-body" />
+        <ui:Label name="FactionTrialStatusLabel" text="Orthodox Bounties: 0/3 | Bandit Chief: Pending | Blood Crucible: Ready (No Healing Pills!)" class="modal-body" />
+
+        <ui:Button name="BtnStartOrthodoxTrial" text="ORTHODOX ALLIANCE — THE LETTER OF MERIT (JADE &amp; GOLD)" class="primary-action-btn" />
+        <ui:Button name="BtnStartCultTrial" text="HEAVENLY DEMON CULT — THE BLOOD CRUCIBLE (60s, NO PILLS)" class="primary-action-btn" />
+        <ui:Button name="BtnCloseFactionModal" text="DECIDE LATER" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

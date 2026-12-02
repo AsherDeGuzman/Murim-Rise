@@ -1,0 +1,7 @@
+/* Heavenly Demon Cult (Ma-Gyo) Theme — Obsidian & Crimson (M2 Spec Section 4) */
+:root {
+    --bg-panel: #161012;
+    --accent-primary: #B81D24;
+    --accent-secondary: #E05A47;
+    --text-primary: #F5EBEB;
+}

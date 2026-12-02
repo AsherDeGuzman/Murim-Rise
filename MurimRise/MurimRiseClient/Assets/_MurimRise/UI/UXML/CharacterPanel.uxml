@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="CharacterPanelRoot" class="modal-card">
+        <ui:Label text="CHARACTER &amp; MARTIAL IDENTITY" class="modal-title" />
+        <ui:Label name="CharStatsSummaryLabel" text="Realm: Body Tempering • Early | ATK: 48 | Crit: 5% | CP: 1.2K" class="modal-body" />
+        <ui:Label name="CharPillarsLabel" text="4 Progression Pillars: Cultivation (Active) • Meridians (Unlocks Third-Rate) • Martial Mastery • Murim Standing" class="modal-body" />
+        <ui:Label name="CharEquippedWeaponLabel" text="Equipped Weapon: None" class="qi-rate-label" />
+
+        <ui:VisualElement name="WeaponButtonRow">
+            <ui:Button name="BtnEquipIronSword" text="EQUIP IRON SWORD (+18 ATK)" class="primary-action-btn" />
+            <ui:Button name="BtnEquipTrainingSaber" text="EQUIP TRAINING SABER (+22 ATK, +3% CRIT)" class="primary-action-btn" />
+            <ui:Button name="BtnUnequipWeapon" text="UNEQUIP WEAPON" class="secondary-action-btn" />
+        </ui:VisualElement>
+
+        <ui:Button name="BtnCloseCharacterPanel" text="RETURN TO ARENA" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,7 @@
+/* Quiet Village Default Theme — Weathered Ink & Bronze (M2 Spec Section 4) */
+:root {
+    --bg-panel: #1C1A17;
+    --accent-primary: #B08D57;
+    --accent-secondary: #D8C7A6;
+    --text-primary: #F2ECE1;
+}

@@ -1,0 +1,7 @@
+/* Orthodox Alliance (Jeongpa) Theme — Jade & Gold (M2 Spec Section 4) */
+:root {
+    --bg-panel: #141F1C;
+    --accent-primary: #2E8B6E;
+    --accent-secondary: #D4AF37;
+    --text-primary: #F4F7F5;
+}

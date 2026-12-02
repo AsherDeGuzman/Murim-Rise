@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="StubTabPanelRoot" class="modal-card">
+        <ui:Label name="StubTabTitle" text="MURIM PAVILION" class="modal-title" />
+        <ui:Label name="StubTabDescription" text="Unlocks in upcoming milestones (M3 Pavilion Gacha/VIP, M4 11 Organizations &amp; Betrayal, M5 Martial Exchange &amp; Investigation Board)." class="modal-body" />
+        <ui:Button name="BtnStubAction" text="OPEN FACTION ENTRY TRIALS" class="primary-action-btn hidden" />
+        <ui:Button name="BtnCloseStubPanel" text="RETURN TO ARENA" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

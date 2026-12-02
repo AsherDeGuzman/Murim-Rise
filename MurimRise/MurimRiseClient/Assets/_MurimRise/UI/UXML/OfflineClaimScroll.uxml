@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="OfflineScrollRoot" class="modal-card">
+        <ui:Label text="OFFLINE CULTIVATION SCROLL" class="modal-title" />
+        <ui:Label name="OfflineTimeAwayLabel" text="Time Away: 4.0 hrs (Capped: 4.0 / 4.0 hrs)" class="modal-body" />
+        <ui:Label name="OfflineEfficiencyLabel" text="Efficiency: 85% | Rate: 2 Qi/sec" class="modal-body" />
+        <ui:Label name="OfflineRewardsLabel" text="Qi Earned: +24.48K Qi | Silver: +4.32K Ag" class="qi-rate-label" />
+
+        <ui:Button name="BtnClaimOfflineReward" text="CLAIM OFFLINE EARNINGS" class="primary-action-btn" />
+        <ui:Button name="BtnCloseOfflineScroll" text="CLOSE" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>
