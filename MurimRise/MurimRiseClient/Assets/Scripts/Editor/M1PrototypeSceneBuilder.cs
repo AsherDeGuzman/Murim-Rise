@@ -4,6 +4,8 @@ using MurimRise.Arena;
 using MurimRise.Combat;
 using MurimRise.Core;
 using MurimRise.Data;
+using MurimRise.Persistence;
+using MurimRise.Rendering;
 using MurimRise.UI;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -374,6 +376,7 @@ namespace MurimRise.Editor
             var visualRoot = new GameObject("VisualRoot");
             visualRoot.transform.SetParent(root.transform, false);
             visualRoot.transform.localScale = Vector3.one * rootScale;
+            visualRoot.AddComponent<SpriteBillboard>();
 
             var pelvis = new GameObject("Pelvis").transform;
             pelvis.SetParent(visualRoot.transform, false);
@@ -481,6 +484,7 @@ namespace MurimRise.Editor
 
             var visualRoot = new GameObject("VisualRoot");
             visualRoot.transform.SetParent(root.transform, false);
+            visualRoot.AddComponent<SpriteBillboard>();
 
             var spriteGo = new GameObject("BanditFrameSprite");
             spriteGo.transform.SetParent(visualRoot.transform, false);
@@ -537,13 +541,15 @@ namespace MurimRise.Editor
             RenderSettings.fogColor = new Color(0.18f, 0.22f, 0.27f);
             RenderSettings.fogDensity = 0.022f;
 
-            // Fixed Angled 2.5D Camera (Portrait-first framing: arena centered cleanly inside middle 48% viewport!)
+            // Fixed Angled 2.5D Camera (M1 Section 3: Pos (0, 11, -13), Rot (38, 0, 0), FOV 26 + slight Z-offset for upper 48% portrait viewport)
+            var camRig = new GameObject("CameraRig");
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
-            camGo.transform.position = new Vector3(0f, 7.6f, -13.2f);
-            camGo.transform.rotation = Quaternion.Euler(27f, 0f, 0f);
+            camGo.transform.SetParent(camRig.transform, false);
+            camGo.transform.position = new Vector3(0f, 11f, -15.2f);
+            camGo.transform.rotation = Quaternion.Euler(38f, 0f, 0f);
             var cam = camGo.AddComponent<Camera>();
-            cam.fieldOfView = 36f;
+            cam.fieldOfView = 26f;
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.11f, 0.14f, 0.18f);
             camGo.AddComponent<AudioListener>();
@@ -560,13 +566,14 @@ namespace MurimRise.Editor
             // === 3D QUIET VILLAGE COURTYARD ARENA ===
             var arenaRoot = new GameObject("Arena_QuietVillage").transform;
 
-            // Main Flagstone Floor Slab
+            // Main Flagstone Floor Slab (marked static for mobile batching & baked GI budget)
             var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
             floor.name = "Courtyard_FlagstoneFloor";
             floor.transform.SetParent(arenaRoot, false);
             floor.transform.position = new Vector3(0f, -0.25f, 0f);
             floor.transform.localScale = new Vector3(14f, 0.5f, 9f);
             floor.GetComponent<Renderer>().sharedMaterial = matStone;
+            GameObjectUtility.SetStaticEditorFlags(floor, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI);
 
             // Stone Perimeter Curbs & Weathered Cedar Courtyard Pillars
             CreateBox(arenaRoot, "Curb_Back", new Vector3(0f, 0.12f, 4.6f), new Vector3(14.6f, 0.45f, 0.6f), matStone);
@@ -636,8 +643,10 @@ namespace MurimRise.Editor
 
             // === CORE GAMEPLAY MANAGERS ===
             var managersGo = new GameObject("MurimRise_Managers");
+            var saveService = managersGo.AddComponent<LocalSaveService>();
             var cultivation = managersGo.AddComponent<CultivationManager>();
             cultivation.database = db;
+            cultivation.saveService = saveService;
 
             var encounter = managersGo.AddComponent<ArenaEncounterManager>();
             encounter.cultivation = cultivation;
@@ -694,6 +703,7 @@ namespace MurimRise.Editor
             go.transform.position = pos;
             go.transform.localScale = scale;
             go.GetComponent<Renderer>().sharedMaterial = mat;
+            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI);
         }
 
         private static void SpawnArenaProp(Transform parent, string name, string spritePath, string matKey, Vector3 groundPos, float scale, int sortOrder)
@@ -710,7 +720,7 @@ namespace MurimRise.Editor
             sr.sharedMaterial = CreateLitSpriteMaterial(matKey, spritePath.Replace(".png", "_normal.png"), new Color(0.85f, 0.65f, 0.36f, 0.25f));
         }
 
-        // === PORTRAIT MOBILE UI BUILDER (1080x1920 Safe Area, Weathered Ink & Bronze Theme) ===
+        // === PORTRAIT MOBILE UI BUILDER (1080x2340 Safe Area, Weathered Ink & Bronze Theme — M1 Section 1 & 3) ===
         private static void BuildPortraitMobileHud(CultivationManager cultivation, HeroController hero, ArenaEncounterManager encounter)
         {
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -727,7 +737,7 @@ namespace MurimRise.Editor
             canvas.sortingOrder = 100;
             var scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1080f, 1920f);
+            scaler.referenceResolution = new Vector2(1080f, 2340f);
             scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
@@ -815,8 +825,8 @@ namespace MurimRise.Editor
 
             // 3 Active Skill Buttons
             (hud.btnSkillSlash, hud.imgSlashCooldown) = CreateSkillButton(combatBar, "Skill_Slash", new Vector2(0.025f, 0.12f), new Vector2(0.185f, 0.88f), "Assets/Art/UI/icon_skill_slash.png", "SLASH [1]", font);
-            (hud.btnSkillDash, hud.imgDashCooldown) = CreateSkillButton(combatBar, "Skill_Dash", new Vector2(0.20f, 0.12f), new Vector2(0.36f, 0.88f), "Assets/Art/UI/icon_skill_dash.png", "DASH [2]", font);
-            (hud.btnSkillParry, hud.imgParryCooldown) = CreateSkillButton(combatBar, "Skill_Parry", new Vector2(0.375f, 0.12f), new Vector2(0.535f, 0.88f), "Assets/Art/UI/icon_skill_parry.png", "PARRY [3]", font);
+            (hud.btnSkillDash, hud.imgDashCooldown) = CreateSkillButton(combatBar, "Skill_Dash", new Vector2(0.20f, 0.12f), new Vector2(0.36f, 0.88f), "Assets/Art/UI/icon_skill_dash.png", "DASH [3]", font);
+            (hud.btnSkillParry, hud.imgParryCooldown) = CreateSkillButton(combatBar, "Skill_Parry", new Vector2(0.375f, 0.12f), new Vector2(0.535f, 0.88f), "Assets/Art/UI/icon_skill_parry.png", "PARRY [4]", font);
 
             // Glowing Refine / Breakthrough Seal Button
             var refineRt = CreatePanel(combatBar, "Btn_RefineBreakthrough", new Vector2(0.555f, 0.08f), new Vector2(0.755f, 0.92f), new Color(0.22f, 0.18f, 0.12f), goldTxt);
@@ -834,8 +844,9 @@ namespace MurimRise.Editor
 
             // 5. QUICK-ACTION & CHAT BAR (18%: y 0.12 -> 0.30)
             var quickBar = CreatePanel(safeRt, "QuickActionAndChatBar", new Vector2(0f, 0.12f), new Vector2(1f, 0.30f), new Color(0.09f, 0.085f, 0.08f, 0.92f), bronzeTrim);
-            hud.txtQiPerSec = CreateText(CreateRect(quickBar, "QiRateR", new Vector2(0.03f, 0.74f), new Vector2(0.66f, 0.96f)), "QiRate", "Qi/sec: +32/s", font, 24, new Color(0.55f, 0.94f, 0.80f), TextAnchor.MiddleLeft, FontStyle.Bold);
-            hud.txtDantianProgress = CreateText(CreateRect(quickBar, "DantianLblR", new Vector2(0.56f, 0.74f), new Vector2(0.97f, 0.96f)), "DantianTxt", "Dantian: 0 / 480", font, 22, goldTxt, TextAnchor.MiddleRight, FontStyle.Bold);
+            hud.txtQiPerSec = CreateText(CreateRect(quickBar, "QiRateR", new Vector2(0.03f, 0.74f), new Vector2(0.50f, 0.96f)), "QiRate", "Qi/sec: +2/s", font, 24, new Color(0.55f, 0.94f, 0.80f), TextAnchor.MiddleLeft, FontStyle.Bold);
+            hud.txtDantianProgress = CreateText(CreateRect(quickBar, "DantianLblR", new Vector2(0.50f, 0.74f), new Vector2(0.83f, 0.96f)), "DantianTxt", "Dantian: 0 / 100", font, 22, goldTxt, TextAnchor.MiddleRight, FontStyle.Bold);
+            (hud.btnSimOffline4h, _, _) = CreateTogglePill(quickBar, "Btn_SimOffline4h", new Vector2(0.845f, 0.74f), new Vector2(0.97f, 0.95f), "+4H", font);
             var dantBg = CreatePanel(quickBar, "DantianBarBg", new Vector2(0.03f, 0.56f), new Vector2(0.97f, 0.72f), new Color(0.14f, 0.14f, 0.13f), bronzeTrim);
             hud.imgDantianFill = CreateFillBar(dantBg, "DantianFill", jadeFill);
 
@@ -846,6 +857,13 @@ namespace MurimRise.Editor
             // Compact 2-Line Murim Combat & Investigation Log
             var logBox = CreatePanel(quickBar, "ChatLogBox", new Vector2(0.03f, 0.07f), new Vector2(0.97f, 0.50f), new Color(0.06f, 0.06f, 0.06f, 0.75f), new Color(0.32f, 0.26f, 0.18f));
             hud.txtCombatLog = CreateText(CreateRect(logBox, "LogPad", new Vector2(0.02f, 0.06f), new Vector2(0.98f, 0.94f)), "LogTxt", "", font, 21, parchmentTxt, TextAnchor.UpperLeft, FontStyle.Normal);
+
+            // M1 OFFLINE CLAIM SCROLL MODAL (Section 4D & Acceptance Check #2)
+            var offlineModal = CreatePanel(safeRt, "OfflineClaimScrollModal", new Vector2(0.08f, 0.34f), new Vector2(0.92f, 0.74f), new Color(0.10f, 0.095f, 0.09f, 0.97f), goldTxt);
+            hud.txtOfflineSummary = CreateText(CreateRect(offlineModal, "OfflineSummaryPad", new Vector2(0.06f, 0.24f), new Vector2(0.94f, 0.92f)), "OfflineSummaryTxt", "OFFLINE CULTIVATION SCROLL", font, 26, parchmentTxt, TextAnchor.MiddleCenter, FontStyle.Bold);
+            (hud.btnClaimOfflineScroll, _, _) = CreateTogglePill(offlineModal, "Btn_ClaimOffline", new Vector2(0.20f, 0.06f), new Vector2(0.80f, 0.20f), "CLAIM OFFLINE QI", font);
+            hud.offlineScrollPanel = offlineModal.gameObject;
+            offlineModal.gameObject.SetActive(false);
 
             // 6. BOTTOM FIVE-TAB NAVIGATION BAR (12%: y 0.00 -> 0.12)
             var navBar = CreatePanel(safeRt, "BottomNavBar", new Vector2(0f, 0f), new Vector2(1f, 0.12f), new Color(0.08f, 0.075f, 0.07f, 0.98f), bronzeTrim);

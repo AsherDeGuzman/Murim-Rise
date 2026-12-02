@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MurimRise.Combat;
 using MurimRise.Core;
 using MurimRise.Data;
+using MurimRise.Persistence;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -69,7 +70,13 @@ namespace MurimRise.UI
         public Image imgDantianFill;
         public Button btnCalmingPill;
         public Text txtCalmingPill;
+        public Button btnSimOffline4h;
         public Text txtCombatLog;
+
+        [Header("M1 Offline Claim Scroll Modal")]
+        public GameObject offlineScrollPanel;
+        public Text txtOfflineSummary;
+        public Button btnClaimOfflineScroll;
 
         [Header("Bottom 5-Tab Bar")]
         public Button[] navTabButtons;
@@ -92,6 +99,9 @@ namespace MurimRise.UI
             if (btnAutoSkill != null) btnAutoSkill.onClick.AddListener(() => { hero?.ToggleAutoSkills(); RefreshToggles(); });
             if (btnSpeed != null) btnSpeed.onClick.AddListener(() => { hero?.CycleBattleSpeed(); RefreshToggles(); });
             if (btnCalmingPill != null) btnCalmingPill.onClick.AddListener(OnCalmingPillClicked);
+            if (btnSimOffline4h != null) btnSimOffline4h.onClick.AddListener(() => cultivation?.SimulateOfflineHours(4.0));
+            if (btnClaimOfflineScroll != null) btnClaimOfflineScroll.onClick.AddListener(OnClaimOfflineScrollClicked);
+            if (offlineScrollPanel != null) offlineScrollPanel.SetActive(false);
 
             if (navTabButtons != null)
             {
@@ -106,7 +116,13 @@ namespace MurimRise.UI
                 }
             }
 
-            if (cultivation != null) cultivation.OnLogMessage += PushLog;
+            if (cultivation != null)
+            {
+                cultivation.OnLogMessage += PushLog;
+                cultivation.OnOfflineScrollAvailable += ShowOfflineClaimScroll;
+                if (cultivation.PendingOfflineClaim != null && cultivation.PendingOfflineClaim.hasClaimableReward)
+                    ShowOfflineClaimScroll(cultivation.PendingOfflineClaim);
+            }
             if (verticalState != null) verticalState.OnToastMessage += PushLog;
             if (encounter != null) encounter.OnBannerEvent += PushLog;
 
@@ -142,6 +158,32 @@ namespace MurimRise.UI
             {
                 MurimVfxAndAudioManager.Instance?.PlaySfx(MurimVfxAndAudioManager.Instance.sfxQiRefine, 0.85f);
             }
+        }
+
+        private void ShowOfflineClaimScroll(OfflineClaimResult claim)
+        {
+            if (claim == null || !claim.hasClaimableReward || offlineScrollPanel == null) return;
+            offlineScrollPanel.SetActive(true);
+            if (txtOfflineSummary != null)
+            {
+                double awayH = claim.secondsAway / 3600.0;
+                double cappedH = claim.cappedSeconds / 3600.0;
+                txtOfflineSummary.text =
+                    $"OFFLINE CULTIVATION SCROLL\n\n" +
+                    $"Time Away: {awayH:0.##} hrs  (Capped: {cappedH:0.##} / {claim.capHours:0.#} hrs)\n" +
+                    $"Efficiency: {claim.efficiency * 100.0:0}%  |  Rate: {NumberFormatter.Format(claim.qiPerSecUsed)} Qi/s\n\n" +
+                    $"Qi Gained: +{NumberFormatter.Format(claim.qiEarned)} Qi\n" +
+                    $"Silver Gathered: +{NumberFormatter.Format(claim.silverEarned)} Ag";
+            }
+        }
+
+        private void OnClaimOfflineScrollClicked()
+        {
+            if (cultivation != null && cultivation.ClaimPendingOfflineScroll())
+            {
+                MurimVfxAndAudioManager.Instance?.PlaySfx(MurimVfxAndAudioManager.Instance.sfxQiRefine, 0.95f);
+            }
+            if (offlineScrollPanel != null) offlineScrollPanel.SetActive(false);
         }
 
         private void PushLog(string msg)
@@ -252,7 +294,11 @@ namespace MurimRise.UI
                 bool showCalm = cultivation.IsInMeridianRecovery;
                 btnCalmingPill.gameObject.SetActive(showCalm);
                 if (showCalm && txtCalmingPill != null)
-                    txtCalmingPill.text = $"USE CALMING PILL ({cultivation.calmingPills})";
+                {
+                    txtCalmingPill.text = cultivation.calmingPills > 0
+                        ? $"USE CALMING PILL ({cultivation.calmingPills})"
+                        : "SKIP RECOVERY (50 JADE)";
+                }
             }
         }
     }

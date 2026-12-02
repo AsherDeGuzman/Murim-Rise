@@ -401,6 +401,13 @@ namespace MurimRise.Combat
                     if (enemy == null || enemy.IsDead) continue;
                     if (Vector3.Distance(transform.position, enemy.transform.position) <= range)
                     {
+                        // M1 Section 4C: Manually timing Skill 1 during a boss's 0.8s crimson cast window interrupts & applies Exposed (+30% 2.5s)!
+                        if (manualCast && enemy.IsInInterruptWindow && enemy.InterruptCast())
+                        {
+                            TelemetryPerfectParries++;
+                            vfx?.PlaySfx(vfx.sfxPerfectParry, 0.95f, 0.03f);
+                            vfx?.SpawnParryOrImpactSpark(enemy.transform.position, new Color(1f, 0.86f, 0.30f, 1f), 1.6f);
+                        }
                         int dmg = DealDamageToTarget(enemy, mult, manualCast, false);
                         if (kit != null)
                         {
@@ -465,6 +472,12 @@ namespace MurimRise.Combat
                     if (enemy == null || enemy.IsDead) continue;
                     if (Vector3.Distance(transform.position, enemy.transform.position) <= 4.6f)
                     {
+                        if (manualCast && enemy.IsInInterruptWindow && enemy.InterruptCast())
+                        {
+                            TelemetryPerfectParries++;
+                            vfx?.PlaySfx(vfx.sfxPerfectParry, 0.95f, 0.03f);
+                            vfx?.SpawnParryOrImpactSpark(enemy.transform.position, new Color(1f, 0.86f, 0.30f, 1f), 1.8f);
+                        }
                         float mult = kit.skill2Mult;
                         if (kit.id == OrganizationId.Namgung && (enemy.IsExposed || enemy.IsGuardBroken)) mult *= 1.30f; // +30% vs staggered/Exposed!
                         DealDamageToTarget(enemy, mult, manualCast, false);
@@ -512,6 +525,27 @@ namespace MurimRise.Combat
 
             var vfx = MurimVfxAndAudioManager.Instance;
             vfx?.SpawnParryOrImpactSpark(transform.position, new Color(0.95f, 0.84f, 0.52f, 0.7f), 0.95f);
+
+            // M1 Section 4C: Tapping Parry/Interrupt during a boss's 0.8s bright crimson cast window cancels the cast & applies Exposed (+30% for 2.5s)!
+            if (encounterManager != null)
+            {
+                foreach (var enemy in encounterManager.ActiveEnemies)
+                {
+                    if (enemy == null || enemy.IsDead) continue;
+                    if (enemy.IsInInterruptWindow && Vector3.Distance(transform.position, enemy.transform.position) <= 4.5f)
+                    {
+                        if (enemy.InterruptCast())
+                        {
+                            TelemetryPerfectParries++;
+                            OrganizationManager.Instance?.NotifyTrialParry();
+                            currentCombatQi = Mathf.Min(maxCombatQi, currentCombatQi + 20f);
+                            vfx?.PlaySfx(vfx.sfxPerfectParry, 1.0f, 0.03f);
+                            vfx?.SpawnParryOrImpactSpark(enemy.transform.position, new Color(1f, 0.92f, 0.55f, 1f), 1.85f);
+                            vfx?.SpawnFloatingText(transform.position + Vector3.up * 0.45f, "INTERRUPT! EXPOSED +30%", new Color(1f, 0.86f, 0.32f), 32);
+                        }
+                    }
+                }
+            }
         }
 
         private int DealDamageToTarget(EnemyController target, float skillMultiplier, bool manualTimingBonus, bool isParryCounter)
@@ -543,6 +577,67 @@ namespace MurimRise.Combat
             else if (org == OrganizationId.Tang) target.ApplyPoison(1, stats.attack, 4f);
             else if (org == OrganizationId.Blood) currentHp = Mathf.Min(maxHp, currentHp + finalDmg * 0.08f); // Bloodlust: +8% Lifesteal!
             return finalDmg;
+        }
+
+        /// <summary>
+        /// M0/M1 Boss Heavy Telegraph Slam (1.2s red ground circle):
+        /// Deals 40% of Max HP if facetanked on Auto-Move; avoided by dragging out with Floating Joystick,
+        /// dashing with i-frames, or landing a Timed Parry.
+        /// </summary>
+        public void ReceiveBossTelegraphSlam(EnemyController attacker, float maxHpFraction = 0.40f)
+        {
+            var vfx = MurimVfxAndAudioManager.Instance;
+            var org = OrganizationManager.Instance != null ? OrganizationManager.Instance.currentOrg : OrganizationId.None;
+
+            if (_shadowStealthTimer > 0f) return;
+
+            if (IsParrying || _wudangParryShieldTimer > 0f)
+            {
+                _parryActiveTimer = 0f;
+                TelemetryPerfectParries++;
+                OrganizationManager.Instance?.NotifyTrialParry();
+                currentCombatQi = Mathf.Min(maxCombatQi, currentCombatQi + 20f);
+                vfx?.PlaySfx(vfx.sfxPerfectParry, 1.0f, 0.03f);
+                vfx?.SpawnParryOrImpactSpark(transform.position, new Color(1f, 0.92f, 0.55f, 1f), 1.85f);
+                vfx?.SpawnFloatingText(transform.position + Vector3.up * 0.4f, "PERFECT PARRY!", new Color(1f, 0.86f, 0.32f), 34);
+                if (attacker != null)
+                {
+                    attacker.ApplyExposed(2.5f);
+                    DealDamageToTarget(attacker, 1.45f, true, true);
+                }
+                return;
+            }
+
+            if (IsInvulnerable)
+            {
+                _perfectDodgeBuffTimer = 4.0f;
+                TelemetryPerfectDodges++;
+                if (org == OrganizationId.Shadow) _shadowGuaranteedCrit = true;
+                OrganizationManager.Instance?.NotifyTrialManualEvade();
+                currentCombatQi = Mathf.Min(maxCombatQi, currentCombatQi + 15f);
+                vfx?.SpawnFloatingText(transform.position + Vector3.up * 0.35f, "PERFECT DODGE! +18%", new Color(0.42f, 0.95f, 0.82f), 30);
+                return;
+            }
+
+            float dmg = Mathf.Max(1f, maxHp * Mathf.Clamp(maxHpFraction, 0.15f, 0.85f));
+            if (_shaolinShieldAmount > 0f)
+            {
+                float absorbed = Mathf.Min(_shaolinShieldAmount, dmg);
+                _shaolinShieldAmount -= absorbed;
+                dmg -= absorbed;
+            }
+
+            currentHp = Mathf.Max(0f, currentHp - dmg);
+            OrganizationManager.Instance?.NotifyTrialHeroDamaged(currentHp / Mathf.Max(1f, maxHp));
+            visualRig?.TriggerHitFlash(0.18f);
+            vfx?.PlaySfx(vfx.sfxHitImpact, 1.0f);
+            vfx?.SpawnFloatingText(transform.position + Vector3.up * 0.25f, $"-{Mathf.RoundToInt(dmg)} SLAM!", new Color(1f, 0.18f, 0.22f), 32);
+
+            if (currentHp <= 0f)
+            {
+                visualRig?.PlayState("Hit");
+                OnHeroDefeated?.Invoke();
+            }
         }
 
         /// <summary>

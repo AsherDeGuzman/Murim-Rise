@@ -28,6 +28,7 @@ namespace MurimRise.Combat
 
         private MaterialPropertyBlock _mpb;
         private static readonly int HitFlashId = Shader.PropertyToID("_HitFlash");
+        private static readonly int HitFlashColorId = Shader.PropertyToID("_HitFlashColor");
         private static readonly int AuraGlowId = Shader.PropertyToID("_AuraGlow");
 
         private string _currentState = "Idle";
@@ -115,10 +116,58 @@ namespace MurimRise.Combat
 
         private IEnumerator HitFlashRoutine(float duration)
         {
+            SetShaderColor(HitFlashColorId, new Color(1f, 0.96f, 0.88f, 1f));
             SetShaderFloat(HitFlashId, 0.85f);
             yield return new WaitForSeconds(duration);
             SetShaderFloat(HitFlashId, 0f);
             _flashRoutine = null;
+        }
+
+        /// <summary>
+        /// M1 Section 4C: Boss flashes bright crimson for 0.8s during interruptible cast window.
+        /// </summary>
+        public void TriggerCrimsonCastFlash(float duration = 0.8f)
+        {
+            if (!gameObject.activeInHierarchy) return;
+            if (_flashRoutine != null) StopCoroutine(_flashRoutine);
+            _flashRoutine = StartCoroutine(CrimsonCastFlashRoutine(duration));
+        }
+
+        public void StopCastFlash()
+        {
+            if (_flashRoutine != null)
+            {
+                StopCoroutine(_flashRoutine);
+                _flashRoutine = null;
+            }
+            SetShaderFloat(HitFlashId, 0f);
+        }
+
+        private IEnumerator CrimsonCastFlashRoutine(float duration)
+        {
+            SetShaderColor(HitFlashColorId, new Color(1f, 0.12f, 0.16f, 1f));
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                float pulse = 0.45f + 0.50f * Mathf.Abs(Mathf.Sin(elapsed * 18f));
+                SetShaderFloat(HitFlashId, pulse);
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+            SetShaderFloat(HitFlashId, 0f);
+            _flashRoutine = null;
+        }
+
+        private void SetShaderColor(int propId, Color col)
+        {
+            if (litSpriteRenderers == null) return;
+            foreach (var sr in litSpriteRenderers)
+            {
+                if (sr == null || sr == contactShadowRenderer || sr == qiAuraRingRenderer) continue;
+                sr.GetPropertyBlock(_mpb);
+                _mpb.SetColor(propId, col);
+                sr.SetPropertyBlock(_mpb);
+            }
         }
 
         public void SetRealmAura(Color auraColor, bool showLotusRing)

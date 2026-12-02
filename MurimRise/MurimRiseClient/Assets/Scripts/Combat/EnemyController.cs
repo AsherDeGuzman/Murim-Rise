@@ -39,6 +39,7 @@ namespace MurimRise.Combat
         public bool IsGuardBroken => _guardBreakStunTimer > 0f;
         public bool IsExposed => _exposedTimer > 0f;
         public bool IsInCastWindow => _isExecutingTelegraph;
+        public bool IsInInterruptWindow => _isInInterruptWindow;
 
         public event Action<EnemyController> OnDied;
 
@@ -46,6 +47,8 @@ namespace MurimRise.Combat
         private float _attackCooldown = 1.4f;
         private float _guardBreakStunTimer;
         private bool _isExecutingTelegraph;
+        private bool _isInInterruptWindow;
+        private GameObject _activeTelegraphRing;
         private int _bossAttackPattern;
 
         // M0 md + M4 Organization Status Effects (Exposed +30%, Poison stacks, Bleed, Soul Rot Curse, Slow, Def/Atk shred, Stun)
@@ -73,15 +76,25 @@ namespace MurimRise.Combat
             MurimVfxAndAudioManager.Instance?.SpawnFloatingText(transform.position + Vector3.up * 0.45f, "EXPOSED +30%!", new Color(1f, 0.78f, 0.26f), 30);
         }
 
-        public void InterruptCast()
+        public bool InterruptCast()
         {
-            if (_isExecutingTelegraph)
+            if (_isExecutingTelegraph || _isInInterruptWindow)
             {
                 StopAllCoroutines();
                 _isExecutingTelegraph = false;
+                _isInInterruptWindow = false;
+                if (_activeTelegraphRing != null)
+                {
+                    Destroy(_activeTelegraphRing);
+                    _activeTelegraphRing = null;
+                }
+                visualRig?.StopCastFlash();
                 ApplyExposed(2.5f);
                 visualRig?.PlayState("Hit");
+                _attackCooldown = 1.8f;
+                return true;
             }
+            return false;
         }
 
         public void ApplyPoison(int stacks, float sourceAtk, float dur = 4f)
@@ -257,30 +270,39 @@ namespace MurimRise.Combat
             _isExecutingTelegraph = true;
             _bossAttackPattern++;
             bool heavySlam = (_bossAttackPattern % 2 == 0);
+            bool isInterruptibleCast = !heavySlam;
 
             bool isCultEnforcer = archetype == EnemyArchetype.BossCultEnforcer;
-            float telegraphSec = isCultEnforcer ? (heavySlam ? 0.95f : 0.72f) : (heavySlam ? 1.12f : 0.85f);
-            float aoeRadius = heavySlam ? 2.65f : 2.15f;
-            float dmgMult = heavySlam ? 1.80f : 1.25f;
+            // Exact M1 Section 4C timings: 1.2s red ground slam telegraph, 0.8s bright crimson interrupt window
+            float telegraphSec = heavySlam ? (isCultEnforcer ? 1.05f : 1.20f) : 0.80f;
+            float aoeRadius = heavySlam ? 2.65f : 2.35f;
             Vector3 strikeCenter = heavySlam ? _hero.transform.position : transform.position + (_hero.transform.position - transform.position).normalized * 1.15f;
 
-            string callout = archetype == EnemyArchetype.BossBanditChief
-                ? (heavySlam ? "EXECUTION CLEAVE!" : "WARLORD CHOP!")
-                : (isCultEnforcer
-                    ? (heavySlam ? "BLOOD CRUCIBLE NOVA!" : "CRIMSON SEVERANCE!")
-                    : (heavySlam ? "EARTH SLAM!" : "HALBERD CLEAVE!"));
+            string callout = isInterruptibleCast
+                ? "CRIMSON CAST! INTERRUPT!"
+                : (archetype == EnemyArchetype.BossBanditChief
+                    ? "EXECUTION SLAM! DODGE!"
+                    : (isCultEnforcer ? "BLOOD CRUCIBLE NOVA!" : "HEAVY SLAM! DODGE!"));
 
             visualRig?.PlayState("Attack");
             var vfx = MurimVfxAndAudioManager.Instance;
-            vfx?.SpawnFloatingText(transform.position + Vector3.up * 0.4f, callout, new Color(1f, 0.36f, 0.34f), 28);
-            var ring = vfx?.SpawnTelegraphCircle(strikeCenter, aoeRadius, telegraphSec);
+            vfx?.SpawnFloatingText(transform.position + Vector3.up * 0.45f, callout, new Color(1f, 0.24f, 0.24f), 28);
+            _activeTelegraphRing = vfx?.SpawnTelegraphCircle(strikeCenter, aoeRadius, telegraphSec);
+
+            if (isInterruptibleCast)
+            {
+                _isInInterruptWindow = true;
+                visualRig?.TriggerCrimsonCastFlash(telegraphSec);
+            }
 
             float elapsed = 0f;
             while (elapsed < telegraphSec)
             {
                 if (IsDead || IsGuardBroken)
                 {
-                    if (ring != null) Destroy(ring);
+                    if (_activeTelegraphRing != null) { Destroy(_activeTelegraphRing); _activeTelegraphRing = null; }
+                    visualRig?.StopCastFlash();
+                    _isInInterruptWindow = false;
                     _isExecutingTelegraph = false;
                     yield break;
                 }
@@ -288,20 +310,32 @@ namespace MurimRise.Combat
                 yield return null;
             }
 
+            _isInInterruptWindow = false;
+            _activeTelegraphRing = null;
+            visualRig?.StopCastFlash();
+
             Color bossVfxCol = isCultEnforcer ? new Color(0.92f, 0.12f, 0.22f, 1f) : new Color(0.96f, 0.32f, 0.26f, 1f);
             vfx?.PlaySfx(vfx.sfxSwordSlash, 0.95f, 0.04f);
-            vfx?.SpawnSlashVfx(strikeCenter, visualRig == null || visualRig.FacingRight, bossVfxCol, heavySlam ? 2.45f : 1.85f, true);
+            vfx?.SpawnSlashVfx(strikeCenter, visualRig == null || visualRig.FacingRight, bossVfxCol, heavySlam ? 2.45f : 1.95f, true);
 
             if (_hero != null)
             {
                 float distToImpact = Vector3.Distance(new Vector3(_hero.transform.position.x, 0f, _hero.transform.position.z), new Vector3(strikeCenter.x, 0f, strikeCenter.z));
                 if (distToImpact <= aoeRadius)
                 {
-                    _hero.ReceiveIncomingAttack(this, attack * dmgMult, true);
+                    if (heavySlam)
+                    {
+                        // Exact M0/M1 rule: Facetanking the 1.2s Heavy Slam on Auto-Move deals 40% Max HP!
+                        _hero.ReceiveBossTelegraphSlam(this, 0.40f);
+                    }
+                    else
+                    {
+                        _hero.ReceiveIncomingAttack(this, attack * 1.45f, true);
+                    }
                 }
             }
 
-            _attackCooldown = heavySlam ? 2.2f : 1.65f;
+            _attackCooldown = heavySlam ? 2.2f : 1.75f;
             yield return new WaitForSeconds(0.32f);
             _isExecutingTelegraph = false;
         }
