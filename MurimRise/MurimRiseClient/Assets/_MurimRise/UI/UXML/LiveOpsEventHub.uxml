@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="LiveOpsEventHubRoot" class="modal-card">
+        <ui:Label name="LiveOpsTitleLabel" text="BLACK WIND EXPEDITION PASS (MINI EVENT)" class="modal-title" />
+        <ui:Label name="LiveOpsCountdownLabel" text="Time Remaining: 13d 23h • Zero-Patch LiveOps Schedule" class="qi-rate-label" />
+
+        <!-- Event Pass Points Progress -->
+        <ui:Label name="LiveOpsPointsLabel" text="Event Points: 0 / 1,000 • Current Tier: 0 / 10" class="modal-body" />
+        <ui:VisualElement class="dantian-bar-bg">
+            <ui:VisualElement name="LiveOpsPointsFill" class="dantian-bar-fill" style="width: 0%;" />
+        </ui:VisualElement>
+
+        <!-- Free vs. Premium Track Overview -->
+        <ui:VisualElement style="margin-top: 10px; margin-bottom: 10px;">
+            <ui:Label name="FreeTrackLabel" text="FREE TRACK: Silver + Refining Dust + Bound Jade per Tier" class="chat-text" />
+            <ui:Label name="PremiumTrackLabel" text="PREMIUM TRACK ($4.99): LOCKED (+300% Bonus Jade &amp; Exclusive Cosmetics)" class="chat-text" />
+            <ui:Label name="WebshopBonusNotice" text="DTC Webshop Bonus: +10-15% Extra Jade &amp; Full VIP XP ($1 = 60 VIP XP) via Mailbox" class="qi-rate-label" />
+        </ui:VisualElement>
+
+        <!-- Actions -->
+        <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+            <ui:Button name="BtnClaimNextTier" text="CLAIM NEXT PASS TIER" class="primary-action-btn" style="flex-grow: 1; margin-right: 8px;" />
+            <ui:Button name="BtnUnlockPremiumTrack" text="UNLOCK PREMIUM ($4.99)" class="secondary-action-btn" style="flex-grow: 1;" />
+        </ui:VisualElement>
+
+        <ui:Label name="LiveOpsStatusLabel" text="Earn Event Points by defeating World Bosses &amp; clearing Daily Trials." class="chat-text" />
+        <ui:Button name="BtnCloseLiveOpsHub" text="RETURN TO ARENA" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -26,6 +27,11 @@ builder.Services.AddScoped<AuthoritativeGameplayService>();
 builder.Services.AddScoped<OrganizationAndBetrayalService>();
 builder.Services.AddScoped<EconomySocialInvestigationService>();
 builder.Services.AddScoped<SeasonalWarAndLeadershipService>();
+builder.Services.AddSingleton(new WebshopSecurityOptions
+{
+    WebhookSecret = builder.Configuration["Webshop:WebhookSecret"] ?? "MurimRise_DTC_Webshop_HMAC_Secret_2026!"
+});
+builder.Services.AddScoped<LiveOpsWebshopExpansionService>();
 
 string jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "MurimRise.Api";
 string jwtAudience = builder.Configuration["Jwt:Audience"] ?? "MurimRise.Client";
@@ -324,6 +330,59 @@ app.MapPost("/api/envelopes/{envelopeId:guid}/claim", async (HttpContext ctx, Gu
 {
     Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
     return Results.Ok(await svc.ClaimRedEnvelopeAsync(playerId, envelopeId, GetIdemKey(ctx), ct));
+}).RequireAuthorization();
+
+// --- M7: DTC Webshop Webhook, LiveOps Event Scheduler, Expanded Mastery Trees & Multi-Phase World Bosses ---
+app.MapPost("/api/webshop/webhook", async (HttpContext ctx, LiveOpsWebshopExpansionService svc, CancellationToken ct) =>
+{
+    using var reader = new StreamReader(ctx.Request.Body, Encoding.UTF8);
+    string rawPayload = await reader.ReadToEndAsync(ct);
+    string? sigHeader = ctx.Request.Headers["X-Webshop-Signature"].FirstOrDefault();
+
+    var req = JsonSerializer.Deserialize<WebshopWebhookRequest>(
+        rawPayload,
+        new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+        ?? throw new DomainException(400, "INVALID_WEBSHOP_PAYLOAD", "Malformed webshop JSON payload.");
+
+    return Results.Ok(await svc.FulfillWebshopWebhookAsync(rawPayload, sigHeader, req, ct));
+});
+
+app.MapGet("/api/liveops/active", async (HttpContext ctx, LiveOpsWebshopExpansionService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.GetActiveLiveOpsEventsAsync(playerId, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/liveops/events/{eventKey}/claim", async (HttpContext ctx, string eventKey, ClaimLiveOpsTierRequest req, LiveOpsWebshopExpansionService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.ClaimLiveOpsTierAsync(playerId, eventKey, req, GetIdemKey(ctx), ct));
+}).RequireAuthorization();
+
+app.MapGet("/api/mastery/tree", async (HttpContext ctx, LiveOpsWebshopExpansionService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.GetMasteryTreeAsync(playerId, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/mastery/unlock", async (HttpContext ctx, UnlockMasteryNodeRequest req, LiveOpsWebshopExpansionService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.UnlockOrUpgradeMasteryNodeAsync(playerId, req, GetIdemKey(ctx), ct));
+}).RequireAuthorization();
+
+app.MapGet("/api/world-boss/active", async (string? bossKey, LiveOpsWebshopExpansionService svc, CancellationToken ct) =>
+{
+    var parsed = Enum.TryParse<MurimRise.Core.Config.WorldBossKey>(bossKey, ignoreCase: true, out var key)
+        ? key
+        : MurimRise.Core.Config.WorldBossKey.BlackPython;
+    return Results.Ok(await svc.GetOrSpawnActiveWorldBossAsync(parsed, ct));
+}).RequireAuthorization();
+
+app.MapPost("/api/world-boss/attack", async (HttpContext ctx, WorldBossAttackRequest req, LiveOpsWebshopExpansionService svc, CancellationToken ct) =>
+{
+    Guid playerId = JwtTokenService.GetPlayerId(ctx.User);
+    return Results.Ok(await svc.AttackWorldBossAsync(playerId, req, GetIdemKey(ctx), ct));
 }).RequireAuthorization();
 
 app.Run();

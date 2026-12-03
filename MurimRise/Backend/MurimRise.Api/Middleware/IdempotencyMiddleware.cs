@@ -27,8 +27,11 @@ public sealed class IdempotencyMiddleware
         bool isPost = HttpMethods.IsPost(context.Request.Method);
         string path = context.Request.Path.Value ?? string.Empty;
 
-        // Public auth routes do not require idempotency keys
-        if (!isPost || path.StartsWith("/api/auth/", StringComparison.OrdinalIgnoreCase))
+        // Public auth routes and HMAC-authenticated external DTC Webshop webhooks do not use client X-Idempotency-Key
+        // (webshop deduplicates idempotently via unique provider_event_id in webshop_orders)
+        if (!isPost
+            || path.StartsWith("/api/auth/", StringComparison.OrdinalIgnoreCase)
+            || path.StartsWith("/api/webshop/webhook", StringComparison.OrdinalIgnoreCase))
         {
             await _next(context);
             return;

@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="WorldBossRaidRoot" class="modal-card">
+        <ui:Label name="WorldBossNameLabel" text="HEAVEN USURPING GRANDMASTER • SECRET SUMMIT" class="modal-title" />
+        <ui:Label name="WorldBossPhaseBadge" text="PHASE 1 / 3 (100% - 61% HP)" class="qi-rate-label" />
+
+        <!-- Multi-Phase HP Bar -->
+        <ui:Label name="WorldBossHpLabel" text="HP: 500,000 / 500,000 (100.0%)" class="modal-body" />
+        <ui:VisualElement class="dantian-bar-bg">
+            <ui:VisualElement name="WorldBossHpFill" class="dantian-bar-fill" style="width: 100%;" />
+        </ui:VisualElement>
+
+        <!-- Active Phase Mechanic Telegraph Prompt -->
+        <ui:Label name="ActiveMechanicPromptLabel" text="ACTIVE MECHANIC: Dual-Faction Investigation Clues + Perfect Dodge" class="chat-text" />
+        <ui:Label name="ClueResonanceLabel" text="Investigation Board Dual-Faction Clue Resonance: INACTIVE" class="qi-rate-label" />
+
+        <!-- Raid Actions -->
+        <ui:VisualElement style="flex-direction: row; justify-content: space-between; margin-top: 8px;">
+            <ui:Button name="BtnTriggerMechanicCheck" text="EXECUTE COUNTER MECHANIC (+10%)" class="secondary-action-btn" style="flex-grow: 1; margin-right: 8px;" />
+            <ui:Button name="BtnUnleashRaidBurst" text="UNLEASH RAID STRIKE" class="primary-action-btn" style="flex-grow: 1;" />
+        </ui:VisualElement>
+
+        <!-- Heaven Usurping Climax Narrative Cut-In Modal (Shown on Climax Boss Defeat) -->
+        <ui:VisualElement name="ClimaxFinaleCutIn" class="hidden" style="margin-top: 12px; padding: 10px;">
+            <ui:Label name="ClimaxTitleLabel" text="HEAVEN USURPING CLIMAX • THE TRUTH UNVEILED" class="modal-title" />
+            <ui:Label name="ClimaxStoryLabel" text="As the Usurper falls at the Secret Summit, the shattered jade seal reveals the vanished Supreme Alliance Leader's final testament: both Orthodox and Cult were pawns of a deeper schism." class="modal-body" />
+            <ui:Label name="ClimaxRewardLabel" text="CLIMAX REWARD: +12,000 Silver &amp; +300 Bonus Jade Credited!" class="qi-rate-label" />
+            <ui:Button name="BtnAcknowledgeClimax" text="SEAL THE CHRONICLE" class="primary-action-btn" />
+        </ui:VisualElement>
+
+        <ui:Button name="BtnCloseWorldBossHud" text="RETREAT FROM RAID" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>

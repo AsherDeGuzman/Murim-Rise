@@ -45,6 +45,14 @@ public sealed class MurimRiseDbContext : DbContext
     public DbSet<FactionRedEnvelope> FactionRedEnvelopes => Set<FactionRedEnvelope>();
     public DbSet<RedEnvelopeClaim> RedEnvelopeClaims => Set<RedEnvelopeClaim>();
 
+    // M7 Post-Launch LiveOps, DTC Webshop, Expanded Mastery Trees & Multi-Phase World Bosses
+    public DbSet<WebshopOrder> WebshopOrders => Set<WebshopOrder>();
+    public DbSet<LiveOpsEvent> LiveOpsEvents => Set<LiveOpsEvent>();
+    public DbSet<PlayerEventProgress> PlayerEventProgress => Set<PlayerEventProgress>();
+    public DbSet<PlayerMasteryNode> PlayerMasteryNodes => Set<PlayerMasteryNode>();
+    public DbSet<WorldBossEncounter> WorldBossEncounters => Set<WorldBossEncounter>();
+    public DbSet<WorldBossRanking> WorldBossRankings => Set<WorldBossRanking>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Account>(e =>
@@ -401,6 +409,84 @@ public sealed class MurimRiseDbContext : DbContext
             e.Property(x => x.ClaimerPlayerId).HasColumnName("claimer_player_id");
             e.Property(x => x.JadeClaimed).HasColumnName("jade_claimed");
             e.Property(x => x.ClaimedUtc).HasColumnName("claimed_utc");
+        });
+
+        modelBuilder.Entity<WebshopOrder>(e =>
+        {
+            e.ToTable("webshop_orders");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.Provider).HasColumnName("provider").IsRequired();
+            e.Property(x => x.ProviderEventId).HasColumnName("provider_event_id").IsRequired();
+            e.HasIndex(x => x.ProviderEventId).IsUnique();
+            e.Property(x => x.SkuId).HasColumnName("sku_id").IsRequired();
+            e.Property(x => x.UsdCents).HasColumnName("usd_cents");
+            e.Property(x => x.BaseJade).HasColumnName("base_jade");
+            e.Property(x => x.BonusJade).HasColumnName("bonus_jade");
+            e.Property(x => x.VipXpGranted).HasColumnName("vip_xp_granted");
+            e.Property(x => x.FulfilledUtc).HasColumnName("fulfilled_utc");
+        });
+
+        modelBuilder.Entity<LiveOpsEvent>(e =>
+        {
+            e.ToTable("liveops_events");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.EventKey).HasColumnName("event_key").IsRequired();
+            e.HasIndex(x => x.EventKey).IsUnique();
+            e.Property(x => x.EventType).HasColumnName("event_type").HasConversion<string>();
+            e.Property(x => x.StartsUtc).HasColumnName("starts_utc");
+            e.Property(x => x.EndsUtc).HasColumnName("ends_utc");
+            e.Property(x => x.ConfigJson).HasColumnName("config_json").HasColumnType("jsonb");
+            e.Property(x => x.IsActive).HasColumnName("is_active");
+        });
+
+        modelBuilder.Entity<PlayerEventProgress>(e =>
+        {
+            e.ToTable("player_event_progress");
+            e.HasKey(x => new { x.EventId, x.PlayerId });
+            e.Property(x => x.EventId).HasColumnName("event_id");
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.Points).HasColumnName("points");
+            e.Property(x => x.HasPremiumPass).HasColumnName("has_premium_pass");
+            e.Property(x => x.ClaimedTiersJson).HasColumnName("claimed_tiers").HasColumnType("jsonb");
+            e.Property(x => x.UpdatedUtc).HasColumnName("updated_utc");
+        });
+
+        modelBuilder.Entity<PlayerMasteryNode>(e =>
+        {
+            e.ToTable("player_mastery_nodes");
+            e.HasKey(x => new { x.PlayerId, x.OrganizationId, x.NodeId });
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.OrganizationId).HasColumnName("organization_id");
+            e.Property(x => x.NodeId).HasColumnName("node_id");
+            e.Property(x => x.Rank).HasColumnName("rank");
+            e.Property(x => x.UnlockedUtc).HasColumnName("unlocked_utc");
+        });
+
+        modelBuilder.Entity<WorldBossEncounter>(e =>
+        {
+            e.ToTable("world_boss_encounters");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.BossKey).HasColumnName("boss_key").HasConversion<string>();
+            e.Property(x => x.Phase).HasColumnName("phase");
+            e.Property(x => x.MaxHp).HasColumnName("max_hp");
+            e.Property(x => x.CurrentHp).HasColumnName("current_hp");
+            e.Property(x => x.StartsUtc).HasColumnName("starts_utc");
+            e.Property(x => x.EndsUtc).HasColumnName("ends_utc");
+            e.Property(x => x.Status).HasColumnName("status").HasConversion<string>();
+        });
+
+        modelBuilder.Entity<WorldBossRanking>(e =>
+        {
+            e.ToTable("world_boss_rankings");
+            e.HasKey(x => new { x.EncounterId, x.PlayerId });
+            e.Property(x => x.EncounterId).HasColumnName("encounter_id");
+            e.Property(x => x.PlayerId).HasColumnName("player_id");
+            e.Property(x => x.TotalDamage).HasColumnName("total_damage");
+            e.Property(x => x.UpdatedUtc).HasColumnName("updated_utc");
         });
     }
 

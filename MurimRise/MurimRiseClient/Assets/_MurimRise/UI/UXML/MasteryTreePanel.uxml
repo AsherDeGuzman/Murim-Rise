@@ -1,0 +1,39 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="MasteryTreeRoot" class="modal-card">
+        <ui:Label name="MasteryHeaderLabel" text="MARTIAL MASTERY TREE • NAMGUNG CLAN" class="modal-title" />
+        <ui:Label name="MasteryResourceLabel" text="Realm: 1 | Silver: 0 | Refining Dust: 0" class="qi-rate-label" />
+
+        <!-- Active Loadout Slots -->
+        <ui:Label name="ActiveLoadoutLabel" text="Equipped Secret Art: [None — Tier-1 Launch Kit Active]" class="modal-body" />
+
+        <!-- Tier-1 Launch Kit -->
+        <ui:VisualElement name="Tier1LaunchKitCard" style="margin-bottom: 8px;">
+            <ui:Label name="Tier1Label" text="TIER 1 (LAUNCH KIT): Passive + Starter Skills 1 &amp; 2 (Unlocked on Org Entry)" class="chat-text" />
+        </ui:VisualElement>
+
+        <!-- Tier-2 Secret Art Node -->
+        <ui:VisualElement name="Tier2SecretArtCard" style="margin-bottom: 8px;">
+            <ui:Label name="Tier2TitleLabel" text="TIER 2 SECRET ART (REALM 4+): Emperor Lightning Bolt [Rank 0 / 5]" class="modal-body" />
+            <ui:Label name="Tier2DescLabel" text="Every 4th sword strike calls down Azure Lightning (+65% ATK) &amp; shocks foes." class="chat-text" />
+            <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+                <ui:Button name="BtnUnlockTier2" text="UNLOCK / UPGRADE TIER 2" class="primary-action-btn" style="flex-grow: 1; margin-right: 8px;" />
+                <ui:Button name="BtnEquipTier2" text="EQUIP TIER 2 ART" class="secondary-action-btn" style="flex-grow: 1;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Tier-3 Apex Art Node -->
+        <ui:VisualElement name="Tier3ApexArtCard" style="margin-bottom: 8px;">
+            <ui:Label name="Tier3TitleLabel" text="TIER 3 APEX ART (REALM 7+): Nine Heavens Sword Domain [Rank 0 / 3]" class="modal-body" />
+            <ui:Label name="Tier3DescLabel" text="Opens a 6s Thunder Sword Array boosting Crit DMG +35% &amp; pulsing AoE strikes." class="chat-text" />
+            <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+                <ui:Button name="BtnUnlockTier3" text="UNLOCK / UPGRADE TIER 3" class="primary-action-btn" style="flex-grow: 1; margin-right: 8px;" />
+                <ui:Button name="BtnEquipTier3" text="EQUIP TIER 3 ART" class="secondary-action-btn" style="flex-grow: 1;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Preserved Suspended Masteries Notice (M4 Sect Transfer / Betrayal Guardrail) -->
+        <ui:Label name="SuspendedMasteriesLabel" text="Former Organization Masteries (Suspended, Never Deleted): None" class="chat-text" />
+
+        <ui:Button name="BtnCloseMasteryTree" text="RETURN TO CHARACTER" class="secondary-action-btn" />
+    </ui:VisualElement>
+</ui:UXML>
